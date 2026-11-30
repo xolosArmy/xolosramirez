@@ -167,7 +167,7 @@ export const CANONICAL_PUBLIC_XOLOS = [
     color: 'black',
     birthDate: '2026-10-16',
     ageDescription: 'Recién nacido · 16 de octubre de 2026',
-    personalitySummary: 'Su personalidad se irá conociendo conforme crezca.',
+    personalitySummary: 'Iztak es noble, sabio y calmado.',
     careConsiderations: [],
     lineageReference: 'Xolos Ramírez',
     publicUrl: 'https://xolosramirez.com/xolos-disponibles.html#iztac'
