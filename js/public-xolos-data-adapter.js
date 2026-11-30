@@ -212,7 +212,7 @@ export const CANONICAL_PUBLIC_XOLOS = [
     color: 'black',
     birthDate: '2026-10-19',
     ageDescription: 'Recién nacida · 19 de octubre de 2026',
-    personalitySummary: 'Recién nacida que descansa tranquila entre las manos durante sus primeros días de vida.',
+    personalitySummary: 'XolotlQuetzalli es alegre, amigable y tierna.',
     careConsiderations: [],
     lineageReference: 'Xolos Ramírez',
     publicUrl: 'https://xolosramirez.com/xolos-disponibles.html#xolotlquetzalli'
