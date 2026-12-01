@@ -487,16 +487,15 @@ for (const path of ['contacto.html', 'en/contact.html']) {
 const profileExpectations = [
   ['tlatoani', 'available', 'Tlatoani Ramirez'],
   ['xolotlquetzalli', 'available', 'XolotlQuetzalli Ramirez'],
-  ['tlaxcalli', 'available', 'Tlaxcalli Ramirez'],
+  ['tlaxcalli', 'reserved', 'Tlaxcalli Ramirez'],
   ['michina', 'reserved', 'Michina Ramirez'],
-  ['xihuitl', 'available', 'Xihuitl Ramirez'],
-  ['yolotl', 'available', 'Yolotl Ramirez'],
+  ['xihuitl', 'reserved', 'Xihuitl Ramirez'],
+  ['yolotl', 'reserved', 'Yolotl Ramirez'],
   ['iztac', 'available', 'Iztak Ramirez'],
   ['atlixco', 'available', 'Atlixco Ramirez'],
   ['nochtli', 'reserved', 'Nochtli Ramirez'],
   ['chok', 'reserved', 'Chok Ramirez'],
   ['tlilxochitl', 'available', 'Tlilxóchitl Ramirez'],
-  ['xochitl', 'reserved', 'Xochitl Ramirez'],
 ];
 
 for (const config of [
