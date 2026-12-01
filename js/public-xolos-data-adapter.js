@@ -85,7 +85,7 @@ export const CANONICAL_PUBLIC_XOLOS = [
   {
     id: 'xihuitl',
     name: 'Xihuitl Ramirez',
-    status: 'available',
+    status: 'reserved',
     variety: 'hairless',
     size: 'miniature',
     gender: 'male',
