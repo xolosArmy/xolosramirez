@@ -100,7 +100,7 @@ export const CANONICAL_PUBLIC_XOLOS = [
   {
     id: 'tlatoani',
     name: 'Tlatoani Ramirez',
-    status: 'available',
+    status: 'reserved',
     variety: 'pending_confirmation',
     size: 'intermediate',
     gender: 'male',

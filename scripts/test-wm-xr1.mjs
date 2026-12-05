@@ -91,7 +91,8 @@ test('WM-XR1: Deterministic output for list_available_xolos', async () => {
 
   // Filter test: available
   const availableFiltered = await PublicXolosDataAdapter.listAvailableXolos({ status: 'available' });
-  assert.equal(availableFiltered.total, 6);
+  assert.equal(availableFiltered.total, 5);
+  assert.ok(!availableFiltered.xolos.some((x) => x.id === 'tlatoani'), 'Reserved Tlatoani must not be offered as available');
   assert.ok(!availableFiltered.xolos.some((x) => x.id === 'tlaxcalli'), 'Reserved Tlaxcalli must not be offered as available');
   assert.ok(!availableFiltered.xolos.some((x) => x.id === 'michina'), 'Reserved Michina must not be offered as available');
   for (const x of availableFiltered.xolos) {
@@ -100,7 +101,8 @@ test('WM-XR1: Deterministic output for list_available_xolos', async () => {
 
   // Filter test: reserved
   const reservedFiltered = await PublicXolosDataAdapter.listAvailableXolos({ status: 'reserved' });
-  assert.equal(reservedFiltered.total, 6);
+  assert.equal(reservedFiltered.total, 7);
+  assert.ok(reservedFiltered.xolos.some((x) => x.id === 'tlatoani'), 'Tlatoani belongs in reserved listings');
   assert.ok(reservedFiltered.xolos.some((x) => x.id === 'tlaxcalli'), 'Tlaxcalli belongs in reserved listings');
   assert.ok(reservedFiltered.xolos.some((x) => x.id === 'michina'), 'Michina belongs in reserved listings');
   for (const x of reservedFiltered.xolos) {
@@ -193,7 +195,7 @@ test('WM-XR1: Deterministic output for get_xolo_profile and catalog accuracy', a
   for (const [id, size, gender] of expectedNewProfiles) {
     const profile = await PublicXolosDataAdapter.getXoloProfile({ id });
     assert.equal(profile.found, true, id + ' must be retrievable');
-    assert.equal(profile.xolo.status, ['tlaxcalli', 'nochtli', 'chok', 'yolotl', 'michina', 'xihuitl'].includes(id) ? 'reserved' : 'available');
+    assert.equal(profile.xolo.status, ['tlaxcalli', 'nochtli', 'chok', 'yolotl', 'michina', 'xihuitl', 'tlatoani'].includes(id) ? 'reserved' : 'available');
     assert.equal(profile.xolo.size, size);
     assert.equal(profile.xolo.gender, gender);
   }
@@ -533,8 +535,11 @@ test('WM-XR1: WebMCP size and status parity with every ES/EN public profile card
 
   assert.deepEqual([...seenByLocale[0].entries()].sort(), [...seenByLocale[1].entries()].sort(), 'ES/EN catalogues must agree');
   const intermediateMales = await PublicXolosDataAdapter.listAvailableXolos({ size: 'intermediate', status: 'available' });
-  assert.ok(intermediateMales.xolos.some((x) => x.id === 'tlatoani' && x.gender === 'male'),
-    'Tlatoani must be discoverable as an available intermediate male');
+  assert.ok(!intermediateMales.xolos.some((x) => x.id === 'tlatoani'),
+    'Reserved Tlatoani must not be discoverable as an available intermediate male');
+  const reservedIntermediate = await PublicXolosDataAdapter.listAvailableXolos({ size: 'intermediate', status: 'reserved' });
+  assert.ok(reservedIntermediate.xolos.some((x) => x.id === 'tlatoani' && x.gender === 'male'),
+    'Tlatoani must remain discoverable as a reserved intermediate male');
   const standard = await PublicXolosDataAdapter.listAvailableXolos({ size: 'standard' });
   assert.ok(!standard.xolos.some((x) => x.id === 'tlatoani'),
     'Tlatoani must not be suggested as standard');
@@ -597,6 +602,22 @@ test('WM-XR1: Xihuitl remains miniature, public and reserved', async () => {
     for (const size of ['all', 'miniature']) {
       const listed = await PublicXolosDataAdapter.listAvailableXolos({ status, size });
       assert.equal(listed.xolos.some((x) => x.id === 'xihuitl'), status !== 'available');
+    }
+  }
+});
+
+test('WM-XR1: Tlatoani remains public only as reserved', async () => {
+  const result = await PublicXolosDataAdapter.getXoloProfile({ id: 'tlatoani' });
+  assert.equal(result.found, true);
+  assert.equal(result.xolo.status, 'reserved');
+  assert.equal(result.xolo.size, 'intermediate');
+  assert.equal(result.xolo.gender, 'male');
+  assert.equal(result.xolo.birthDate, '2026-10-13');
+  assert.equal(result.xolo.publicUrl, 'https://xolosramirez.com/xolos-disponibles.html#tlatoani');
+  for (const status of ['all', 'reserved', 'available']) {
+    for (const size of ['all', 'intermediate']) {
+      const listed = await PublicXolosDataAdapter.listAvailableXolos({ status, size });
+      assert.equal(listed.xolos.some((x) => x.id === 'tlatoani'), status !== 'available');
     }
   }
 });
