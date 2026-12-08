@@ -226,7 +226,7 @@ export const CANONICAL_PUBLIC_XOLOS = [
     gender: 'female',
     color: 'black',
     birthDate: '2026-08-03',
-    ageDescription: '2 meses · nacida el 3 de agosto de 2026',
+    ageDescription: '4 meses · nacida el 3 de agosto de 2026',
     personalitySummary: 'Tranquila, cariñosa y observadora. Tlilxóchitl es una bebé curiosa y confiada, disfruta el contacto humano y explora su entorno con una energía dulce y serena.',
     careConsiderations: [
       'Protección solar e hidratación cutánea periódica',
