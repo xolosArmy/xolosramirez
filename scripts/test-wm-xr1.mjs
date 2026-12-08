@@ -131,7 +131,7 @@ test('WM-XR1: Deterministic output for get_xolo_profile and catalog accuracy', a
   assert.equal(tlil.xolo.gender, 'female');
   assert.equal(tlil.xolo.status, 'available');
   assert.equal(tlil.xolo.birthDate, '2026-08-03');
-  assert.equal(tlil.xolo.ageDescription, '2 meses · nacida el 3 de agosto de 2026');
+  assert.equal(tlil.xolo.ageDescription, '4 meses · nacida el 3 de agosto de 2026');
 
   // 2. Xilonen (delivered, miniature, female; remains retrievable as historical profile)
   const xilonen = await PublicXolosDataAdapter.getXoloProfile({ id: 'xilonen' });
@@ -440,7 +440,7 @@ test('WM-XR1: Public approximate age vs synthetic exact birthDate invariant', as
   // Profiles with approximate public ages (e.g. "1 mes", "Recién nacida") must NEVER synthesize exact dates.
   const tlil = await PublicXolosDataAdapter.getXoloProfile({ id: 'tlilxochitl' });
   assert.equal(tlil.xolo.birthDate, '2026-08-03', 'Tlilxóchitl birthDate is explicitly published in public card');
-  assert.equal(tlil.xolo.ageDescription, '2 meses · nacida el 3 de agosto de 2026');
+  assert.equal(tlil.xolo.ageDescription, '4 meses · nacida el 3 de agosto de 2026');
   assert.equal(validatePublicAgeIntegrity(tlil.xolo).valid, true);
 
   // Iztli now has a canonical exact birth date from the master sheet and public ES/EN cards.
