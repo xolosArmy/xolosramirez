@@ -5,12 +5,7 @@ import vm from 'node:vm';
 
 const read = (path) => readFileSync(path, 'utf8');
 const main = read('js/main.js');
-const WHATSAPP_BUSINESS_URL = 'https://wa.me/message/KGKS3MKYMHCWE1';
-const WHATSAPP_PREFILLED_MESSAGES = {
-  es: 'Hola, vi Xolos Ramírez y quisiera conocer el precio y el proceso de reserva de un xoloitzcuintle.',
-  en: 'Hello, I saw Xolos Ramírez and I’d like to learn about the price and reservation process for a Xoloitzcuintle.',
-};
-const whatsappUrl = (lang) => WHATSAPP_BUSINESS_URL + '?text=' + encodeURIComponent(WHATSAPP_PREFILLED_MESSAGES[lang]);
+const floatingEmailSubject = { es: 'Consulta de precio Xolos Ramírez', en: 'Xolos Ramírez price inquiry' };
 const leadCode = main.slice(
   main.indexOf('function getLeadElement'),
   main.indexOf('function initializePuppyCarousels')
@@ -354,53 +349,48 @@ for (const entry of [[esForm, 'es'], [enForm, 'en']]) {
   includes(tag, 'aria-label=');
 }
 
-for (const path of ['index.html', 'en/index.html']) {
-  const html = read(path);
-  assert.ok(/class="[^"]*home-email-float[^"]*"[\s\S]*?data-cta="whatsapp"[\s\S]*?data-lead-type="generate_lead"/.test(html), path + ' must keep floating WhatsApp lead CTA');
-}
-
 const floatingPriceExpectations = [
   {
     path: 'index.html',
     lang: 'es',
     pageType: 'home',
     visibleText: 'Preguntar por precio',
-    accessibleText: 'Preguntar por precio por WhatsApp',
+    accessibleText: 'Preguntar por precio por correo',
   },
   {
     path: 'en/index.html',
     lang: 'en',
     pageType: 'home',
     visibleText: 'Ask about price',
-    accessibleText: 'Ask about price on WhatsApp',
+    accessibleText: 'Ask about price by email',
   },
   {
     path: 'xolos-disponibles.html',
     lang: 'es',
     pageType: 'available-xolos',
     visibleText: 'Preguntar por precio',
-    accessibleText: 'Preguntar por precio por WhatsApp',
+    accessibleText: 'Preguntar por precio por correo',
   },
   {
     path: 'en/available-xolos.html',
     lang: 'en',
     pageType: 'available-xolos',
     visibleText: 'Ask about price',
-    accessibleText: 'Ask about price on WhatsApp',
+    accessibleText: 'Ask about price by email',
   },
   {
     path: 'contacto.html',
     lang: 'es',
     pageType: 'contact',
     visibleText: 'Preguntar por precio',
-    accessibleText: 'Preguntar por precio por WhatsApp',
+    accessibleText: 'Preguntar por precio por correo',
   },
   {
     path: 'en/contact.html',
     lang: 'en',
     pageType: 'contact',
     visibleText: 'Ask about price',
-    accessibleText: 'Ask about price on WhatsApp',
+    accessibleText: 'Ask about price by email',
   },
 ];
 
@@ -412,11 +402,10 @@ for (const expectation of floatingPriceExpectations) {
   assert.equal(matches.length, 1, expectation.path + ' must have exactly one floating price CTA');
 
   const cta = matches[0];
-  includes(cta, 'href="' + whatsappUrl(expectation.lang) + '"', expectation.path + ' must open the primary WhatsApp channel with localized prefilled text');
-  includes(cta, 'class="home-email-float cta-lead cta-whatsapp"', expectation.path + ' must use the WhatsApp floating CTA classes');
-  includes(cta, 'target="_blank"', expectation.path + ' must open WhatsApp in a new tab context');
-  includes(cta, 'rel="noopener noreferrer"', expectation.path + ' must isolate the new tab');
-  includes(cta, 'data-cta="whatsapp"', expectation.path + ' must track the WhatsApp channel');
+  includes(cta, 'href="mailto:contacto@xolosarmy.xyz?subject=' + encodeURIComponent(floatingEmailSubject[expectation.lang]) + '&amp;body=');
+  includes(cta, 'class="home-email-float cta-lead cta-email"');
+  notMatches(cta, /target="_blank"|wa\.me|whatsapp:\/\//i);
+  includes(cta, 'data-cta="email"');
   includes(cta, 'data-lead-type="generate_lead"', expectation.path + ' must keep generate_lead');
   includes(cta, 'data-lead-intent="price_inquiry"', expectation.path + ' must declare inquiry intent');
 
@@ -429,10 +418,9 @@ for (const expectation of floatingPriceExpectations) {
   notMatches(cta, /data-profile=|data-status=/, expectation.path + ' must not invent profile context');
   includes(cta, 'class="home-email-float__text">' + expectation.visibleText + '</span>');
   includes(cta, 'aria-label="' + expectation.accessibleText + '"');
-  notMatches(cta, /mailto:/i, expectation.path + ' must not use mailto');
 }
 
-// Price CTAs are hybrid by design: floating opens WhatsApp; contextual CTAs stay on email.
+// Both floating and contextual price CTAs use email.
 const priceContexts = {
   'index.html': { surface: 'home', placements: ['floating'] },
   'en/index.html': { surface: 'home', placements: ['floating'] },
@@ -457,9 +445,8 @@ for (const [path, expected] of Object.entries(priceContexts)) {
     assert.ok(expected.placements.includes(placement), `${path}: unexpected price placement ${placement}`);
     seenPlacements.add(placement);
     if (placement === 'floating') {
-      includes(tag, 'href="' + whatsappUrl(lang) + '"');
-      includes(tag, 'data-cta="whatsapp"');
-      notMatches(tag, /mailto:/i);
+      includes(tag, 'href="mailto:contacto@xolosarmy.xyz?subject=' + encodeURIComponent(floatingEmailSubject[lang]) + '&amp;body=');
+      includes(tag, 'data-cta="email"');
     } else {
       includes(tag, 'data-cta="email"');
       assert.match(tag, /href="mailto:contacto@xolosarmy\.xyz\?subject=/i);
@@ -499,19 +486,17 @@ const profileExpectations = [
 ];
 
 for (const config of [
-  { path: 'xolos-disponibles.html', lang: 'es', emailPrefix: 'Preguntar por ', whatsappLabel: 'Pregunta por WhatsApp' },
-  { path: 'en/available-xolos.html', lang: 'en', emailPrefix: 'Ask about ', whatsappLabel: 'Ask on WhatsApp' },
+  { path: 'xolos-disponibles.html', lang: 'es', emailPrefix: 'Preguntar por ' },
+  { path: 'en/available-xolos.html', lang: 'en', emailPrefix: 'Ask about ' },
 ]) {
   const html = read(config.path);
   notMatches(html, /data-profile-card="iztli"|id="iztli"|#iztli|data-profile-card="yohualli"|id="yohualli"|#yohualli/);
   for (const [profile, status, name] of profileExpectations) {
     const ctas = html.match(new RegExp(`<a(?=[^>]*data-profile="${profile}")(?=[^>]*data-cta-location="profile_card")[^>]*>[\\s\\S]*?<\\/a>`, 'g')) || [];
-    assert.equal(ctas.length, 2, config.path + ' must expose email and WhatsApp CTAs for ' + profile);
+    assert.equal(ctas.length, 1, config.path + ' must expose one email CTA for ' + profile);
 
     const emailCta = ctas.find((cta) => cta.includes('data-cta="email"'));
-    const whatsappCta = ctas.find((cta) => cta.includes('data-cta="whatsapp"'));
     assert.ok(emailCta, config.path + ' must keep email CTA for ' + profile);
-    assert.ok(whatsappCta, config.path + ' must expose WhatsApp CTA for ' + profile);
 
     includes(emailCta, 'data-lead-intent="profile_inquiry"');
     includes(emailCta, 'data-status="' + status + '"');
@@ -523,36 +508,21 @@ for (const config of [
     assert.ok(emailLabel.endsWith(name), config.path + ': email label must identify the selected profile');
     assert.match(emailLabel, config.lang === 'es' ? /^Preguntar por / : /^(Ask|Inquire) about /);
 
-    const whatsappHref = new URL(whatsappCta.match(/href="([^"]+)"/)[1].replaceAll('&amp;', '&'));
-    assert.equal(whatsappHref.origin + whatsappHref.pathname, WHATSAPP_BUSINESS_URL);
-    const message = whatsappHref.searchParams.get('text');
-    assert.ok(message?.includes(name), config.path + ': WhatsApp must identify the selected profile');
-    assert.match(message, status === 'reserved' ? /reservad|reserved/ : /disponibilidad|availability/);
-    includes(whatsappCta, 'class="btn-small btn-primary-small cta-lead cta-whatsapp"');
-    includes(whatsappCta, 'target="_blank"');
-    includes(whatsappCta, 'rel="noopener noreferrer"');
-    includes(whatsappCta, 'data-lead-type="generate_lead"');
-    includes(whatsappCta, 'data-lead-intent="profile_inquiry"');
-    includes(whatsappCta, 'data-status="' + status + '"');
-    includes(whatsappCta, 'data-page-type="available-xolos"');
-    includes(whatsappCta, 'data-lang="' + config.lang + '"');
-    includes(whatsappCta, '>' + config.whatsappLabel + '</a>');
-    notMatches(whatsappCta, /mailto:/i);
   }
 }
 
-const surfacesWithFloatingWhatsapp = [
-  'index.html', 'en/index.html', 'xolos-disponibles.html', 'en/available-xolos.html',
-  'contacto.html', 'en/contact.html',
+const emailOnlySurfaces = [
+  "index.html",
+  "en/index.html",
+  "contacto.html",
+  "en/contact.html",
+  "xolos-disponibles.html",
+  "en/available-xolos.html",
+  "en/xolo-personality/tlilxochitl-ramirez.html",
+  "personalidad-xolo/tlilxochitl-ramirez.html"
 ];
-for (const path of surfacesWithFloatingWhatsapp) {
-  const html = read(path);
-  const blocks = html.match(/<a(?=[^>]*class="[^"]*\bhome-email-float\b[^"]*")[^>]*>[\s\S]*?<\/a>/g) || [];
-  assert.equal(blocks.length, 1, path + ' must have one floating CTA');
-  const lang = path.startsWith('en/') ? 'en' : 'es';
-  includes(blocks[0], whatsappUrl(lang), path + ' floating CTA must use localized prefilled WhatsApp text');
-  includes(blocks[0], 'data-cta="whatsapp"');
-  notMatches(html, /wa\.me\/message\/EXX6AH4L77ZHK1/i, path + ' must not use the retired WhatsApp channel');
+for (const path of emailOnlySurfaces) {
+  notMatches(read(path), /(?:wa\.me\/|whatsapp\.com\/|whatsapp:\/\/)/i, path + ' must not link to WhatsApp');
 }
 
 for (const path of [
