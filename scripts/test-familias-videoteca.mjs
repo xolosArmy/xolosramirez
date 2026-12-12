@@ -162,7 +162,7 @@ test("O2.5 — Interacción click-to-play, validación estricta de URL PeerTube,
   assert.ok(iframePt);
   assert.equal(iframePt.src, "https://video.xolosramirez.com/videos/embed/mpkPJvSn5NXXQfYtpBW399?autoplay=1&title=0&warningTitle=0");
   assert.equal(iframePt.attrs.sandbox, "allow-same-origin allow-scripts allow-popups allow-forms");
-  assert.equal(iframePt.attrs.allow, "fullscreen");
+  assert.equal(iframePt.attrs.allow, "autoplay; fullscreen");
   assert.equal(videoteca.activateFacade(btnPt, fakeDoc), null, "Segunda activación debe ser idempotente");
 
   const cards = catalog.items.map((it) => ({

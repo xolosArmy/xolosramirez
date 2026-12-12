@@ -22,7 +22,7 @@
     iframe.src = src;
     iframe.title = title;
     iframe.setAttribute("allowfullscreen", "");
-    iframe.setAttribute("allow", "fullscreen");
+    iframe.setAttribute("allow", "autoplay; fullscreen");
     iframe.setAttribute("sandbox", "allow-same-origin allow-scripts allow-popups allow-forms");
     iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     return iframe;
