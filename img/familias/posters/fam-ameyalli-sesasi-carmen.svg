@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Sesasi y Ameyalli Ramírez — Testimonio de Carmen">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1d1715"/><stop offset="100%" stop-color="#35261d"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#g)"/>
+  <rect x="36" y="36" width="1208" height="648" rx="18" fill="none" stroke="#c5a059" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="80" y="130" fill="#c5a059" font-family="Georgia,serif" font-size="28" letter-spacing="4">FAMILIAS XOLOS RAMÍREZ</text>
+  <text x="80" y="340" fill="#f6efe6" font-family="Georgia,serif" font-size="60" font-weight="700">Sesasi y Ameyalli Ramírez</text>
+  <text x="80" y="410" fill="#d8cbb8" font-family="system-ui,sans-serif" font-size="32">Carmen · Guadalajara, México</text>
+  <text x="80" y="620" fill="#c5a059" font-family="system-ui,sans-serif" font-size="24">Testimonio en video · Reproducción bajo demanda</text>
+</svg>

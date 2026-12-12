@@ -1,0 +1,1868 @@
+{
+  "schema": "xolosarmy.tv.familias_catalog.v1",
+  "reference": "XR-TV-FAMILIAS-01-ETAPA-2-G2-EXEC-01",
+  "option": "O2_33_PEERTUBE_SOVEREIGN",
+  "peertube_instance": "https://video.xolosramirez.com",
+  "counts": {
+    "total": 33,
+    "peertube": 33,
+    "youtube": 0,
+    "es": 24,
+    "en": 9
+  },
+  "items": [
+    {
+      "order": 1,
+      "editorial_id": "fam-mixa-ramirez",
+      "anchor_id": "mixa-ramirez",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Mixa Ramírez",
+      "family": "Alejandro Garibotti y María Victoria Urbistondo",
+      "location": "Argentina",
+      "title": {
+        "es": "Mixa Ramírez — The Xolos Ramírez Show",
+        "en": "Mixa Ramírez — The Xolos Ramírez Show"
+      },
+      "quotes": {
+        "es": [
+          "Alejandro Garibotti y María Victoria Urbistondo recuerdan la foto en la que vieron por primera vez las manchitas de Mixa. Cuentan cómo Xolos Ramírez les compartió videos mientras la cachorra seguía con su mamá y cómo han ido conociendo su carácter en casa.",
+          "Una conversación sobre el acompañamiento, la vida en familia y el vínculo cultural que une a México y Argentina."
+        ],
+        "en": [
+          "Alejandro Garibotti and María Victoria Urbistondo recall the photo where they first saw Mixa’s markings, how Xolos Ramírez shared videos while she was still with her mother, and how they got to know her personality at home.",
+          "A conversation about guidance, family life, and the cultural bond between Mexico and Argentina."
+        ]
+      },
+      "citation": {
+        "es": "— Alejandro Garibotti y María Victoria Urbistondo, familia de Mixa Ramírez",
+        "en": "— Alejandro Garibotti and María Victoria Urbistondo, Mixa Ramírez’s family"
+      },
+      "related_blog": {
+        "url": "/blog/2026-07-04-entrega-xoloitzcuintle-mixa-ramirez.html",
+        "label_es": "Conoce la historia completa de Mixa Ramírez",
+        "label_en": "Read Mixa Ramírez’s full story (ES)"
+      },
+      "poster": {
+        "src": "/img/familias/posters/fam-mixa-ramirez.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "repo:img/blog/mixa-ramirez-show-2026-11-06.jpg"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "db27d072-1192-4a8a-9690-ec31c5dd3d9c",
+          "short_uuid": "t4BrnBKeWFqCg3b6axSk2o",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/t4BrnBKeWFqCg3b6axSk2o",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/t4BrnBKeWFqCg3b6axSk2o",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 33
+        },
+        "youtube": null,
+        "legacy_youtube_id": "_P4e9BpxQuo"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 2,
+      "editorial_id": "fam-teyolia-ramirez",
+      "anchor_id": "teyolia-ramirez",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Teyolia Ramírez",
+      "family": "Graziella Domino y su esposo",
+      "location": "República Dominicana",
+      "title": {
+        "es": "La nueva vida de Teyolia en República Dominicana: integración familiar, cuidados y mitos al sol",
+        "en": "Teyolia’s New Life in the Dominican Republic: Family Integration, Care, and Sun Myths"
+      },
+      "quotes": {
+        "es": [
+          "En este episodio conversamos hasta la República Dominicana para conocer cómo ha sido la llegada y adaptación de la cachorra Teyolia a su nuevo hogar. Su familia nos comparte su experiencia sobre la integración con otros perros, el cuidado de su piel y desmitificamos creencias sobre la exposición solar del xoloitzcuintle."
+        ],
+        "en": [
+          "In this episode we connect with the Dominican Republic to hear about puppy Teyolia’s arrival and adaptation to her new home. Her family shares their experience integrating her with other dogs, skin care, and debunking sun-exposure myths."
+        ]
+      },
+      "citation": {
+        "es": "— Graziella Domino y su esposo sobre Teyolia Ramírez",
+        "en": "— Graziella Domino and her husband on Teyolia Ramírez"
+      },
+      "related_blog": {
+        "url": "/blog/2026-08-13-entrega-xoloitzcuintle-teyolia-ramirez.html",
+        "label_es": "Conoce la entrega de Teyolia Ramírez",
+        "label_en": "Read Teyolia Ramírez’s delivery story (ES)"
+      },
+      "poster": {
+        "src": "/img/familias/posters/fam-teyolia-ramirez.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "repo:img/blog/2026-08-13-entrega-xoloitzcuintle-teyolia-ramirez.webp"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "f4d66391-15eb-4038-93cf-07bf55d1fb11",
+          "short_uuid": "wexJTsZuwFc3pQSHQLzyyH",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/wexJTsZuwFc3pQSHQLzyyH",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/wexJTsZuwFc3pQSHQLzyyH",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 31
+        },
+        "youtube": null,
+        "legacy_youtube_id": "zH6l1RjDi_w"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 3,
+      "editorial_id": "fam-luna-romina-ramirez",
+      "anchor_id": "luna-romina-ramirez",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Luna Ramírez / Romina",
+      "family": "Eduardo Téllez y su familia",
+      "location": "Monterrey, México",
+      "title": {
+        "es": "Luna Ramírez / Romina — The Xolos Ramirez Show",
+        "en": "Luna Ramírez / Romina — The Xolos Ramirez Show"
+      },
+      "quotes": {
+        "es": [
+          "Eduardo Téllez y su familia cuentan cómo Luna Ramírez, ahora Romina “Romi”, se integró a su hogar en Monterrey y desarrolló un vínculo especial con Jimena.",
+          "En esta conversación comparten su experiencia con la personalidad activa, juguetona, cariñosa e inteligente de Romi, además de su entrenamiento, cuidados, crecimiento y vida en familia."
+        ],
+        "en": [
+          "Eduardo Téllez and his family share how Luna Ramírez, now Romina “Romi,” settled into their Monterrey home and formed a special bond with Jimena.",
+          "They discuss her active, playful, affectionate, and intelligent personality, along with training, care, growth, and family life."
+        ]
+      },
+      "citation": {
+        "es": "— Eduardo Téllez y su familia sobre Luna Ramírez, ahora Romina “Romi”",
+        "en": "— Eduardo Téllez and family on Luna Ramírez, now Romina “Romi”"
+      },
+      "related_blog": {
+        "url": "/blog/2026-07-11-entrega-xoloitzcuintle-Luna-Ramirez-a-su-familia.html",
+        "label_es": "Conoce la historia completa de Luna Ramírez / Romina",
+        "label_en": "Read Luna Ramírez / Romina’s full story (ES)"
+      },
+      "poster": {
+        "src": "/img/familias/posters/fam-luna-romina-ramirez.svg",
+        "width": 1280,
+        "height": 720,
+        "provenance": "generated:editorial_svg_local"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "ffa522c6-b1bf-443f-9de2-8e536c419538",
+          "short_uuid": "xyXekYUmgdAXqwxMXoYHjy",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/xyXekYUmgdAXqwxMXoYHjy",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/xyXekYUmgdAXqwxMXoYHjy",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 30
+        },
+        "youtube": null,
+        "legacy_youtube_id": "6la-HgcLw3M"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": true,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 4,
+      "editorial_id": "fam-onix-ramirez",
+      "anchor_id": "onix-ramirez",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "en",
+      "dog_name": "Onix Ramírez",
+      "family": "Adrián y su esposa",
+      "location": "Texas, EE. UU.",
+      "title": {
+        "es": "Onix Ramírez — The Xolos Ramirez Show",
+        "en": "Onix Ramírez — The Xolos Ramirez Show"
+      },
+      "quotes": {
+        "es": [
+          "Adrián y su esposa comparten cómo Onix pasó de mostrarse tímido en sus primeros días a convertirse en un cachorro lleno de energía, muy cercano a su familia y con una personalidad cada vez más definida.",
+          "En esta conversación en inglés hablan de su adaptación en Texas, sus juegos, la convivencia con la gata de la familia, sus cuidados cotidianos y el orgullo de compartir una raza ancestral mexicana."
+        ],
+        "en": [
+          "Adrián and his wife share how Onix went from shy in his first days to an energetic puppy deeply bonded with his family.",
+          "In this English conversation they talk about his adaptation in Texas, playtime, living with the family cat, daily care, and pride in an ancestral Mexican breed."
+        ]
+      },
+      "citation": {
+        "es": "— Adrián y su esposa sobre el xoloitzcuintle Onix Ramírez",
+        "en": "— Adrián and his wife on Onix Ramírez the Xoloitzcuintli"
+      },
+      "related_blog": {
+        "url": "/blog/2026-07-18-entrega-onix-ramirez.html",
+        "label_es": "Conoce la historia completa de Onix Ramírez",
+        "label_en": "Read Onix Ramírez’s full story (ES)"
+      },
+      "poster": {
+        "src": "/img/familias/posters/fam-onix-ramirez.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "repo:img/blog/onix-ramirez-agosto-2026-01.webp"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "e0b31fca-3421-477f-bbdc-c25979fc365b",
+          "short_uuid": "tKjuJPDjjFYxytWYg5iCV2",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/tKjuJPDjjFYxytWYg5iCV2",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/tKjuJPDjjFYxytWYg5iCV2",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 29
+        },
+        "youtube": null,
+        "legacy_youtube_id": "LOrO7FgfmnE"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 5,
+      "editorial_id": "fam-humo-ramirez",
+      "anchor_id": "humo-ramirez",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Humo Ramírez",
+      "family": "Luciana",
+      "location": "México",
+      "title": {
+        "es": "Humo Ramírez — Testimonio de Luciana",
+        "en": "Humo Ramírez — Luciana’s Testimonial"
+      },
+      "quotes": {
+        "es": [
+          "\"Es un compañero leal y cariñoso que respeta el espacio personal.\"",
+          "\"Percibe la energía de su entorno y se mimetiza con el estado de ánimo de su persona.\"",
+          "\"Tiene una gran capacidad para relajarse cuando ella trabaja desde casa.\"",
+          "\"Se tuvo que trabajar con un entrenador para dar confianza a Humo Ramírez al salir a la calle, debido a que el comportamiento de esta raza tiende a ser reservado.\"",
+          "\"Son perros que conservan energía, no obedecen ciegamente por complacer y son selectivos tanto con humanos como con otros perros.\"",
+          "\"Cuando se emociona, suele azotar o aplaudir con sus orejas.\""
+        ],
+        "en": [
+          "\"He is a loyal, affectionate companion who respects personal space.\"",
+          "\"He senses the energy around him and mirrors his person’s mood.\"",
+          "\"He relaxes easily while working from home.\"",
+          "\"Working with a trainer helped build Humo Ramírez’s confidence outdoors, as the breed tends to be reserved.\"",
+          "\"They conserve energy, do not blindly obey just to please, and are selective with people and other dogs.\"",
+          "\"When excited, he flaps his ears like applause.\""
+        ]
+      },
+      "citation": {
+        "es": "— Luciana sobre el xoloitzcuintle Humo Ramírez",
+        "en": "— Luciana on Humo Ramírez the Xoloitzcuintli"
+      },
+      "related_blog": {
+        "url": "/blog/2026-05-17-the-xolos-ramirez-show.html",
+        "label_es": "Leer crónica de Humo Ramírez",
+        "label_en": "Read Humo Ramírez’s chronicle (ES)"
+      },
+      "poster": {
+        "src": "/img/familias/posters/fam-humo-ramirez.svg",
+        "width": 1280,
+        "height": 720,
+        "provenance": "generated:editorial_svg_local"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "78b4f152-5900-4a0a-8650-ffe6dc78f26a",
+          "short_uuid": "fUvJFtFszBRgAq4R8oV3pC",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/fUvJFtFszBRgAq4R8oV3pC",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/fUvJFtFszBRgAq4R8oV3pC",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 27
+        },
+        "youtube": null,
+        "legacy_youtube_id": "ZytyCBXOjDQ"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 6,
+      "editorial_id": "fam-tonalli-fonzi",
+      "anchor_id": "tonalli-fonzi",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Tizoc \"Tonalli\" Ramírez",
+      "family": "Fonzi",
+      "location": "Ciudad de México",
+      "title": {
+        "es": "Fonzi & Tizoc \"Tonalli\" Ramírez",
+        "en": "Fonzi & Tizoc \"Tonalli\" Ramírez"
+      },
+      "quotes": {
+        "es": [
+          "Piel de noche antigua, calor que emana del sol, Tizoc camina el presente con pasos de antepasado. En los brazos de Fonzi, el tiempo pierde su rol, un lazo de tinta y latido, en silencio forjado.",
+          "No hacen falta palabras donde sobra la mirada, el Xolo es el guía, el hombre es el guardián. Entre mimos y juegos, la esencia queda grabada, en el alma \"Tonalli\", donde las almas se dan."
+        ],
+        "en": [
+          "Skin of ancient night, warmth born of the sun, Tizoc walks the present with ancestral steps. In Fonzi’s arms, time fades away—a bond of ink and heartbeat forged in silence.",
+          "No words are needed where a glance speaks volumes: the Xolo is the guide, the man is the guardian. In the soul of \"Tonalli,\" two spirits meet."
+        ]
+      },
+      "citation": {
+        "es": "— Tonalli y Fonzi: Poesía en Silencio",
+        "en": "— Tonalli and Fonzi: Poetry in Silence"
+      },
+      "related_blog": {
+        "url": "/blog/2026-01-19-tonalli-y-fonzi-poesia-silenciosa.html",
+        "label_es": "Leer la historia de Tonalli y Fonzi",
+        "label_en": "Read Tonalli and Fonzi’s story (ES)"
+      },
+      "poster": {
+        "src": "/img/familias/posters/fam-tonalli-fonzi.svg",
+        "width": 1280,
+        "height": 720,
+        "provenance": "generated:editorial_svg_local"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "02ad7943-3971-4ae6-8902-b11b0a6c205e",
+          "short_uuid": "1kbhSUWiCMtUM7wkDeApZY",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/1kbhSUWiCMtUM7wkDeApZY",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/1kbhSUWiCMtUM7wkDeApZY",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 26
+        },
+        "youtube": null,
+        "legacy_youtube_id": "CaFq2rbF4Io"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 7,
+      "editorial_id": "fam-kaay-ramirez",
+      "anchor_id": "kaay-ramirez",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Menta \"K'aay\" Ramírez",
+      "family": "Michelle",
+      "location": "México",
+      "title": {
+        "es": "Menta \"K'aay\" Ramírez — Testimonio de Michelle",
+        "en": "Menta \"K'aay\" Ramírez — Michelle’s Testimonial"
+      },
+      "quotes": {
+        "es": [
+          "\"Se llama K'aay. Significa amor en maya.\"",
+          "\"Es una perrita muy muy muy inteligente. Ella es una Xolo muy inteligente, muy obediente, muy entendida, muy lista, súper súper adaptable.\"",
+          "\"Lo aprende todo en tres días\"",
+          "\"A K'aay le encanta su masajito en las noches con su cremita.\""
+        ],
+        "en": [
+          "\"Her name is K'aay. It means love in Mayan.\"",
+          "\"She is a remarkably intelligent, obedient, perceptive, and adaptable Xolo.\"",
+          "\"She learns everything in three days.\"",
+          "\"K'aay loves her evening skin massage with cream.\""
+        ]
+      },
+      "citation": {
+        "es": "— Michelle sobre la xoloitzcuintle Menta \"K'aay\" Ramírez",
+        "en": "— Michelle on Menta \"K'aay\" Ramírez the Xoloitzcuintli"
+      },
+      "related_blog": {
+        "url": "/blog/2025-12-07-reportaje-documental-k-aay-y-michelle-la-conexion-xolo-que-trasciende-el-hogar.html",
+        "label_es": "Leer reportaje documental de K'aay",
+        "label_en": "Read K'aay’s documentary feature (ES)"
+      },
+      "poster": {
+        "src": "/img/familias/posters/fam-kaay-ramirez.svg",
+        "width": 1280,
+        "height": 720,
+        "provenance": "generated:editorial_svg_local"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "1ac458be-6d27-49e4-a1ac-da81d2c2d59a",
+          "short_uuid": "4iH2Q74PNGAC9rk2aRSfD1",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/4iH2Q74PNGAC9rk2aRSfD1",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/4iH2Q74PNGAC9rk2aRSfD1",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 24
+        },
+        "youtube": null,
+        "legacy_youtube_id": "ibvVwkalHeU"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 8,
+      "editorial_id": "fam-pepe-ramirez",
+      "anchor_id": "pepe-ramirez-venezuela",
+      "orientation": "vertical",
+      "aspect_ratio": "9:16",
+      "language": "es",
+      "dog_name": "Pepe Ramírez",
+      "family": "Dayanne",
+      "location": "Caracas, Venezuela",
+      "title": {
+        "es": "Pepe Ramírez en Venezuela — Testimonio de Dayanne",
+        "en": "Pepe Ramírez in Venezuela — Dayanne’s Testimonial"
+      },
+      "quotes": {
+        "es": [
+          "\"Pepe es el único xoloitzcuintle que nosotros sabemos que está aquí en Venezuela\"",
+          "\"Pepe es una, una sensación, es una celebrity\"",
+          "\"Todo el mundo está enamorado de Pepe\""
+        ],
+        "en": [
+          "\"Pepe is the only Xoloitzcuintli we know of here in Venezuela.\"",
+          "\"Pepe is a sensation, a true celebrity.\"",
+          "\"Everyone is in love with Pepe.\""
+        ]
+      },
+      "citation": {
+        "es": "— Dayanne sobre el xoloitzcuintle Pepe Ramírez",
+        "en": "— Dayanne on Pepe Ramírez the Xoloitzcuintli"
+      },
+      "related_blog": {
+        "url": "/blog/2025-11-23-pepe-ramirez-de-cruzar-fronteras-a-conquistar-podios-en-venezuela.html",
+        "label_es": "Conoce la historia de Pepe en Venezuela",
+        "label_en": "Read Pepe’s story in Venezuela (ES)"
+      },
+      "poster": {
+        "src": "/img/familias/posters/fam-pepe-ramirez.webp",
+        "width": 540,
+        "height": 960,
+        "provenance": "pipeline:etapa0/pepe_master/pepe_ramirez_o3tioapUTg8_frame.jpg"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "a53918a4-4ecb-4a17-bc8e-2ea4ee43d1e0",
+          "short_uuid": "mpkPJvSn5NXXQfYtpBW399",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/mpkPJvSn5NXXQfYtpBW399",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/mpkPJvSn5NXXQfYtpBW399",
+          "evidence_chain": "R10:state_individual/registro_ingestas_individuales.json",
+          "show_episode_number": null
+        },
+        "youtube": null,
+        "legacy_youtube_id": "o3tioapUTg8"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 9,
+      "editorial_id": "fam-tecuani-ramirez",
+      "anchor_id": "tecuani-ramirez",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Tecuani Ramírez",
+      "family": "Danay",
+      "location": "Atenas, Grecia",
+      "title": {
+        "es": "Tecuani Ramírez en Grecia — Testimonio de Danay",
+        "en": "Tecuani Ramírez in Greece — Danay’s Testimonial"
+      },
+      "quotes": {
+        "es": [
+          "\"Tecuani llama mucho la atención porque es el primer xoloitzcuintle oficial que llega a Grecia\"",
+          "\"Tecuani tiene una manera de expresarse totalmente diferente\"",
+          "\"Tecuani me ha recordado mis raíces mexicanas y me ha traído de vuelta a México, fortaleciendo mi orgullo de ser de dos países importantes para la civilización humana\""
+        ],
+        "en": [
+          "\"Tecuani draws attention everywhere as the first official Xoloitzcuintli to arrive in Greece.\"",
+          "\"Tecuani expresses himself in a completely unique way.\"",
+          "\"He reminded me of my Mexican roots and strengthened my pride in belonging to two great civilizations.\""
+        ]
+      },
+      "citation": {
+        "es": "— Danay sobre el xoloitzcuintle Tecuani Ramírez",
+        "en": "— Danay on Tecuani Ramírez the Xoloitzcuintli"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-tecuani-ramirez.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "pipeline:evidence/R1/catalog/episodes/21 - Desde Grecia con amor： la historia de Danay y su Xoloitzcuintle Tecuani ｜ The Xolos Ramirez Show [dSgxcEPBxws].webp"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "a4a0a697-0aa3-4caa-b6f9-eeaaaff754a5",
+          "short_uuid": "mk5sqVhQRsLHvJL3EAYtYa",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/mk5sqVhQRsLHvJL3EAYtYa",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/mk5sqVhQRsLHvJL3EAYtYa",
+          "evidence_chain": "YT:dSgxcEPBxws->R1:EP21->CSV->show_catalog.json",
+          "show_episode_number": 21
+        },
+        "youtube": null,
+        "legacy_youtube_id": "dSgxcEPBxws"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 10,
+      "editorial_id": "fam-mezcal-eliana",
+      "anchor_id": "mezcal-eliana",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Mezcal Ramírez",
+      "family": "Eliana",
+      "location": "México",
+      "title": {
+        "es": "Mezcal Ramírez — Testimonio de Eliana",
+        "en": "Mezcal Ramírez — Eliana’s Testimonial"
+      },
+      "quotes": {
+        "es": [
+          "\"Me encanta abrazarlo, me da besitos.\"",
+          "\"Es muy observador, se adapta muy fácil a cualquier ambiente, le encanta viajar.\"",
+          "\"Es como mi hijo, lo amo muchísimo.\""
+        ],
+        "en": [
+          "\"I love hugging him; he gives me little kisses.\"",
+          "\"He is very observant, adapts easily to any environment, and loves to travel.\"",
+          "\"He is like my son; I love him deeply.\""
+        ]
+      },
+      "citation": {
+        "es": "— Eliana sobre el xoloitzcuintle Mezcal Ramírez",
+        "en": "— Eliana on Mezcal Ramírez the Xoloitzcuintli"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-mezcal-eliana.svg",
+        "width": 1280,
+        "height": 720,
+        "provenance": "generated:editorial_svg_local"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "a2e25e0d-180a-4b0e-80b6-5133f9f3683c",
+          "short_uuid": "m7AhMpaukvrPD8jzxPqvPS",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/m7AhMpaukvrPD8jzxPqvPS",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/m7AhMpaukvrPD8jzxPqvPS",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 20
+        },
+        "youtube": null,
+        "legacy_youtube_id": "bdA7eC6wfd8"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 11,
+      "editorial_id": "fam-edzna-ramirez",
+      "anchor_id": "edzna-ramirez",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Edzná Ramírez",
+      "family": "Miguel",
+      "location": "Nashville, EE. UU.",
+      "title": {
+        "es": "Edzná Ramírez — Testimonio de Miguel",
+        "en": "Edzná Ramírez — Miguel’s Testimonial"
+      },
+      "quotes": {
+        "es": [
+          "\"Edzna hace puzzles para activar su cerebro\"",
+          "\"Edzna es muy atlética y le encanta correr\""
+        ],
+        "en": [
+          "\"Edzná solves puzzles to keep her mind active.\"",
+          "\"She is very athletic and loves to run.\""
+        ]
+      },
+      "citation": {
+        "es": "— Miguel sobre la xoloitzcuintle Edzná Ramírez",
+        "en": "— Miguel on Edzná Ramírez the Xoloitzcuintli"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-edzna-ramirez.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "pipeline:evidence/R1/catalog/episodes/19 - ＊＊＂Edzná Ramírez： De México a Nashville 🐾 ｜ The Xolos Ramírez Show＂＊＊ [VrUHRt_QNJg].webp"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "82059a16-1e41-4bec-9895-a53e77996fb5",
+          "short_uuid": "h4eedUXeEmTiDQ2vBJcbpx",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/h4eedUXeEmTiDQ2vBJcbpx",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/h4eedUXeEmTiDQ2vBJcbpx",
+          "evidence_chain": "YT:VrUHRt_QNJg->R1:EP19->CSV->show_catalog.json",
+          "show_episode_number": 19
+        },
+        "youtube": null,
+        "legacy_youtube_id": "VrUHRt_QNJg"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 12,
+      "editorial_id": "fam-shiny-ramirez",
+      "anchor_id": "shiny-ramirez",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Shiny Ramírez",
+      "family": "Yeiron",
+      "location": "Washington, EE. UU.",
+      "title": {
+        "es": "Shiny Ramírez — Testimonio de Yeiron",
+        "en": "Shiny Ramírez — Yeiron’s Testimonial"
+      },
+      "quotes": {
+        "es": [
+          "\"Shiny y yo somos una familia, es como mi hija.\"",
+          "\"Shiny es la atracción de la casa.\"",
+          "\"Shiny es una perrita muy buena, muy inteligente\""
+        ],
+        "en": [
+          "\"Shiny and I are a family; she is like my daughter.\"",
+          "\"Shiny is the star of the house.\"",
+          "\"She is a wonderful, very intelligent dog.\""
+        ]
+      },
+      "citation": {
+        "es": "— Yeiron sobre la xoloitzcuintle Shiny Ramírez",
+        "en": "— Yeiron on Shiny Ramírez the Xoloitzcuintli"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-shiny-ramirez.svg",
+        "width": 1280,
+        "height": 720,
+        "provenance": "generated:editorial_svg_local"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "09824b5f-2511-4902-b072-07b3bf911991",
+          "short_uuid": "2b72VvTvSpmq4H3CcWZzEH",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/2b72VvTvSpmq4H3CcWZzEH",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/2b72VvTvSpmq4H3CcWZzEH",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 18
+        },
+        "youtube": null,
+        "legacy_youtube_id": "Ky0cn9cuJms"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 13,
+      "editorial_id": "fam-maiz-ramirez",
+      "anchor_id": "maiz-ramirez",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Maíz Ramírez",
+      "family": "Edgar",
+      "location": "La Saladita, México",
+      "title": {
+        "es": "Maíz Ramírez — Testimonio de Edgar",
+        "en": "Maíz Ramírez — Edgar’s Testimonial"
+      },
+      "quotes": {
+        "es": [
+          "\"Maíz es un Dios, es una chulada de perro.\"",
+          "\"Es una preciosura tener... Es que es una experiencia.\""
+        ],
+        "en": [
+          "\"Maíz is magnificent—an extraordinary dog.\"",
+          "\"Having him in your life is truly an experience.\""
+        ]
+      },
+      "citation": {
+        "es": "— Edgar sobre el xoloitzcuintle Maíz Ramírez",
+        "en": "— Edgar on Maíz Ramírez the Xoloitzcuintli"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-maiz-ramirez.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "pipeline:evidence/R1/catalog/episodes/17 - Maíz： El Xolo Aventurero y Edgar Amante de la Cultura Mexicana ｜ La Saladita, Tatuajes y Leyendas. [FGe45Fc6V-U].webp"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "0d6400a9-d5bd-4c06-b108-1dabe6535169",
+          "short_uuid": "2DUu5jQUbm6Hr3jcSQ7JuZ",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/2DUu5jQUbm6Hr3jcSQ7JuZ",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/2DUu5jQUbm6Hr3jcSQ7JuZ",
+          "evidence_chain": "YT:FGe45Fc6V-U->R1:EP17->CSV->show_catalog.json",
+          "show_episode_number": 17
+        },
+        "youtube": null,
+        "legacy_youtube_id": "FGe45Fc6V-U"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 14,
+      "editorial_id": "fam-pinole-ramirez",
+      "anchor_id": "pinole-ramirez",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Pinole Ramírez",
+      "family": "Edgar",
+      "location": "México",
+      "title": {
+        "es": "Pinole Ramírez — Testimonio de Edgar",
+        "en": "Pinole Ramírez — Edgar’s Testimonial"
+      },
+      "quotes": {
+        "es": [
+          "\"Pinole es muy juguetón y obediente\"",
+          "\"Pinole es educado y sabe convivir con otros perros\""
+        ],
+        "en": [
+          "\"Pinole is very playful and obedient.\"",
+          "\"He is well-mannered and gets along great with other dogs.\""
+        ]
+      },
+      "citation": {
+        "es": "— Edgar sobre el xoloitzcuintle Pinole Ramírez",
+        "en": "— Edgar on Pinole Ramírez the Xoloitzcuintli"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-pinole-ramirez.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "pipeline:evidence/R1/catalog/episodes/15 - Edgar y el xoloitzcuintle Pinole： Una Amistad Especial ｜ The Xolos Ramirez Show. [q_k3bTBjdeE].webp"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "ac0220d3-320b-47d0-9b08-f891e0cb2be1",
+          "short_uuid": "neWrhzbU7dGJq7NYk9f5vP",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/neWrhzbU7dGJq7NYk9f5vP",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/neWrhzbU7dGJq7NYk9f5vP",
+          "evidence_chain": "YT:q_k3bTBjdeE->R1:EP15->CSV->show_catalog.json",
+          "show_episode_number": 15
+        },
+        "youtube": null,
+        "legacy_youtube_id": "q_k3bTBjdeE"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 15,
+      "editorial_id": "fam-ameyalli-sesasi-carmen",
+      "anchor_id": "carmen-ameyalli-sesasi",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Sesasi y Ameyalli Ramírez",
+      "family": "Carmen",
+      "location": "Guadalajara, México",
+      "title": {
+        "es": "Sesasi y Ameyalli Ramírez — Testimonio de Carmen",
+        "en": "Sesasi and Ameyalli Ramírez — Carmen’s Testimonial"
+      },
+      "quotes": {
+        "es": [
+          "\"Los xoloitzcuintles pueden sentir las vibraciones de las personas y actuar como protectores\"",
+          "\"Sesasi es una perra con una mirada profunda e intuitiva\"",
+          "\"Ameyalli es muy sociable y cómoda con el contacto físico y los abrazos\""
+        ],
+        "en": [
+          "\"Xoloitzcuintles can sense people’s energy and act as natural protectors.\"",
+          "\"Sesasi has a deep, intuitive gaze.\"",
+          "\"Ameyalli is very sociable and loves physical affection and hugs.\""
+        ]
+      },
+      "citation": {
+        "es": "— Carmen sobre las xoloitzcuintles Sesasi y Ameyalli Ramírez",
+        "en": "— Carmen on Sesasi and Ameyalli Ramírez the Xoloitzcuintles"
+      },
+      "related_blog": {
+        "url": "/blog/2024-07-21-ameyalli-guadalajara-jalisco.html",
+        "label_es": "Ameyalli en Guadalajara: su historia documental",
+        "label_en": "Ameyalli in Guadalajara: documentary story (ES)"
+      },
+      "poster": {
+        "src": "/img/familias/posters/fam-ameyalli-sesasi-carmen.svg",
+        "width": 1280,
+        "height": 720,
+        "provenance": "generated:editorial_svg_local"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "22a88a03-24bb-48e7-b5c5-15fa60856f14",
+          "short_uuid": "5he7QodCbYaUUj6sDkDCZ3",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/5he7QodCbYaUUj6sDkDCZ3",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/5he7QodCbYaUUj6sDkDCZ3",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 13
+        },
+        "youtube": null,
+        "legacy_youtube_id": "yWazfZ2LNSs"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 16,
+      "editorial_id": "fam-chamoy-ramirez",
+      "anchor_id": "chamoy-ramirez",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Chamoy Ramírez",
+      "family": "Emmanuel",
+      "location": "México",
+      "title": {
+        "es": "Chamoy Ramírez — Testimonio de Emmanuel",
+        "en": "Chamoy Ramírez — Emmanuel’s Testimonial"
+      },
+      "quotes": {
+        "es": [
+          "\"Chamoy era bien cabrón de cachorro\"",
+          "\"Chamoy es mi bebito\""
+        ],
+        "en": [
+          "\"Chamoy was a spirited handful as a puppy.\"",
+          "\"Chamoy is my baby.\""
+        ]
+      },
+      "citation": {
+        "es": "— Emmanuel sobre el xoloitzcuintle Chamoy Ramírez",
+        "en": "— Emmanuel on Chamoy Ramírez the Xoloitzcuintli"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-chamoy-ramirez.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "pipeline:evidence/R1/catalog/episodes/12 - ＂The Xolos Ramirez Show＂ Vida con Xoloitzcuintles： Entrevista con Emmanuel en la Naturaleza. [PqXigXN025s].webp"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "4eacd994-769b-4767-9f04-a03e4521b5c7",
+          "short_uuid": "aHtL42ninuyWuzwFEPrPdt",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/aHtL42ninuyWuzwFEPrPdt",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/aHtL42ninuyWuzwFEPrPdt",
+          "evidence_chain": "YT:PqXigXN025s->R1:EP12->CSV->show_catalog.json",
+          "show_episode_number": 12
+        },
+        "youtube": null,
+        "legacy_youtube_id": "PqXigXN025s"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 17,
+      "editorial_id": "fam-xaly-ramirez",
+      "anchor_id": "xaly-ramirez",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Xaly Ramírez",
+      "family": "Loida",
+      "location": "México",
+      "title": {
+        "es": "Xaly Ramírez — Testimonio de Loida",
+        "en": "Xaly Ramírez — Loida’s Testimonial"
+      },
+      "quotes": {
+        "es": [
+          "\"Xaly ha ayudado a reducir la ansiedad de Cosmos y se lleva bien con otros perros\"",
+          "\"Los Xolos no requieren cuidados especiales\""
+        ],
+        "en": [
+          "\"Xaly has helped reduce Cosmos’s anxiety and gets along well with other dogs.\"",
+          "\"Xolos are straightforward to care for.\""
+        ]
+      },
+      "citation": {
+        "es": "— Loida sobre la xoloitzcuintle Xaly Ramírez",
+        "en": "— Loida on Xaly Ramírez the Xoloitzcuintli"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-xaly-ramirez.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "pipeline:evidence/R1/catalog/episodes/11 - The Xolos Ramirez Show： Viviendo con Xaly La Xoloitzcuintle de Loida y su Sorprendente Inteligencia. [u6GGwnYx790].webp"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "5b761a68-170b-41f1-8642-4d264aa29067",
+          "short_uuid": "ci48ZUn8G8j6efDknh6qUp",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/ci48ZUn8G8j6efDknh6qUp",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/ci48ZUn8G8j6efDknh6qUp",
+          "evidence_chain": "YT:u6GGwnYx790->R1:EP11->CSV->show_catalog.json",
+          "show_episode_number": 11
+        },
+        "youtube": null,
+        "legacy_youtube_id": "u6GGwnYx790"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 18,
+      "editorial_id": "fam-sesasi-lupita",
+      "anchor_id": "sesasi-lupita",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Sesasi Ramírez",
+      "family": "Lupita Segundo",
+      "location": "México",
+      "title": {
+        "es": "Sesasi Ramírez — Testimonio de Lupita",
+        "en": "Sesasi Ramírez — Lupita’s Testimonial"
+      },
+      "quotes": {
+        "es": [
+          "\"Sesasi es una compañera constante y le encanta jugar\"",
+          "\"Sesasi es muy buena para tomar fotos y es muy obediente\"",
+          "\"Sesasi es el mejor regalo que he recibido\""
+        ],
+        "en": [
+          "\"Sesasi is a constant companion who loves to play.\"",
+          "\"She poses effortlessly for photos and is very obedient.\"",
+          "\"Sesasi is the best gift I have ever received.\""
+        ]
+      },
+      "citation": {
+        "es": "— Lupita sobre la xoloitzcuintle Sesasi Ramírez",
+        "en": "— Lupita on Sesasi Ramírez the Xoloitzcuintli"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-sesasi-lupita.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "pipeline:evidence/R1/catalog/episodes/03 - The Xolos Ramirez Show #6 Sesasi： De las Redes Sociales al Glamour Xoloitzcuintle, c⧸ Lupita Segundo [A1w_jSLy0tc].webp"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "b9ab9e34-fef9-47a9-a6f9-1b887c58f581",
+          "short_uuid": "oVMF6FFQ9L8ktTpcw6AdGz",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/oVMF6FFQ9L8ktTpcw6AdGz",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/oVMF6FFQ9L8ktTpcw6AdGz",
+          "evidence_chain": "YT:A1w_jSLy0tc->R1:EP03->CSV->show_catalog.json",
+          "show_episode_number": 3
+        },
+        "youtube": null,
+        "legacy_youtube_id": "A1w_jSLy0tc"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 19,
+      "editorial_id": "fam-khaali-ramirez",
+      "anchor_id": "khaali-ramirez",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Khaali Ramírez",
+      "family": "Marcos",
+      "location": "México",
+      "title": {
+        "es": "Khaali Ramírez — Testimonio de Marcos",
+        "en": "Khaali Ramírez — Marcos’s Testimonial"
+      },
+      "quotes": {
+        "es": [
+          "\"Khaali está en un curso de obediencia donde le están enseñando alemán y algunas palabras en español e inglés\"",
+          "\"Khaali aprendió a andar con correa en unos cuatro o cinco días\"",
+          "\"Khaali me reconforta cuando llego cansado del trabajo\""
+        ],
+        "en": [
+          "\"Khaali is in obedience training learning commands in German, Spanish, and English.\"",
+          "\"She learned to walk on a leash in four or five days.\"",
+          "\"Khaali comforts me whenever I come home tired from work.\""
+        ]
+      },
+      "citation": {
+        "es": "— Marcos sobre la xoloitzcuintle Khaali Ramírez",
+        "en": "— Marcos on Khaali Ramírez the Xoloitzcuintli"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-khaali-ramirez.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "pipeline:evidence/R1/catalog/episodes/04 - The Xolos Ramirez Show #7： El Enigma de Khaali： ¿Cómo un Xoloitzcuintle Aprende Comandos en Ruso？ [jCTpsuSJRbE].webp"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "11df372f-1098-4f8d-b61f-f80df37b1de7",
+          "short_uuid": "3d12dYqa2Pgn1H4PaEufWk",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/3d12dYqa2Pgn1H4PaEufWk",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/3d12dYqa2Pgn1H4PaEufWk",
+          "evidence_chain": "YT:jCTpsuSJRbE->R1:EP04->CSV->show_catalog.json",
+          "show_episode_number": 4
+        },
+        "youtube": null,
+        "legacy_youtube_id": "jCTpsuSJRbE"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 20,
+      "editorial_id": "fam-itzae-ramirez",
+      "anchor_id": "itzae-ramirez",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Itzae Ramírez",
+      "family": "Jack",
+      "location": "México",
+      "title": {
+        "es": "Itzae Ramírez — Testimonio de Jack",
+        "en": "Itzae Ramírez — Jack’s Testimonial"
+      },
+      "quotes": {
+        "es": [
+          "\"Itzae es mi mejor amigo\""
+        ],
+        "en": [
+          "\"Itzae is my best friend.\""
+        ]
+      },
+      "citation": {
+        "es": "— Jack sobre el xoloitzcuintle Itzae Ramírez",
+        "en": "— Jack on Itzae Ramírez the Xoloitzcuintli"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-itzae-ramirez.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "pipeline:evidence/R1/catalog/episodes/05 - The Xolos Ramirez Show #8 ＂Xoloitzcuintles y Humanos： Un Encuentro Extraordinario con Jack e Itzae＂ [xaNziAkW5t4].webp"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "4ed98b12-1849-4106-8c97-990e634b6d65",
+          "short_uuid": "aJJhkjwVAP17QkLidZx3Fx",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/aJJhkjwVAP17QkLidZx3Fx",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/aJJhkjwVAP17QkLidZx3Fx",
+          "evidence_chain": "YT:xaNziAkW5t4->R1:EP05->CSV->show_catalog.json",
+          "show_episode_number": 5
+        },
+        "youtube": null,
+        "legacy_youtube_id": "xaNziAkW5t4"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 21,
+      "editorial_id": "fam-mezcal-dayanara",
+      "anchor_id": "mezcal-dayanara",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Mezcal Tonalli Ramírez",
+      "family": "Dayanara",
+      "location": "México",
+      "title": {
+        "es": "Mezcal Tonalli Ramírez — Testimonio de Dayanara",
+        "en": "Mezcal Tonalli Ramírez — Dayanara’s Testimonial"
+      },
+      "quotes": {
+        "es": [
+          "\"Nuestro encuentro estaba Destinado\"",
+          "\"Mezcal sabe cuando es la hora de su siesta\""
+        ],
+        "en": [
+          "\"Our meeting was meant to be.\"",
+          "\"Mezcal always knows when it is nap time.\""
+        ]
+      },
+      "citation": {
+        "es": "— Dayanara sobre el xoloitzcuintle Mezcal Ramírez",
+        "en": "— Dayanara on Mezcal Ramírez the Xoloitzcuintli"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-mezcal-dayanara.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "pipeline:evidence/R1/catalog/episodes/06 - Los Sueños que unieron a Dayanara y Mezcal Tonalli： Conexiones Metafísicas en The Xolos Ramirez Show [GUN7IHP7WrU].webp"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "2da21492-0f27-400f-9519-176c05c7a859",
+          "short_uuid": "6CQ3RiwiuPtNZjs32AWKgX",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/6CQ3RiwiuPtNZjs32AWKgX",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/6CQ3RiwiuPtNZjs32AWKgX",
+          "evidence_chain": "YT:GUN7IHP7WrU->R1:EP06->CSV->show_catalog.json",
+          "show_episode_number": 6
+        },
+        "youtube": null,
+        "legacy_youtube_id": "GUN7IHP7WrU"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 22,
+      "editorial_id": "fam-nusca-cuzama",
+      "anchor_id": "nusca-cuzama",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Nusca y Cuzamá Ramírez",
+      "family": "Sandy y Luis",
+      "location": "México",
+      "title": {
+        "es": "Nusca y Cuzamá Ramírez — Testimonio de Sandy y Luis",
+        "en": "Nusca and Cuzamá Ramírez — Sandy and Luis’s Testimonial"
+      },
+      "quotes": {
+        "es": [
+          "\"Realmente si ven correr a los Cholos son como liebres, o sea, realmente corren y brincan, entonces pueden aguantar bastantes distancias corriendo\"",
+          "\"Queríamos que realmente nuestra perrita estuviera todo el día con nosotros y que viajara con nosotros y estuviera en el carro, en la cama, en el sillón; entonces estábamos buscando un perro específico que fuera fácil de mantenimiento y fácil de limpiar\"",
+          "\"Todo el mundo nos chulea que tiene mejor piel que uno, o sea, que un humano; se la ven y dicen: 'bueno, tiene la piel más hidratada que muchas personas'\""
+        ],
+        "en": [
+          "\"When you watch Xolos run they move like hares—they run, leap, and keep up over long distances.\"",
+          "\"We wanted a companion who could stay with us all day, travel in the car, and share the sofa—a dog that is clean and easy to care for.\"",
+          "\"Everyone compliments how healthy and hydrated her skin looks.\""
+        ]
+      },
+      "citation": {
+        "es": "— Sandy y Luis sobre las xoloitzcuintles Nusca y Cuzamá Ramírez",
+        "en": "— Sandy and Luis on Nusca and Cuzamá Ramírez the Xoloitzcuintles"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-nusca-cuzama.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "pipeline:evidence/R1/catalog/episodes/07 - Amor Xolo： La Dulce Historia de Sandy, Luis, Nus y Cuz con Tips de Cuidado en The Xolos Ramirez Show [Lf0odZQ5eBk].webp"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "8e3e2bde-6536-4bcf-98cc-f7aff0db24a8",
+          "short_uuid": "iyKQmGMCrnKTYoqMzMJeNG",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/iyKQmGMCrnKTYoqMzMJeNG",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/iyKQmGMCrnKTYoqMzMJeNG",
+          "evidence_chain": "YT:Lf0odZQ5eBk->R1:EP07->CSV->show_catalog.json",
+          "show_episode_number": 7
+        },
+        "youtube": null,
+        "legacy_youtube_id": "Lf0odZQ5eBk"
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 23,
+      "editorial_id": "fam-yanga-tejocote",
+      "anchor_id": "yanga-tejocote-playa-del-carmen",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "en",
+      "dog_name": "Yanga (Tejocote)",
+      "family": "Lola & Lee",
+      "location": "Playa del Carmen, México",
+      "location_en": "Playa del Carmen, Mexico",
+      "title": {
+        "es": "Yanga (Tejocote) en Playa del Carmen — Lola y Lee",
+        "en": "Yanga (Tejocote) in Playa del Carmen — Lola & Lee"
+      },
+      "quotes": {
+        "es": [
+          "Episodio 28 de The Xolos Ramírez Show con Lola y Lee desde Playa del Carmen compartiendo la vida diaria y adaptación de Yanga (Tejocote)."
+        ],
+        "en": [
+          "Episode 28 of The Xolos Ramírez Show featuring Lola and Lee in Playa del Carmen sharing daily life and adaptation with Yanga (Tejocote)."
+        ]
+      },
+      "citation": {
+        "es": "— Lola & Lee · The Xolos Ramírez Show (Ep. 28)",
+        "en": "— Lola & Lee · The Xolos Ramírez Show (Ep. 28)"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-yanga-tejocote.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "peertube:xxHBhNzVReUCpZgYYf8dgW/lazy-static/thumbnails/cd8bdf6e-47e1-4b77-8c7a-6d51232bf40a.jpg"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "ff78ff58-7bf4-441b-ae78-f690d79834c4",
+          "short_uuid": "xxHBhNzVReUCpZgYYf8dgW",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/xxHBhNzVReUCpZgYYf8dgW",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/xxHBhNzVReUCpZgYYf8dgW",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 28
+        },
+        "youtube": null
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 24,
+      "editorial_id": "fam-ehecatl-ramirez",
+      "anchor_id": "ehecatl-ramirez-xolo-rojo",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Ehecatl Ramírez",
+      "family": "Familia Xolos Ramírez",
+      "location": "México",
+      "location_en": "Mexico",
+      "title": {
+        "es": "Ehecatl Ramírez — Xolo Rojo y comunidad xolosArmy",
+        "en": "Ehecatl Ramírez — Red Xolo & xolosArmy Community"
+      },
+      "quotes": {
+        "es": [
+          "Episodio 25 de The Xolos Ramírez Show dedicado a Ehecatl Ramírez, ejemplar de tonalidad roja, y la memoria comunitaria de Xolos Ramírez."
+        ],
+        "en": [
+          "Episode 25 of The Xolos Ramírez Show dedicated to Ehecatl Ramírez, a red-coated Xoloitzcuintli, and the Xolos Ramírez community."
+        ]
+      },
+      "citation": {
+        "es": "— Familia Xolos Ramírez · The Xolos Ramírez Show (Ep. 25)",
+        "en": "— Familia Xolos Ramírez · The Xolos Ramírez Show (Ep. 25)"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-ehecatl-ramirez.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "peertube:sbz56JR2A2cwhs4DahfpRA/lazy-static/thumbnails/da5c062d-3453-4923-94b4-3ac3682c7069.jpg"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "d4076c62-f7ad-43ba-8d4b-c588840b1c08",
+          "short_uuid": "sbz56JR2A2cwhs4DahfpRA",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/sbz56JR2A2cwhs4DahfpRA",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/sbz56JR2A2cwhs4DahfpRA",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 25
+        },
+        "youtube": null
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 25,
+      "editorial_id": "fam-tzinzi-jordan",
+      "anchor_id": "tzinzi-jordan",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "en",
+      "dog_name": "Tzinzi",
+      "family": "Jordan",
+      "location": "Estados Unidos",
+      "location_en": "United States",
+      "title": {
+        "es": "Tzinzi y Jordan — The Xolos Ramírez Show",
+        "en": "Tzinzi & Jordan — The Xolos Ramírez Show"
+      },
+      "quotes": {
+        "es": [
+          "Episodio 23 de The Xolos Ramírez Show donde Jordan relata su experiencia conviviendo con Tzinzi y los cuidados del Xoloitzcuintle."
+        ],
+        "en": [
+          "Episode 23 of The Xolos Ramírez Show where Jordan shares his experience living with Tzinzi and caring for a Xoloitzcuintli."
+        ]
+      },
+      "citation": {
+        "es": "— Jordan · The Xolos Ramírez Show (Ep. 23)",
+        "en": "— Jordan · The Xolos Ramírez Show (Ep. 23)"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-tzinzi-jordan.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "peertube:xcbUb54BPxKu7rHpe6zj8A/lazy-static/thumbnails/48921422-7580-4d51-bb2e-bed69df40f1c.jpg"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "fc9b326f-728d-4772-9914-19dd88f8d318",
+          "short_uuid": "xcbUb54BPxKu7rHpe6zj8A",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/xcbUb54BPxKu7rHpe6zj8A",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/xcbUb54BPxKu7rHpe6zj8A",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 23
+        },
+        "youtube": null
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 26,
+      "editorial_id": "fam-ohtli-story",
+      "anchor_id": "ohtli-story",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "en",
+      "dog_name": "Ohtli",
+      "family": "Familia de Ohtli",
+      "location": "Estados Unidos",
+      "location_en": "United States",
+      "title": {
+        "es": "La historia de Ohtli — The Xolos Ramírez Show",
+        "en": "Ohtli’s Story — The Xolos Ramírez Show"
+      },
+      "quotes": {
+        "es": [
+          "Episodio 22 de The Xolos Ramírez Show sobre la integración familiar, temperamento y vínculo con Ohtli."
+        ],
+        "en": [
+          "Episode 22 of The Xolos Ramírez Show exploring family integration, temperament, and life alongside Ohtli."
+        ]
+      },
+      "citation": {
+        "es": "— Familia de Ohtli · The Xolos Ramírez Show (Ep. 22)",
+        "en": "— Familia de Ohtli · The Xolos Ramírez Show (Ep. 22)"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-ohtli-story.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "peertube:45LdrfKBxcDvtU39KKRbpZ/lazy-static/thumbnails/8d8a0941-0138-43df-ad53-6b9f2d7cf24d.jpg"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "18f5a39f-a02b-4d31-8ed2-e26bc32e430f",
+          "short_uuid": "45LdrfKBxcDvtU39KKRbpZ",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/45LdrfKBxcDvtU39KKRbpZ",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/45LdrfKBxcDvtU39KKRbpZ",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 22
+        },
+        "youtube": null
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 27,
+      "editorial_id": "fam-tempranillo-django",
+      "anchor_id": "tempranillo-django-nyc",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "en",
+      "dog_name": "Tempranillo Django",
+      "family": "JJ",
+      "location": "Nueva York, EE. UU.",
+      "location_en": "New York, USA",
+      "title": {
+        "es": "Tempranillo Django en Nueva York — JJ",
+        "en": "Tempranillo Django in New York City — JJ"
+      },
+      "quotes": {
+        "es": [
+          "Episodio 16 de The Xolos Ramírez Show con JJ desde Nueva York contando la vida urbana y el carácter de Tempranillo Django."
+        ],
+        "en": [
+          "Episode 16 of The Xolos Ramírez Show with JJ from New York City sharing urban life and the personality of Tempranillo Django."
+        ]
+      },
+      "citation": {
+        "es": "— JJ · The Xolos Ramírez Show (Ep. 16)",
+        "en": "— JJ · The Xolos Ramírez Show (Ep. 16)"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-tempranillo-django.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "peertube:i52S93j9D8TvxuQXvHMXLF/lazy-static/thumbnails/d2572c8d-8671-4f83-9005-333e9eb20308.jpg"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "8a3b7b37-5bf1-480a-aca7-0a3d58e14e53",
+          "short_uuid": "i52S93j9D8TvxuQXvHMXLF",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/i52S93j9D8TvxuQXvHMXLF",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/i52S93j9D8TvxuQXvHMXLF",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 16
+        },
+        "youtube": null
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 28,
+      "editorial_id": "fam-chichen-houston",
+      "anchor_id": "chichen-houston",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "en",
+      "dog_name": "Chichen",
+      "family": "Familia de Chichen",
+      "location": "Houston, Texas",
+      "location_en": "Houston, Texas",
+      "title": {
+        "es": "Chichen en Houston — The Xolos Ramírez Show",
+        "en": "Chichen’s Houston Adventures — The Xolos Ramírez Show"
+      },
+      "quotes": {
+        "es": [
+          "Episodio 14 de The Xolos Ramírez Show documentando la vida de Chichen y su familia en Houston, Texas."
+        ],
+        "en": [
+          "Episode 14 of The Xolos Ramírez Show documenting life with Chichen and family in Houston, Texas."
+        ]
+      },
+      "citation": {
+        "es": "— Familia de Chichen · The Xolos Ramírez Show (Ep. 14)",
+        "en": "— Familia de Chichen · The Xolos Ramírez Show (Ep. 14)"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-chichen-houston.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "peertube:mS7aN4P2KBi3VEhCMuF76R/lazy-static/thumbnails/2d630730-fd7e-4739-af7b-6e1d7ddbb907.webp"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "a8f5c36e-176a-48cf-91d0-180f0a71b823",
+          "short_uuid": "mS7aN4P2KBi3VEhCMuF76R",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/mS7aN4P2KBi3VEhCMuF76R",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/mS7aN4P2KBi3VEhCMuF76R",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 14
+        },
+        "youtube": null
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 29,
+      "editorial_id": "fam-itza-shelby",
+      "anchor_id": "itza-shelby",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "en",
+      "dog_name": "Itza",
+      "family": "Shelby",
+      "location": "Estados Unidos",
+      "location_en": "United States",
+      "title": {
+        "es": "Itza y Shelby — The Xolos Ramírez Show",
+        "en": "Itza & Shelby — The Xolos Ramírez Show"
+      },
+      "quotes": {
+        "es": [
+          "Episodio 10 de The Xolos Ramírez Show con Shelby compartiendo el vínculo y acompañamiento junto a Itza."
+        ],
+        "en": [
+          "Episode 10 of The Xolos Ramírez Show featuring Shelby sharing her bond and daily routine with Itza."
+        ]
+      },
+      "citation": {
+        "es": "— Shelby · The Xolos Ramírez Show (Ep. 10)",
+        "en": "— Shelby · The Xolos Ramírez Show (Ep. 10)"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-itza-shelby.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "peertube:1JLAhujA2jCSzy4NG4k8tn/lazy-static/thumbnails/6396c21e-7e9f-4411-87d1-6e484368f9c2.jpg"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "05f8b7f5-4f13-46ef-b18b-787c1b41fc57",
+          "short_uuid": "1JLAhujA2jCSzy4NG4k8tn",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/1JLAhujA2jCSzy4NG4k8tn",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/1JLAhujA2jCSzy4NG4k8tn",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 10
+        },
+        "youtube": null
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 30,
+      "editorial_id": "fam-mezcal-tonalli-tinta",
+      "anchor_id": "mezcal-tonalli-tinta",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Mezcal Tonalli",
+      "family": "Familia de Mezcal Tonalli",
+      "location": "México",
+      "location_en": "Mexico",
+      "title": {
+        "es": "Mezcal Tonalli: Un vínculo plasmado en tinta",
+        "en": "Mezcal Tonalli: A Bond Captured in Ink"
+      },
+      "quotes": {
+        "es": [
+          "Episodio 09 de The Xolos Ramírez Show sobre la historia familiar detrás de Mezcal Tonalli y el significado cultural del Xoloitzcuintle."
+        ],
+        "en": [
+          "Episode 09 of The Xolos Ramírez Show exploring the family story behind Mezcal Tonalli and the cultural legacy of the Xoloitzcuintli."
+        ]
+      },
+      "citation": {
+        "es": "— Familia de Mezcal Tonalli · The Xolos Ramírez Show (Ep. 09)",
+        "en": "— Familia de Mezcal Tonalli · The Xolos Ramírez Show (Ep. 09)"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-mezcal-tonalli-tinta.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "peertube:jEnrrYqxmHx7V7kCTRBBTE/lazy-static/thumbnails/feab66a0-36fe-4884-8b66-2dcfcbee22c3.jpg"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "971ff8a3-53e9-419e-b5a2-4755217b6a88",
+          "short_uuid": "jEnrrYqxmHx7V7kCTRBBTE",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/jEnrrYqxmHx7V7kCTRBBTE",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/jEnrrYqxmHx7V7kCTRBBTE",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 9
+        },
+        "youtube": null
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 31,
+      "editorial_id": "fam-kim-ramirez",
+      "anchor_id": "kim-ramirez-luis",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Kim Ramírez",
+      "family": "Luis",
+      "location": "México",
+      "location_en": "Mexico",
+      "title": {
+        "es": "Kim Ramírez y Luis — Xoloitzcuintle con pelo",
+        "en": "Kim Ramírez & Luis — Coated Xoloitzcuintli"
+      },
+      "quotes": {
+        "es": [
+          "Episodio 08 de The Xolos Ramírez Show con Luis compartiendo la experiencia de convivir con Kim Ramírez, ejemplar de la variedad con pelo."
+        ],
+        "en": [
+          "Episode 08 of The Xolos Ramírez Show with Luis sharing his experience living with Kim Ramírez, a coated Xoloitzcuintli."
+        ]
+      },
+      "citation": {
+        "es": "— Luis · The Xolos Ramírez Show (Ep. 08)",
+        "en": "— Luis · The Xolos Ramírez Show (Ep. 08)"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-kim-ramirez.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "peertube:gq6AC1KGxQFeTS9pWzns6K/lazy-static/thumbnails/0b16b8b3-68e3-462b-b352-f38a4c398f3a.jpg"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "7cd6612d-7062-46f5-a1ab-3f3ae5774acd",
+          "short_uuid": "gq6AC1KGxQFeTS9pWzns6K",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/gq6AC1KGxQFeTS9pWzns6K",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/gq6AC1KGxQFeTS9pWzns6K",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 8
+        },
+        "youtube": null
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 32,
+      "editorial_id": "fam-juan-aragon",
+      "anchor_id": "juan-aragon-xoloitzcuintle",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "en",
+      "dog_name": "Xoloitzcuintle de Juan Aragon",
+      "family": "Juan Aragon",
+      "location": "Estados Unidos",
+      "location_en": "United States",
+      "title": {
+        "es": "Juan Aragon — De héroe marino a amante del Xoloitzcuintle",
+        "en": "Juan Aragon — Marine Hero to Xoloitzcuintle Lover"
+      },
+      "quotes": {
+        "es": [
+          "Episodio 02 de The Xolos Ramírez Show con Juan Aragon relatando cómo el Xoloitzcuintle transformó su vida cotidiana."
+        ],
+        "en": [
+          "Episode 02 of The Xolos Ramírez Show with Juan Aragon sharing how the Xoloitzcuintli transformed his daily life."
+        ]
+      },
+      "citation": {
+        "es": "— Juan Aragon · The Xolos Ramírez Show (Ep. 02)",
+        "en": "— Juan Aragon · The Xolos Ramírez Show (Ep. 02)"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-juan-aragon.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "peertube:56s5Tho2STyDAMBzPkeidi/lazy-static/thumbnails/a8582160-0c9e-4128-b3ff-8b91f2865aab.jpg"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "21275934-617b-4d14-8c67-9ecf78c86985",
+          "short_uuid": "56s5Tho2STyDAMBzPkeidi",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/56s5Tho2STyDAMBzPkeidi",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/56s5Tho2STyDAMBzPkeidi",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 2
+        },
+        "youtube": null
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    },
+    {
+      "order": 33,
+      "editorial_id": "fam-yelena-yermolenko",
+      "anchor_id": "yelena-yermolenko",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "en",
+      "dog_name": "Xoloitzcuintle de Yelena Yermolenko",
+      "family": "Yelena Yermolenko",
+      "location": "Estados Unidos",
+      "location_en": "United States",
+      "title": {
+        "es": "Yelena Yermolenko — Fuerza y nobleza ancestral",
+        "en": "Yelena Yermolenko — Barking Iron and Brawn"
+      },
+      "quotes": {
+        "es": [
+          "Episodio inaugural de The Xolos Ramírez Show con Yelena Yermolenko compartiendo su experiencia con la raza ancestral mexicana."
+        ],
+        "en": [
+          "Inaugural episode of The Xolos Ramírez Show with Yelena Yermolenko sharing her experience with Mexico’s ancient breed."
+        ]
+      },
+      "citation": {
+        "es": "— Yelena Yermolenko · The Xolos Ramírez Show (Ep. 01)",
+        "en": "— Yelena Yermolenko · The Xolos Ramírez Show (Ep. 01)"
+      },
+      "related_blog": null,
+      "poster": {
+        "src": "/img/familias/posters/fam-yelena-yermolenko.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "peertube:c9qb1mqB3h9DwpqoFS4bXV/lazy-static/thumbnails/47db7905-78f1-4a70-8a6a-36d595295fe7.jpg"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "5a415f4c-ac39-48e1-87d0-82dd7e39738b",
+          "short_uuid": "c9qb1mqB3h9DwpqoFS4bXV",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/c9qb1mqB3h9DwpqoFS4bXV",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/c9qb1mqB3h9DwpqoFS4bXV",
+          "evidence_chain": "R1/R3:show_catalog.json -> video.xolosramirez.com",
+          "show_episode_number": 1
+        },
+        "youtube": null
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      }
+    }
+  ]
+}
