@@ -20,7 +20,10 @@
       "language": "es",
       "dog_name": "Mixa Ramírez",
       "family": "Alejandro Garibotti y María Victoria Urbistondo",
-      "location": "Argentina",
+      "location": {
+        "es": "Argentina",
+        "en": "Argentina"
+      },
       "title": {
         "es": "Mixa Ramírez — The Xolos Ramírez Show",
         "en": "Mixa Ramírez — The Xolos Ramírez Show"
@@ -68,7 +71,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "summary"
     },
     {
       "order": 2,
@@ -79,7 +83,10 @@
       "language": "es",
       "dog_name": "Teyolia Ramírez",
       "family": "Graziella Domino y su esposo",
-      "location": "República Dominicana",
+      "location": {
+        "es": "República Dominicana",
+        "en": "Dominican Republic"
+      },
       "title": {
         "es": "La nueva vida de Teyolia en República Dominicana: integración familiar, cuidados y mitos al sol",
         "en": "Teyolia’s New Life in the Dominican Republic: Family Integration, Care, and Sun Myths"
@@ -125,7 +132,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "summary"
     },
     {
       "order": 3,
@@ -136,7 +144,10 @@
       "language": "es",
       "dog_name": "Luna Ramírez / Romina",
       "family": "Eduardo Téllez y su familia",
-      "location": "Monterrey, México",
+      "location": {
+        "es": "Monterrey, México",
+        "en": "Monterrey, México"
+      },
       "title": {
         "es": "Luna Ramírez / Romina — The Xolos Ramirez Show",
         "en": "Luna Ramírez / Romina — The Xolos Ramirez Show"
@@ -184,7 +195,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": true,
         "takedown_ready": true
-      }
+      },
+      "text_type": "summary"
     },
     {
       "order": 4,
@@ -195,7 +207,10 @@
       "language": "en",
       "dog_name": "Onix Ramírez",
       "family": "Adrián y su esposa",
-      "location": "Texas, EE. UU.",
+      "location": {
+        "es": "Texas, EE. UU.",
+        "en": "Texas, USA"
+      },
       "title": {
         "es": "Onix Ramírez — The Xolos Ramirez Show",
         "en": "Onix Ramírez — The Xolos Ramirez Show"
@@ -243,7 +258,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "summary"
     },
     {
       "order": 5,
@@ -254,7 +270,10 @@
       "language": "es",
       "dog_name": "Humo Ramírez",
       "family": "Luciana",
-      "location": "México",
+      "location": {
+        "es": "México",
+        "en": "Mexico"
+      },
       "title": {
         "es": "Humo Ramírez — Testimonio de Luciana",
         "en": "Humo Ramírez — Luciana’s Testimonial"
@@ -310,7 +329,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "quote"
     },
     {
       "order": 6,
@@ -321,7 +341,10 @@
       "language": "es",
       "dog_name": "Tizoc \"Tonalli\" Ramírez",
       "family": "Fonzi",
-      "location": "Ciudad de México",
+      "location": {
+        "es": "Ciudad de México",
+        "en": "Ciudad de México"
+      },
       "title": {
         "es": "Fonzi & Tizoc \"Tonalli\" Ramírez",
         "en": "Fonzi & Tizoc \"Tonalli\" Ramírez"
@@ -369,7 +392,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "summary"
     },
     {
       "order": 7,
@@ -380,7 +404,10 @@
       "language": "es",
       "dog_name": "Menta \"K'aay\" Ramírez",
       "family": "Michelle",
-      "location": "México",
+      "location": {
+        "es": "México",
+        "en": "Mexico"
+      },
       "title": {
         "es": "Menta \"K'aay\" Ramírez — Testimonio de Michelle",
         "en": "Menta \"K'aay\" Ramírez — Michelle’s Testimonial"
@@ -432,7 +459,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "quote"
     },
     {
       "order": 8,
@@ -443,7 +471,10 @@
       "language": "es",
       "dog_name": "Pepe Ramírez",
       "family": "Dayanne",
-      "location": "Caracas, Venezuela",
+      "location": {
+        "es": "Caracas, Venezuela",
+        "en": "Caracas, Venezuela"
+      },
       "title": {
         "es": "Pepe Ramírez en Venezuela — Testimonio de Dayanne",
         "en": "Pepe Ramírez in Venezuela — Dayanne’s Testimonial"
@@ -493,7 +524,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "quote"
     },
     {
       "order": 9,
@@ -504,7 +536,10 @@
       "language": "es",
       "dog_name": "Tecuani Ramírez",
       "family": "Danay",
-      "location": "Atenas, Grecia",
+      "location": {
+        "es": "Atenas, Grecia",
+        "en": "Atenas, Grecia"
+      },
       "title": {
         "es": "Tecuani Ramírez en Grecia — Testimonio de Danay",
         "en": "Tecuani Ramírez in Greece — Danay’s Testimonial"
@@ -550,7 +585,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "quote"
     },
     {
       "order": 10,
@@ -561,7 +597,10 @@
       "language": "es",
       "dog_name": "Mezcal Ramírez",
       "family": "Eliana",
-      "location": "México",
+      "location": {
+        "es": "México",
+        "en": "Mexico"
+      },
       "title": {
         "es": "Mezcal Ramírez — Testimonio de Eliana",
         "en": "Mezcal Ramírez — Eliana’s Testimonial"
@@ -607,7 +646,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "quote"
     },
     {
       "order": 11,
@@ -618,7 +658,10 @@
       "language": "es",
       "dog_name": "Edzná Ramírez",
       "family": "Miguel",
-      "location": "Nashville, EE. UU.",
+      "location": {
+        "es": "Nashville, EE. UU.",
+        "en": "Nashville, USA"
+      },
       "title": {
         "es": "Edzná Ramírez — Testimonio de Miguel",
         "en": "Edzná Ramírez — Miguel’s Testimonial"
@@ -662,7 +705,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "quote"
     },
     {
       "order": 12,
@@ -673,7 +717,10 @@
       "language": "es",
       "dog_name": "Shiny Ramírez",
       "family": "Yeiron",
-      "location": "Washington, EE. UU.",
+      "location": {
+        "es": "Washington, EE. UU.",
+        "en": "Washington, USA"
+      },
       "title": {
         "es": "Shiny Ramírez — Testimonio de Yeiron",
         "en": "Shiny Ramírez — Yeiron’s Testimonial"
@@ -719,7 +766,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "quote"
     },
     {
       "order": 13,
@@ -730,7 +778,10 @@
       "language": "es",
       "dog_name": "Maíz Ramírez",
       "family": "Edgar",
-      "location": "La Saladita, México",
+      "location": {
+        "es": "La Saladita, México",
+        "en": "La Saladita, Mexico"
+      },
       "title": {
         "es": "Maíz Ramírez — Testimonio de Edgar",
         "en": "Maíz Ramírez — Edgar’s Testimonial"
@@ -774,7 +825,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "quote"
     },
     {
       "order": 14,
@@ -785,7 +837,10 @@
       "language": "es",
       "dog_name": "Pinole Ramírez",
       "family": "Edgar",
-      "location": "México",
+      "location": {
+        "es": "México",
+        "en": "Mexico"
+      },
       "title": {
         "es": "Pinole Ramírez — Testimonio de Edgar",
         "en": "Pinole Ramírez — Edgar’s Testimonial"
@@ -829,7 +884,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "quote"
     },
     {
       "order": 15,
@@ -840,7 +896,10 @@
       "language": "es",
       "dog_name": "Sesasi y Ameyalli Ramírez",
       "family": "Carmen",
-      "location": "Guadalajara, México",
+      "location": {
+        "es": "Guadalajara, México",
+        "en": "Guadalajara, México"
+      },
       "title": {
         "es": "Sesasi y Ameyalli Ramírez — Testimonio de Carmen",
         "en": "Sesasi and Ameyalli Ramírez — Carmen’s Testimonial"
@@ -890,7 +949,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "quote"
     },
     {
       "order": 16,
@@ -901,7 +961,10 @@
       "language": "es",
       "dog_name": "Chamoy Ramírez",
       "family": "Emmanuel",
-      "location": "México",
+      "location": {
+        "es": "México",
+        "en": "Mexico"
+      },
       "title": {
         "es": "Chamoy Ramírez — Testimonio de Emmanuel",
         "en": "Chamoy Ramírez — Emmanuel’s Testimonial"
@@ -945,7 +1008,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "quote"
     },
     {
       "order": 17,
@@ -956,7 +1020,10 @@
       "language": "es",
       "dog_name": "Xaly Ramírez",
       "family": "Loida",
-      "location": "México",
+      "location": {
+        "es": "México",
+        "en": "Mexico"
+      },
       "title": {
         "es": "Xaly Ramírez — Testimonio de Loida",
         "en": "Xaly Ramírez — Loida’s Testimonial"
@@ -1000,7 +1067,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "quote"
     },
     {
       "order": 18,
@@ -1011,7 +1079,10 @@
       "language": "es",
       "dog_name": "Sesasi Ramírez",
       "family": "Lupita Segundo",
-      "location": "México",
+      "location": {
+        "es": "México",
+        "en": "Mexico"
+      },
       "title": {
         "es": "Sesasi Ramírez — Testimonio de Lupita",
         "en": "Sesasi Ramírez — Lupita’s Testimonial"
@@ -1057,7 +1128,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "quote"
     },
     {
       "order": 19,
@@ -1068,7 +1140,10 @@
       "language": "es",
       "dog_name": "Khaali Ramírez",
       "family": "Marcos",
-      "location": "México",
+      "location": {
+        "es": "México",
+        "en": "Mexico"
+      },
       "title": {
         "es": "Khaali Ramírez — Testimonio de Marcos",
         "en": "Khaali Ramírez — Marcos’s Testimonial"
@@ -1114,7 +1189,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "quote"
     },
     {
       "order": 20,
@@ -1125,7 +1201,10 @@
       "language": "es",
       "dog_name": "Itzae Ramírez",
       "family": "Jack",
-      "location": "México",
+      "location": {
+        "es": "México",
+        "en": "Mexico"
+      },
       "title": {
         "es": "Itzae Ramírez — Testimonio de Jack",
         "en": "Itzae Ramírez — Jack’s Testimonial"
@@ -1167,7 +1246,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "quote"
     },
     {
       "order": 21,
@@ -1178,7 +1258,10 @@
       "language": "es",
       "dog_name": "Mezcal Tonalli Ramírez",
       "family": "Dayanara",
-      "location": "México",
+      "location": {
+        "es": "México",
+        "en": "Mexico"
+      },
       "title": {
         "es": "Mezcal Tonalli Ramírez — Testimonio de Dayanara",
         "en": "Mezcal Tonalli Ramírez — Dayanara’s Testimonial"
@@ -1222,7 +1305,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "quote"
     },
     {
       "order": 22,
@@ -1233,7 +1317,10 @@
       "language": "es",
       "dog_name": "Nusca y Cuzamá Ramírez",
       "family": "Sandy y Luis",
-      "location": "México",
+      "location": {
+        "es": "México",
+        "en": "Mexico"
+      },
       "title": {
         "es": "Nusca y Cuzamá Ramírez — Testimonio de Sandy y Luis",
         "en": "Nusca and Cuzamá Ramírez — Sandy and Luis’s Testimonial"
@@ -1279,7 +1366,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "quote"
     },
     {
       "order": 23,
@@ -1290,8 +1378,10 @@
       "language": "en",
       "dog_name": "Yanga (Tejocote)",
       "family": "Lola & Lee",
-      "location": "Playa del Carmen, México",
-      "location_en": "Playa del Carmen, Mexico",
+      "location": {
+        "es": "Playa del Carmen, México",
+        "en": "Playa del Carmen, Mexico"
+      },
       "title": {
         "es": "Yanga (Tejocote) en Playa del Carmen — Lola y Lee",
         "en": "Yanga (Tejocote) in Playa del Carmen — Lola & Lee"
@@ -1332,7 +1422,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "summary"
     },
     {
       "order": 24,
@@ -1343,8 +1434,10 @@
       "language": "es",
       "dog_name": "Ehecatl Ramírez",
       "family": "Familia Xolos Ramírez",
-      "location": "México",
-      "location_en": "Mexico",
+      "location": {
+        "es": "México",
+        "en": "Mexico"
+      },
       "title": {
         "es": "Ehecatl Ramírez — Xolo Rojo y comunidad xolosArmy",
         "en": "Ehecatl Ramírez — Red Xolo & xolosArmy Community"
@@ -1385,7 +1478,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "summary"
     },
     {
       "order": 25,
@@ -1396,8 +1490,10 @@
       "language": "en",
       "dog_name": "Tzinzi",
       "family": "Jordan",
-      "location": "Estados Unidos",
-      "location_en": "United States",
+      "location": {
+        "es": "Estados Unidos",
+        "en": "United States"
+      },
       "title": {
         "es": "Tzinzi y Jordan — The Xolos Ramírez Show",
         "en": "Tzinzi & Jordan — The Xolos Ramírez Show"
@@ -1438,7 +1534,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "summary"
     },
     {
       "order": 26,
@@ -1449,8 +1546,10 @@
       "language": "en",
       "dog_name": "Ohtli",
       "family": "Familia de Ohtli",
-      "location": "Estados Unidos",
-      "location_en": "United States",
+      "location": {
+        "es": "Estados Unidos",
+        "en": "United States"
+      },
       "title": {
         "es": "La historia de Ohtli — The Xolos Ramírez Show",
         "en": "Ohtli’s Story — The Xolos Ramírez Show"
@@ -1491,7 +1590,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "summary"
     },
     {
       "order": 27,
@@ -1502,8 +1602,10 @@
       "language": "en",
       "dog_name": "Tempranillo Django",
       "family": "JJ",
-      "location": "Nueva York, EE. UU.",
-      "location_en": "New York, USA",
+      "location": {
+        "es": "Nueva York, EE. UU.",
+        "en": "New York, USA"
+      },
       "title": {
         "es": "Tempranillo Django en Nueva York — JJ",
         "en": "Tempranillo Django in New York City — JJ"
@@ -1544,7 +1646,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "summary"
     },
     {
       "order": 28,
@@ -1555,8 +1658,10 @@
       "language": "en",
       "dog_name": "Chichen",
       "family": "Familia de Chichen",
-      "location": "Houston, Texas",
-      "location_en": "Houston, Texas",
+      "location": {
+        "es": "Houston, Texas",
+        "en": "Houston, Texas"
+      },
       "title": {
         "es": "Chichen en Houston — The Xolos Ramírez Show",
         "en": "Chichen’s Houston Adventures — The Xolos Ramírez Show"
@@ -1597,7 +1702,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "summary"
     },
     {
       "order": 29,
@@ -1608,8 +1714,10 @@
       "language": "en",
       "dog_name": "Itza",
       "family": "Shelby",
-      "location": "Estados Unidos",
-      "location_en": "United States",
+      "location": {
+        "es": "Estados Unidos",
+        "en": "United States"
+      },
       "title": {
         "es": "Itza y Shelby — The Xolos Ramírez Show",
         "en": "Itza & Shelby — The Xolos Ramírez Show"
@@ -1650,7 +1758,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "summary"
     },
     {
       "order": 30,
@@ -1661,8 +1770,10 @@
       "language": "es",
       "dog_name": "Mezcal Tonalli",
       "family": "Familia de Mezcal Tonalli",
-      "location": "México",
-      "location_en": "Mexico",
+      "location": {
+        "es": "México",
+        "en": "Mexico"
+      },
       "title": {
         "es": "Mezcal Tonalli: Un vínculo plasmado en tinta",
         "en": "Mezcal Tonalli: A Bond Captured in Ink"
@@ -1703,7 +1814,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "summary"
     },
     {
       "order": 31,
@@ -1714,8 +1826,10 @@
       "language": "es",
       "dog_name": "Kim Ramírez",
       "family": "Luis",
-      "location": "México",
-      "location_en": "Mexico",
+      "location": {
+        "es": "México",
+        "en": "Mexico"
+      },
       "title": {
         "es": "Kim Ramírez y Luis — Xoloitzcuintle con pelo",
         "en": "Kim Ramírez & Luis — Coated Xoloitzcuintli"
@@ -1756,7 +1870,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "summary"
     },
     {
       "order": 32,
@@ -1767,8 +1882,10 @@
       "language": "en",
       "dog_name": "Xoloitzcuintle de Juan Aragon",
       "family": "Juan Aragon",
-      "location": "Estados Unidos",
-      "location_en": "United States",
+      "location": {
+        "es": "Estados Unidos",
+        "en": "United States"
+      },
       "title": {
         "es": "Juan Aragon — De héroe marino a amante del Xoloitzcuintle",
         "en": "Juan Aragon — Marine Hero to Xoloitzcuintle Lover"
@@ -1809,7 +1926,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "summary"
     },
     {
       "order": 33,
@@ -1820,8 +1938,10 @@
       "language": "en",
       "dog_name": "Xoloitzcuintle de Yelena Yermolenko",
       "family": "Yelena Yermolenko",
-      "location": "Estados Unidos",
-      "location_en": "United States",
+      "location": {
+        "es": "Estados Unidos",
+        "en": "United States"
+      },
       "title": {
         "es": "Yelena Yermolenko — Fuerza y nobleza ancestral",
         "en": "Yelena Yermolenko — Barking Iron and Brawn"
@@ -1862,7 +1982,8 @@
         "consent_scope": "public_testimonial_published",
         "contains_minor_reference": false,
         "takedown_ready": true
-      }
+      },
+      "text_type": "summary"
     }
   ]
 }

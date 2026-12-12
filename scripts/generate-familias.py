@@ -1,52 +1,86 @@
 #!/usr/bin/env python3
 """Generador determinista de testimonios.html y en/families.html desde data/familias_catalog.json."""
-import html, json, re, subprocess
+import html
+import json
+import re
 from pathlib import Path
 
 WT = Path(__file__).resolve().parent.parent
 cat = json.loads((WT / "data/familias_catalog.json").read_text(encoding="utf-8"))
 items = cat["items"]
 
+PEERTUBE_EMBED_RE = re.compile(r"^https://video\.xolosramirez\.com/videos/embed/[A-Za-z0-9]{22}$")
+PEERTUBE_WATCH_RE = re.compile(r"^https://video\.xolosramirez\.com/w/[A-Za-z0-9]{22}$")
+
+
 def render_cards(lang: str) -> str:
     out = []
     for it in items:
-        prov = it["provider"]["active"]
-        is_pt = prov == "peertube"
-        embed_url = it["provider"]["peertube"]["embed_url"] if is_pt else it["provider"]["youtube"]["embed_url"]
-        watch_url = it["provider"]["peertube"]["watch_url"] if is_pt else it["provider"]["youtube"]["watch_url"]
-        badge = "Xolos Ramírez TV" if is_pt else "YouTube"
-        title, cite, quotes = it["title"][lang], it["citation"][lang], it["quotes"][lang]
-        stage_cls = "video-stage video-stage--vertical" if it["orientation"] == "vertical" else "video-stage video-stage--horizontal"
+        assert it["provider"]["active"] == "peertube", f"Proveedor inválido en {it['editorial_id']}"
+        pt = it["provider"]["peertube"]
+        embed_url = pt["embed_url"]
+        watch_url = pt["watch_url"]
+        assert PEERTUBE_EMBED_RE.match(embed_url), f"Embed URL PeerTube inválida: {embed_url}"
+        assert PEERTUBE_WATCH_RE.match(watch_url), f"Watch URL PeerTube inválida: {watch_url}"
+
+        video_lang = it["language"]
+        video_lang_label = (
+            ("Video en español" if video_lang == "es" else "Video en inglés")
+            if lang == "es"
+            else ("Video in Spanish" if video_lang == "es" else "Video in English")
+        )
+        location_text = it["location"][lang]
+        title = it["title"][lang]
+        cite = it["citation"][lang]
+        quotes = it["quotes"][lang]
+        is_quote = it.get("text_type") == "quote"
+
+        stage_cls = (
+            "video-stage video-stage--vertical"
+            if it["orientation"] == "vertical"
+            else "video-stage video-stage--horizontal"
+        )
         play_lbl = f"Reproducir video: {title}" if lang == "es" else f"Play video: {title}"
-        watch_lbl = ("Ver en Xolos Ramírez TV ↗" if is_pt else "Ver en YouTube ↗") if lang == "es" else ("Watch on Xolos Ramírez TV ↗" if is_pt else "Watch on YouTube ↗")
+        watch_lbl = "Ver en Xolos Ramírez TV ↗" if lang == "es" else "Watch on Xolos Ramírez TV ↗"
         p = it["poster"]
+
         q_html = "\n".join(f"            <p>{html.escape(q)}</p>" for q in quotes)
+        if is_quote:
+            editorial_block = f"""            <blockquote class="familias-card__quotes">
+{q_html}
+            </blockquote>
+            <cite class="familias-card__cite">{html.escape(cite)}</cite>"""
+        else:
+            editorial_block = f"""            <div class="familias-card__summary">
+{q_html}
+            </div>
+            <p class="familias-card__attribution">{html.escape(cite)}</p>"""
+
         blog_html = ""
         if it["related_blog"]:
             bl_lbl = it["related_blog"]["label_es"] if lang == "es" else it["related_blog"]["label_en"]
-            hl = ' hreflang="es"' if lang == "en" else ""
+            hl = ' hreflang="es-MX"' if lang == "en" else ""
             blog_html = f'\n            <a class="familias-card__link" href="{html.escape(it["related_blog"]["url"])}"{hl}>{html.escape(bl_lbl)}</a>'
-        out.append(f"""        <article class="familias-card" id="{html.escape(it['anchor_id'])}" data-editorial-id="{html.escape(it['editorial_id'])}" data-provider="{prov}" data-lang="{it['language']}" data-orientation="{it['orientation']}">
+
+        out.append(f"""        <article class="familias-card" id="{html.escape(it['anchor_id'])}" data-editorial-id="{html.escape(it['editorial_id'])}" data-provider="peertube" data-lang="{video_lang}" data-orientation="{it['orientation']}">
           <div class="{stage_cls}">
-            <button type="button" class="video-facade__trigger" data-provider="{prov}" data-embed-url="{html.escape(embed_url)}" data-video-title="{html.escape(title)}" aria-label="{html.escape(play_lbl)}">
+            <button type="button" class="video-facade__trigger" data-provider="peertube" data-embed-url="{html.escape(embed_url)}" data-video-title="{html.escape(title)}" aria-label="{html.escape(play_lbl)}">
               <img class="video-facade__poster" src="{html.escape(p['src'])}" alt="{html.escape(title)}" width="{p['width']}" height="{p['height']}" loading="lazy" decoding="async" />
-              <span class="video-facade__badge">{badge}</span>
+              <span class="video-facade__badge">Xolos Ramírez TV</span>
               <span class="video-facade__play" aria-hidden="true">&#9654;</span>
             </button>
           </div>
           <div class="familias-card__body">
-            <p class="familias-card__meta">{html.escape(it['dog_name'])} · {html.escape(it['location'])}</p>
+            <p class="familias-card__meta">{html.escape(it['dog_name'])} · {html.escape(location_text)} · {html.escape(video_lang_label)}</p>
             <h3 class="familias-card__title">{html.escape(title)}</h3>
-            <blockquote class="familias-card__quotes">
-{q_html}
-            </blockquote>
-            <cite class="familias-card__cite">{html.escape(cite)}</cite>
+{editorial_block}
             <div class="familias-card__actions">
               <a class="familias-card__link" href="{html.escape(watch_url)}" target="_blank" rel="noopener noreferrer">{watch_lbl}</a>{blog_html}
             </div>
           </div>
         </article>""")
     return "\n".join(out)
+
 
 GTM_HEAD = """    <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -68,8 +102,11 @@ FONTS_ASYNC = """    <link rel="preload" as="image" href="/img/familias/hero-fam
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@400;600&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@400;600&display=swap" /></noscript>"""
 
-orig_es = subprocess.check_output(["git", "-C", str(WT), "show", "HEAD:testimonios.html"], text=True)
-JOURNEY_NEXT_ES = "\n".join(re.findall(r'<section class="journey-next".*?</section>', orig_es, flags=re.S))
+JOURNEY_NEXT_ES = """<section class="journey-next" aria-labelledby="next-step-title"><div><p class="eyebrow">Tu siguiente paso</p><h2 id="next-step-title">Imagina tu vida con un xolo</h2><p>Conoce a los ejemplares disponibles o cuéntanos cómo es tu familia para orientarte.</p></div><div class="journey-actions"><a class="btn" data-funnel-step="view_profiles" href="/xolos-disponibles.html">Ver xolos disponibles</a><a class="btn btn--secondary" data-funnel-step="contact" href="/contacto.html">Conversemos</a></div></section>
+<section class="journey-next" id="delivery-stories-link" aria-labelledby="delivery-stories-title"><div><h2 id="delivery-stories-title">Las historias detrás de cada encuentro</h2><p>Conoce entregas documentadas y noticias de nuestras familias en México y el extranjero.</p><a class="text-link" href="/entregas.html">Explorar historias de entregas</a></div></section>"""
+
+es_count = sum(1 for x in items if x["language"] == "es")
+en_count = sum(1 for x in items if x["language"] == "en")
 
 es_html = f"""<!DOCTYPE html>
 <html lang="es">
@@ -129,8 +166,8 @@ es_html = f"""<!DOCTYPE html>
         <div class="familias-toolbar">
           <div class="familias-filters" role="group" aria-label="Filtrar testimonios por idioma">
             <button type="button" class="familias-filter-btn" data-filter="all" aria-pressed="true">Todos ({len(items)})</button>
-            <button type="button" class="familias-filter-btn" data-filter="es" aria-pressed="false">Español ({sum(1 for x in items if x['language']=='es')})</button>
-            <button type="button" class="familias-filter-btn" data-filter="en" aria-pressed="false">Inglés ({sum(1 for x in items if x['language']=='en')})</button>
+            <button type="button" class="familias-filter-btn" data-filter="es" aria-pressed="false">Español ({es_count})</button>
+            <button type="button" class="familias-filter-btn" data-filter="en" aria-pressed="false">Inglés ({en_count})</button>
           </div>
           <p class="familias-card__meta">Mostrando <span data-filter-status>{len(items)}</span> testimonios en Xolos Ramírez TV</p>
         </div>
@@ -197,7 +234,7 @@ en_html = f"""<!DOCTYPE html>
         <li><a href="/en/available-xolos.html">Available Xolos</a></li><li><a href="/en/available-xolos.html#proceso">The process</a></li><li><a href="/en/families.html" aria-current="page">Families</a></li><li><a href="/en/blog/index.html">Blog &amp; guides</a></li>
         <li><details class="nav-universe"><summary>xolosArmy Network</summary><ul><li><a href="https://video.xolosramirez.com/" target="_blank" rel="noopener noreferrer" data-gtm="xolos-tv-nav" data-gtm-origin="nav">Xolos Ramírez TV ↗</a></li><li><a href="https://explorer.xolosarmy.xyz/" target="_blank" rel="noopener noreferrer" data-gtm="explorer-nav" data-gtm-origin="nav">Xolos Explorer ↗</a></li><li><a href="https://app.tonalli.cash/" target="_blank" rel="noopener noreferrer" data-gtm="tonalli-wallet-nav" data-gtm-origin="nav">Tonalli Wallet ↗</a></li><li><a href="/xolo-skin-care/" data-gtm="naturals-nav" data-gtm-origin="nav">Xolo Skin Care</a></li></ul></details></li>
         <li><a class="nav-contact" href="/en/contact.html">Contact</a></li>
-        <li><a class="lang-switch" href="/testimonios.html" lang="es" hreflang="es">Español</a></li>
+        <li><a class="lang-switch" href="/testimonios.html" lang="es" hreflang="es-MX">Español</a></li>
       </ul></nav>
     </div></header>
 
@@ -219,8 +256,8 @@ en_html = f"""<!DOCTYPE html>
         <div class="familias-toolbar">
           <div class="familias-filters" role="group" aria-label="Filter testimonials by language">
             <button type="button" class="familias-filter-btn" data-filter="all" aria-pressed="true">All ({len(items)})</button>
-            <button type="button" class="familias-filter-btn" data-filter="es" aria-pressed="false">Spanish ({sum(1 for x in items if x['language']=='es')})</button>
-            <button type="button" class="familias-filter-btn" data-filter="en" aria-pressed="false">English ({sum(1 for x in items if x['language']=='en')})</button>
+            <button type="button" class="familias-filter-btn" data-filter="es" aria-pressed="false">Spanish ({es_count})</button>
+            <button type="button" class="familias-filter-btn" data-filter="en" aria-pressed="false">English ({en_count})</button>
           </div>
           <p class="familias-card__meta">Showing <span data-filter-status>{len(items)}</span> testimonials on Xolos Ramírez TV</p>
         </div>

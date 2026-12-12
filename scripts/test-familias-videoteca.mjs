@@ -7,15 +7,17 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PIPE = "/home/xolosarmy/xolos-ramirez-tv-pipeline";
 
 const catalog = JSON.parse(fs.readFileSync(path.join(WT, "data/familias_catalog.json"), "utf8"));
+const fixture = JSON.parse(fs.readFileSync(path.join(WT, "data/peertube_familias_fixture.json"), "utf8"));
 const esHtml = fs.readFileSync(path.join(WT, "testimonios.html"), "utf8");
 const enHtml = fs.readFileSync(path.join(WT, "en/families.html"), "utf8");
+const cssText = fs.readFileSync(path.join(WT, "css/familias-videoteca.css"), "utf8");
+const genText = fs.readFileSync(path.join(WT, "scripts/generate-familias.py"), "utf8");
 const sitemap = fs.readFileSync(path.join(WT, "sitemap.xml"), "utf8");
 const videoteca = require(path.join(WT, "js/familias-videoteca.js"));
 
-test("O2.1 — Integridad y unicidad de 33 activos soberanos (33 PeerTube + 0 YouTube)", () => {
+test("O2.1 — Integridad, unicidad y clasificación quote vs summary de los 33 activos", () => {
   assert.equal(catalog.items.length, 33);
   assert.equal(catalog.counts.total, 33);
   assert.equal(catalog.counts.peertube, 33);
@@ -31,35 +33,50 @@ test("O2.1 — Integridad y unicidad de 33 activos soberanos (33 PeerTube + 0 Yo
   assert.equal(anchors.size, 33);
   assert.equal(shortUuids.size, 33);
   assert.equal(uuids.size, 33);
+
+  assert.equal(catalog.items.filter((i) => i.text_type === "quote").length, 17);
+  assert.equal(catalog.items.filter((i) => i.text_type === "summary").length, 16);
 });
 
-test("O2.2 — Cadena documental y estructura PeerTube de los 33 activos", () => {
-  const regInd = JSON.parse(fs.readFileSync(path.join(PIPE, "state_individual/registro_ingestas_individuales.json"), "utf8"));
-  const pepe = regInd.records.find((r) => r.editorial_id === "fam-pepe-ramirez");
+test("O2.2 — Portabilidad: fixture público autocontenido (y cruce opcional XR_TV_PIPELINE_DIR)", () => {
+  assert.equal(fixture.total, 33);
+  assert.equal(fixture.records.length, 33);
+  const byId = new Map(fixture.records.map((r) => [r.editorial_id, r]));
 
   for (const it of catalog.items) {
     assert.equal(it.provider.active, "peertube");
     assert.equal(it.provider.youtube, null);
+    assert.equal(typeof it.location.es, "string");
+    assert.equal(typeof it.location.en, "string");
+
+    const ref = byId.get(it.editorial_id);
+    assert.ok(ref, `Falta fixture público para ${it.editorial_id}`);
     const pt = it.provider.peertube;
     assert.equal(pt.channel_id, 2);
-    assert.match(pt.uuid, /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
-    assert.match(pt.short_uuid, /^[A-Za-z0-9]{22}$/);
-    assert.equal(pt.watch_url, `https://video.xolosramirez.com/w/${pt.short_uuid}`);
-    assert.equal(pt.embed_url, `https://video.xolosramirez.com/videos/embed/${pt.short_uuid}`);
+    assert.equal(pt.uuid, ref.uuid);
+    assert.equal(pt.short_uuid, ref.short_uuid);
+    assert.equal(pt.watch_url, `https://video.xolosramirez.com/w/${ref.short_uuid}`);
+    assert.equal(pt.embed_url, `https://video.xolosramirez.com/videos/embed/${ref.short_uuid}`);
+    assert.equal(it.orientation, ref.orientation);
+    assert.equal(it.aspect_ratio, ref.aspect_ratio);
+  }
 
-    if (it.editorial_id === "fam-pepe-ramirez") {
-      assert.equal(pt.uuid, pepe.uuid);
-      assert.equal(pt.short_uuid, "mpkPJvSn5NXXQfYtpBW399");
-      assert.equal(it.orientation, "vertical");
-      assert.equal(it.aspect_ratio, "9:16");
-    } else {
-      assert.equal(it.orientation, "horizontal");
-      assert.equal(it.aspect_ratio, "16:9");
-    }
+  const pipeDir = process.env.XR_TV_PIPELINE_DIR;
+  if (pipeDir) {
+    const regPath = path.join(pipeDir, "state_individual/registro_ingestas_individuales.json");
+    const regInd = JSON.parse(fs.readFileSync(regPath, "utf8"));
+    const pepe = regInd.records.find((r) => r.editorial_id === "fam-pepe-ramirez");
+    const pepeCat = catalog.items.find((i) => i.editorial_id === "fam-pepe-ramirez");
+    assert.ok(pepe && pepeCat);
+    assert.equal(pepeCat.provider.peertube.uuid, pepe.uuid);
+    assert.equal(pepeCat.provider.peertube.short_uuid, pepe.short_uuid);
   }
 });
 
-test("O2.3 — Paridad ES/EN, SEO, canonical, hreflang, sitemap y anclas históricas", () => {
+test("O2.3 — Paridad ES/EN, SEO, etiquetas lingüísticas, proporción 9:16 y generador sin git HEAD", () => {
+  assert.equal(/git\s+show\s+HEAD|subprocess/.test(genText), false, "Generador no debe depender de git/HEAD");
+  assert.match(cssText, /\.video-stage--vertical\s*\{[^}]*max-width:\s*258\.75px;[^}]*max-height:\s*460px;/s);
+
   assert.match(esHtml, /<link rel="canonical" href="https:\/\/xolosramirez\.com\/testimonios\.html"/);
   assert.match(esHtml, /hreflang="en" href="https:\/\/xolosramirez\.com\/en\/families\.html"/);
   assert.match(enHtml, /<link rel="canonical" href="https:\/\/xolosramirez\.com\/en\/families\.html"/);
@@ -67,14 +84,21 @@ test("O2.3 — Paridad ES/EN, SEO, canonical, hreflang, sitemap y anclas histór
   assert.match(sitemap, /https:\/\/xolosramirez\.com\/testimonios\.html/);
   assert.match(sitemap, /https:\/\/xolosramirez\.com\/en\/families\.html/);
 
+  assert.equal(/hreflang="es"/.test(enHtml), false, "EN debe usar hreflang='es-MX' consistente");
+  assert.equal(/EE\.\s*UU\.|República Dominicana/.test(enHtml), false, "EN no debe contener ubicaciones en español");
+
   for (const id of ["contenido-principal", "historias-reales", "carmen-ameyalli-sesasi", "pepe-ramirez-venezuela", "delivery-stories-link"]) {
     assert.ok(esHtml.includes(`id="${id}"`), `Falta ancla #${id} en ES`);
   }
   assert.equal((esHtml.match(/class="familias-card"/g) || []).length, 33);
   assert.equal((enHtml.match(/class="familias-card"/g) || []).length, 33);
+  assert.equal((esHtml.match(/class="familias-card__quotes"/g) || []).length, 17);
+  assert.equal((esHtml.match(/class="familias-card__summary"/g) || []).length, 16);
+  assert.equal((enHtml.match(/class="familias-card__quotes"/g) || []).length, 17);
+  assert.equal((enHtml.match(/class="familias-card__summary"/g) || []).length, 16);
 });
 
-test("O2.4 — Cero iframes audiovisuales iniciales, cero embeds/videos YouTube residuales y pósters locales", () => {
+test("O2.4 — Cero iframes audiovisuales iniciales, cero YouTube residual y pósters locales", () => {
   for (const [label, doc] of [["ES", esHtml], ["EN", enHtml]]) {
     const iframes = doc.match(/<iframe\b[^>]*>/gi) || [];
     assert.equal(iframes.length, 1, `${label}: solo debe existir el iframe noscript de GTM`);
@@ -93,7 +117,7 @@ test("O2.4 — Cero iframes audiovisuales iniciales, cero embeds/videos YouTube 
   }
 });
 
-test("O2.5 — Interacción click-to-play (activateFacade), sandbox, idempotencia y filtros por idioma", () => {
+test("O2.5 — Interacción click-to-play, validación estricta de URL PeerTube, sandbox e idempotencia", () => {
   const makeEl = (tag) => {
     const attrs = {};
     return {
@@ -109,6 +133,22 @@ test("O2.5 — Interacción click-to-play (activateFacade), sandbox, idempotenci
     };
   };
   const fakeDoc = { createElement: (t) => makeEl(t) };
+
+  for (const badUrl of [
+    "https://www.youtube.com/embed/o3tioapUTg8",
+    "http://video.xolosramirez.com/videos/embed/mpkPJvSn5NXXQfYtpBW399",
+    "https://evil.example/videos/embed/mpkPJvSn5NXXQfYtpBW399",
+    "https://video.xolosramirez.com/videos/embed/../../etc/passwd",
+  ]) {
+    const badStage = makeEl("div");
+    const badBtn = makeEl("button");
+    badBtn.setAttribute("data-provider", "peertube");
+    badBtn.setAttribute("data-embed-url", badUrl);
+    badBtn.parentNode = badStage;
+    badStage.children.push(badBtn);
+    assert.equal(videoteca.activateFacade(badBtn, fakeDoc), null, `Debe rechazar URL inválida: ${badUrl}`);
+    assert.equal(badStage.getAttribute("data-loaded"), null);
+  }
 
   const stagePt = makeEl("div");
   const btnPt = makeEl("button");
@@ -127,7 +167,7 @@ test("O2.5 — Interacción click-to-play (activateFacade), sandbox, idempotenci
 
   const cards = catalog.items.map((it) => ({
     hidden: false,
-    getAttribute: (k) => (k === "data-provider" ? it.provider.active : k === "data-lang" ? it.language : null),
+    getAttribute: (k) => (k === "data-lang" ? it.language : null),
   }));
   const statusEl = { textContent: "" };
   const fakeRoot = { querySelectorAll: () => cards, querySelector: () => statusEl };

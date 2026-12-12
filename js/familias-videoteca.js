@@ -1,27 +1,30 @@
 (function () {
   "use strict";
 
+  var PEERTUBE_EMBED_RE = /^https:\/\/video\.xolosramirez\.com\/videos\/embed\/(?:[A-Za-z0-9]{22}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:\?[^#]*)?$/;
+
+  function isValidPeerTubeEmbedUrl(url) {
+    return typeof url === "string" && PEERTUBE_EMBED_RE.test(url);
+  }
+
   function buildIframe(btn, doc) {
-    var provider = btn.getAttribute("data-provider") || "youtube";
+    var provider = btn.getAttribute("data-provider");
     var embedUrl = btn.getAttribute("data-embed-url") || "";
-    var title = btn.getAttribute("data-video-title") || "Video testimonial";
+    if (provider !== "peertube" || !isValidPeerTubeEmbedUrl(embedUrl)) {
+      return null;
+    }
+    var title = btn.getAttribute("data-video-title") || "Xolos Ramírez TV";
     var sep = embedUrl.indexOf("?") === -1 ? "?" : "&";
-    var src = provider === "peertube"
-      ? embedUrl + sep + "autoplay=1&title=0&warningTitle=0"
-      : embedUrl + sep + "autoplay=1&rel=0";
+    var src = embedUrl + sep + "autoplay=1&title=0&warningTitle=0";
 
     var iframe = doc.createElement("iframe");
     iframe.className = "video-facade__iframe";
     iframe.src = src;
     iframe.title = title;
     iframe.setAttribute("allowfullscreen", "");
+    iframe.setAttribute("allow", "fullscreen");
+    iframe.setAttribute("sandbox", "allow-same-origin allow-scripts allow-popups allow-forms");
     iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-    if (provider === "peertube") {
-      iframe.setAttribute("allow", "fullscreen");
-      iframe.setAttribute("sandbox", "allow-same-origin allow-scripts allow-popups allow-forms");
-    } else {
-      iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
-    }
     return iframe;
   }
 
@@ -29,6 +32,7 @@
     var stage = btn.closest ? btn.closest(".video-stage") : btn.parentNode;
     if (!stage || stage.getAttribute("data-loaded") === "true") return null;
     var iframe = buildIframe(btn, doc || document);
+    if (!iframe) return null;
     stage.setAttribute("data-loaded", "true");
     stage.replaceChild(iframe, btn);
     return iframe;
@@ -38,9 +42,8 @@
     var cards = root.querySelectorAll(".familias-card");
     var visible = 0;
     for (var i = 0; i < cards.length; i++) {
-      var prov = cards[i].getAttribute("data-provider");
       var lang = cards[i].getAttribute("data-lang");
-      var show = filterKey === "all" || lang === filterKey || prov === filterKey;
+      var show = filterKey === "all" || lang === filterKey;
       cards[i].hidden = !show;
       if (show) visible++;
     }
@@ -71,7 +74,13 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { buildIframe: buildIframe, activateFacade: activateFacade, applyFilter: applyFilter, initVideoteca: initVideoteca };
+    module.exports = {
+      isValidPeerTubeEmbedUrl: isValidPeerTubeEmbedUrl,
+      buildIframe: buildIframe,
+      activateFacade: activateFacade,
+      applyFilter: applyFilter,
+      initVideoteca: initVideoteca
+    };
   } else if (typeof document !== "undefined") {
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", function () { initVideoteca(document); });
