@@ -28,7 +28,8 @@ export const CANONICAL_PUBLIC_BIRTH_DATES = {
   nochtli: '2026-10-12',
   chok: '2026-10-12',
   xolotlquetzalli: '2026-10-19',
-  xihuitl: '2026-11-03'
+  xihuitl: '2026-11-03',
+  ometochtli: '2026-12-02'
 };
 
 /**
@@ -69,18 +70,19 @@ export const CANONICAL_PUBLIC_XOLOS = [
     publicUrl: 'https://xolosramirez.com/xolos-disponibles.html#michina'
   },
   {
-    id: 'tonatiuh',
-    name: 'Tonatiuh Ramirez',
+    id: 'ometochtli',
+    name: 'Ometochtli Ramírez',
     status: 'available',
-    variety: 'pending_confirmation',
-    size: 'miniature',
+    variety: 'hairless',
+    size: 'intermediate',
     gender: 'male',
     color: 'black',
-    ageDescription: '8 meses',
-    personalitySummary: 'Perfil público vigente de Tonatiuh Ramirez.',
+    birthDate: '2026-12-02',
+    ageDescription: 'Nacido el 2 de diciembre de 2026',
+    personalitySummary: 'En desarrollo. Comienza a descubrir el mundo bajo nuestro cuidado.',
     careConsiderations: [],
     lineageReference: 'Xolos Ramírez',
-    publicUrl: 'https://xolosramirez.com/xolos-disponibles.html'
+    publicUrl: 'https://xolosramirez.com/xolos-disponibles.html#ometochtli'
   },
   {
     id: 'xihuitl',
