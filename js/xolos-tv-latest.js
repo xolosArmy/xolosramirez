@@ -113,6 +113,36 @@
     return activeBtn ? activeBtn.getAttribute("data-filter") || "all" : "all";
   }
 
+  function resolveHashTarget(doc, hashValue) {
+    if (!doc || typeof hashValue !== "string" || hashValue.charAt(0) !== "#") return null;
+    var rawId = hashValue.slice(1);
+    if (!rawId) return null;
+    var id = rawId;
+    try {
+      id = decodeURIComponent(rawId);
+    } catch (_) {
+      id = rawId;
+    }
+    return typeof doc.getElementById === "function" ? doc.getElementById(id) : null;
+  }
+
+  function revealGroupForHash(doc, hashValue, shouldScroll) {
+    var target = resolveHashTarget(doc, hashValue);
+    var group = target && target.closest ? target.closest("[data-xr-group]") : null;
+    var wasGroupHidden = Boolean(group && group.hidden);
+
+    syncCatalogFilter(doc, detectActiveFilter(doc));
+
+    if (group && group.hidden) {
+      group.hidden = false;
+    }
+
+    if (shouldScroll && wasGroupHidden && target && typeof target.scrollIntoView === "function") {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    return { target: target, group: group, wasGroupHidden: wasGroupHidden };
+  }
+
   function initXolosTvLatest(doc, win) {
     var d = doc || document;
     var w = win || window;
@@ -165,14 +195,32 @@
       });
     }
 
-    /* Atribución asistida hacia el flujo activo de conversión (#consulta / videollamada), sin PII */
+    /* Revelar el grupo del perfil antes del salto al ancla si el usuario tenía otro filtro activo */
     d.addEventListener("click", function (ev) {
-      var target = ev.target && ev.target.closest ? ev.target.closest('a[data-funnel-step="contact"], a[href*="calendar.app.google"], a[href*="meet.google.com"]') : null;
-      if (!target) return;
+      var anchor = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+      if (anchor) {
+        var href = anchor.getAttribute("href") || "";
+        var target = resolveHashTarget(d, href);
+        var group = target && target.closest ? target.closest("[data-xr-group]") : null;
+        if (group && (group.hidden || target.hidden)) {
+          var allBtn = d.querySelector('[data-profile-filters] [data-filter="all"]');
+          if (allBtn && typeof allBtn.click === "function" && detectActiveFilter(d) !== "all") {
+            allBtn.click();
+          }
+          group.hidden = false;
+          if (w && w.location && w.location.hash === href && typeof target.scrollIntoView === "function") {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      }
+
+      /* Atribución asistida hacia el flujo activo de conversión (#consulta / videollamada), sin PII */
+      var cta = ev.target && ev.target.closest ? ev.target.closest('a[data-funnel-step="contact"], a[href*="calendar.app.google"], a[href*="meet.google.com"]') : null;
+      if (!cta) return;
       var lastVideo = getTvEngagement(w);
       if (!lastVideo) return;
-      var href = target.getAttribute("href") || "";
-      var channel = /calendar\.app\.google|meet\.google\.com/i.test(href) ? "video_call" : "contact_form";
+      var ctaHref = cta.getAttribute("href") || "";
+      var channel = /calendar\.app\.google|meet\.google\.com/i.test(ctaHref) ? "video_call" : "contact_form";
       pushDataLayer(w, {
         event: "xr_tv_assisted_intent",
         page_lang: lang,
@@ -198,9 +246,9 @@
         observer.observe(toolbar, { attributes: true, subtree: true, attributeFilter: ["aria-pressed"] });
       }
       w.addEventListener("hashchange", function () {
-        w.setTimeout(refresh, 0);
+        revealGroupForHash(d, w.location ? w.location.hash : "", true);
       });
-      refresh();
+      revealGroupForHash(d, w.location ? w.location.hash : "", false);
     }
   }
 
@@ -211,6 +259,7 @@
       activateFacade: activateFacade,
       restoreStage: restoreStage,
       syncCatalogFilter: syncCatalogFilter,
+      revealGroupForHash: revealGroupForHash,
       initXolosTvLatest: initXolosTvLatest
     };
   } else if (typeof document !== "undefined") {

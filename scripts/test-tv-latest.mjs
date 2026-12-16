@@ -45,8 +45,12 @@ test("ES/EN colocan Disponibles -> Xolos Ramírez TV -> Reservados, sin bloque d
   ]) {
     const clean = stripComments(rawHtml);
 
-    // 1. Retiro del bloque antiguo duplicado
-    assert.equal(/class="live-show/.test(clean), false, `${label}: aún existe sección .live-show antigua`);
+    // 1. Retiro del bloque antiguo duplicado sin falsos positivos con .live-show__video en historia y propósito
+    assert.equal(
+      /<section\b[^>]*\bclass="[^"]*\blive-show(?:\s|")/.test(clean),
+      false,
+      `${label}: aún existe sección <section class="live-show"> antigua`
+    );
     assert.equal(/Último The Xolos Ramirez Show|Latest The Xolos Ramirez Show/.test(clean), false, `${label}: persiste título antiguo`);
 
     // 2. Presencia de franja superior y bloque principal
@@ -170,26 +174,59 @@ test("js/xolos-tv-latest.js valida URLs PeerTube, inyecta iframe seguro, mantien
   assert.equal(fakeWin.dataLayer.length, 2);
   assert.equal(fakeWin.dataLayer[0].event, "xr_tv_facade_play");
   assert.equal(fakeWin.dataLayer[1].video_id, "uKWL9YFFJnsbd3nT8PLcod");
+});
 
-  // Sincronización de grupos con filtros del catálogo
+test("navegación a #perfil desde filtro Reservados revela el grupo padre y ejecuta scrollIntoView", () => {
+  const makeEl = (tag) => {
+    const attrs = {};
+    return {
+      tagName: tag.toUpperCase(),
+      attrs,
+      hidden: false,
+      scrolled: 0,
+      setAttribute(k, v) { attrs[k] = String(v); },
+      getAttribute(k) { return attrs[k] ?? null; },
+      scrollIntoView() { this.scrolled += 1; },
+    };
+  };
+
   const availGroup = makeEl("div");
   const resGroup = makeEl("div");
   const flow = makeEl("div");
   flow.querySelector = (sel) => (sel.includes("available") ? availGroup : sel.includes("reserved") ? resGroup : null);
-  const filterDoc = { querySelector: () => flow };
 
-  tvModule.syncCatalogFilter(filterDoc, "available");
-  assert.equal(flow.getAttribute("data-active-filter"), "available");
-  assert.equal(availGroup.hidden, false);
-  assert.equal(resGroup.hidden, true);
+  const iztacCard = makeEl("article");
+  iztacCard.closest = (sel) => (sel === "[data-xr-group]" ? availGroup : null);
 
-  tvModule.syncCatalogFilter(filterDoc, "reserved");
-  assert.equal(flow.getAttribute("data-active-filter"), "reserved");
+  let activeFilter = "reserved";
+  const fakeBtn = { getAttribute: () => activeFilter };
+  const doc = {
+    querySelector: (sel) => {
+      if (sel === "[data-xr-catalog-flow]") return flow;
+      if (sel.includes("aria-pressed")) return fakeBtn;
+      return null;
+    },
+    getElementById: (id) => (id === "iztac" ? iztacCard : null),
+  };
+
+  // 1. Usuario selecciona Reservados -> grupo disponible queda oculto
+  tvModule.syncCatalogFilter(doc, "reserved");
   assert.equal(availGroup.hidden, true);
   assert.equal(resGroup.hidden, false);
 
-  tvModule.syncCatalogFilter(filterDoc, "all");
-  assert.equal(flow.getAttribute("data-active-filter"), "all");
+  // 2. Usuario navega a #iztac (aun si journey.js dejó aria-pressed="reserved" o lo cambió a "all")
+  const res1 = tvModule.revealGroupForHash(doc, "#iztac", true);
+  assert.equal(res1.wasGroupHidden, true);
+  assert.equal(availGroup.hidden, false, "Debe revelar el grupo padre oculto");
+  assert.equal(iztacCard.scrolled, 1, "Debe reintentar scrollIntoView después de revelar el grupo");
+
+  // 3. Caso cuando journey.js ya actualizó aria-pressed a "all" durante hashchange
+  tvModule.syncCatalogFilter(doc, "reserved");
+  assert.equal(availGroup.hidden, true);
+  activeFilter = "all";
+  const res2 = tvModule.revealGroupForHash(doc, "#iztac", true);
+  assert.equal(res2.wasGroupHidden, true);
   assert.equal(availGroup.hidden, false);
-  assert.equal(resGroup.hidden, false);
+  assert.equal(flow.getAttribute("data-active-filter"), "all");
+  assert.equal(iztacCard.scrolled, 2);
 });
