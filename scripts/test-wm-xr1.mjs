@@ -180,7 +180,7 @@ test('WM-XR1: Deterministic output for get_xolo_profile and catalog accuracy', a
 
   // 5. Newly listed public profiles
   const expectedNewProfiles = [
-    ['tonatiuh', 'miniature', 'male'],
+    ['ometochtli', 'intermediate', 'male'],
     ['tlatoani', 'intermediate', 'male'],
     ['tlaxcalli', 'standard', 'female'],
     ['michina', 'miniature', 'female'],
@@ -482,7 +482,7 @@ test('WM-XR1: Public approximate age vs synthetic exact birthDate invariant', as
 
 test('WM-XR1: every ES/EN public card is discoverable with the same status', async () => {
   for (const file of ['xolos-disponibles.html', 'en/available-xolos.html']) {
-    const html = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+    const html = readFileSync(new URL('../' + file, import.meta.url), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
     const cards = [...html.matchAll(/<article\b[^>]*data-profile-card="([^"]+)"[^>]*data-profile-status="([^"]+)"[^>]*>/g)];
     assert.ok(cards.length > 0, file + ' must expose public profile cards');
     for (const [, id, status] of cards) {
@@ -509,9 +509,9 @@ test('WM-XR1: WebMCP size and status parity with every ES/EN public profile card
     ['xolos-disponibles.html', 'Talla'],
     ['en/available-xolos.html', 'Size']
   ]) {
-    const html = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+    const html = readFileSync(new URL('../' + file, import.meta.url), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
     const cards = [...html.matchAll(/<article\b[^>]*data-profile-card="([^"]+)"[^>]*data-profile-status="([^"]+)"[^>]*>/g)];
-    assert.equal(cards.length, 11, file + ': unexpected public card count'); // Tonatiuh is an existing adapter-only record.
+    assert.equal(cards.length, 12, file + ': unexpected public card count');
     const snapshot = new Map();
 
     for (const match of cards) {
@@ -521,7 +521,7 @@ test('WM-XR1: WebMCP size and status parity with every ES/EN public profile card
       const cardHtml = html.slice(match.index, end);
       const sizeMatch = cardHtml.match(new RegExp('<li>\\s*<strong>' + label + '<\\/strong>\\s*([^<]+)<\\/li>'));
       assert.ok(sizeMatch, file + ': missing ' + label + ' for ' + id);
-      const publishedSize = sizeMatch[1].trim();
+      const publishedSize = sizeMatch[1].trim().replace(/\s*\(\d+\s*[–-]\s*\d+\s*cm\)$/, '');
       const canonicalSize = sizeLabels[publishedSize];
       assert.ok(canonicalSize, file + ': unknown size "' + publishedSize + '" for ' + id);
       const profile = await PublicXolosDataAdapter.getXoloProfile({ id });
@@ -530,6 +530,8 @@ test('WM-XR1: WebMCP size and status parity with every ES/EN public profile card
       assert.equal(profile.xolo.size, canonicalSize, file + ': size mismatch for ' + id);
       snapshot.set(id, { size: canonicalSize, status });
     }
+    const active = await PublicXolosDataAdapter.listAvailableXolos();
+    assert.deepEqual(active.xolos.map(x => x.id).sort(), [...snapshot.keys()].sort(), file + ': adapter must match visible catalogue exactly');
     seenByLocale.push(snapshot);
   }
 
@@ -620,4 +622,26 @@ test('WM-XR1: Tlatoani remains public only as reserved', async () => {
       assert.equal(listed.xolos.some((x) => x.id === 'tlatoani'), status !== 'available');
     }
   }
+});
+
+
+test('WM-XR1: Ometochtli is available and hidden Tonatiuh is not discoverable', async () => {
+  const result = await PublicXolosDataAdapter.getXoloProfile({ id: 'ometochtli' });
+  assert.equal(result.found, true);
+  assert.equal(result.xolo.name, 'Ometochtli Ramírez');
+  assert.equal(result.xolo.status, 'available');
+  assert.equal(result.xolo.size, 'intermediate');
+  assert.equal(result.xolo.gender, 'male');
+  assert.equal(result.xolo.variety, 'hairless');
+  assert.equal(result.xolo.color, 'black');
+  assert.equal(result.xolo.birthDate, '2026-12-02');
+  assert.equal(result.xolo.ageDescription, 'Nacido el 2 de diciembre de 2026');
+  assert.equal(validatePublicAgeIntegrity(result.xolo).valid, true);
+  assert.equal(result.xolo.publicUrl, 'https://xolosramirez.com/xolos-disponibles.html#ometochtli');
+  const available = await PublicXolosDataAdapter.listAvailableXolos({ status: 'available', size: 'intermediate', variety: 'hairless' });
+  assert.ok(available.xolos.some(x => x.id === 'ometochtli'));
+  const reserved = await PublicXolosDataAdapter.listAvailableXolos({ status: 'reserved' });
+  assert.ok(!reserved.xolos.some(x => x.id === 'ometochtli'));
+  assert.equal((await PublicXolosDataAdapter.getXoloProfile({ id: 'tonatiuh' })).found, false);
+  assert.ok(!(await PublicXolosDataAdapter.listAvailableXolos()).xolos.some(x => x.id === 'tonatiuh'));
 });
