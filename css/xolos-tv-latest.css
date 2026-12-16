@@ -1,0 +1,376 @@
+/* Bloque "Lo último en Xolos Ramírez TV" en xolos-disponibles.html y en/available-xolos.html */
+
+.xr-tv-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.9rem;
+  max-width: 1120px;
+  margin: 0 auto 1.25rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1b1713 0%, #2a2118 100%);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: #f5efe6;
+  font-size: 0.94rem;
+}
+
+.xr-tv-strip__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #f1d382;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.xr-tv-strip__link {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.xr-tv-strip__link:hover,
+.xr-tv-strip__link:focus-visible {
+  color: #f1d382;
+}
+
+/* Flujo ordenado del catálogo: Disponibles -> Xolos Ramírez TV -> Reservados */
+.xr-catalog-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.xr-catalog-group--available {
+  order: 1;
+}
+
+.xr-tv-latest {
+  order: 2;
+  padding: 2.25rem 1.5rem;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #161310 0%, #221c16 100%);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  color: #f5efe6;
+}
+
+.xr-catalog-group--reserved {
+  order: 3;
+}
+
+/* Cuando el visitante filtra únicamente Reservados, el bloque TV pasa debajo para no obstruir la vista */
+.xr-catalog-flow[data-active-filter="reserved"] .xr-catalog-group--reserved {
+  order: 1;
+}
+
+.xr-catalog-flow[data-active-filter="reserved"] .xr-tv-latest {
+  order: 2;
+}
+
+.xr-catalog-group__header {
+  max-width: 760px;
+  margin: 0 auto 1.5rem;
+  text-align: center;
+}
+
+.xr-catalog-group__eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8c6a32;
+}
+
+.xr-catalog-group__title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+}
+
+.xr-catalog-group__lead {
+  margin: 0;
+  font-size: 0.96rem;
+  opacity: 0.86;
+}
+
+.xr-tv-latest__inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.xr-tv-latest__header {
+  max-width: 760px;
+  margin: 0 0 1.75rem;
+}
+
+.xr-tv-latest__eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #e4c26b;
+}
+
+.xr-tv-latest__header h2 {
+  margin: 0 0 0.6rem;
+  color: #ffffff;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+}
+
+.xr-tv-latest__lead {
+  margin: 0;
+  color: #dfd4c5;
+  line-height: 1.55;
+}
+
+.xr-tv-latest__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.xr-tv-latest__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.xr-tv-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.xr-tv-stage-wrap {
+  width: 100%;
+  background: #0c0a08;
+}
+
+.xr-tv-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #0c0a08;
+}
+
+.xr-tv-stage--16x9 {
+  aspect-ratio: 16 / 9;
+}
+
+.xr-tv-stage--9x16 {
+  aspect-ratio: 9 / 16;
+  width: 100%;
+  max-width: 258.75px;
+  max-height: 460px;
+  margin-inline: auto;
+}
+
+.xr-tv-facade {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #0c0a08;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+}
+
+.xr-tv-facade__poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.xr-tv-facade:hover .xr-tv-facade__poster,
+.xr-tv-facade:focus-visible .xr-tv-facade__poster {
+  transform: scale(1.02);
+  opacity: 0.9;
+}
+
+.xr-tv-facade:focus-visible {
+  outline: 3px solid #f1d382;
+  outline-offset: -3px;
+}
+
+.xr-tv-facade__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 62px;
+  height: 62px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(16, 13, 10, 0.82);
+  border: 2px solid #f1d382;
+  color: #ffffff;
+  font-size: 1.45rem;
+  line-height: 1;
+  padding-left: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.xr-tv-card--compact .xr-tv-facade__play {
+  width: 48px;
+  height: 48px;
+  font-size: 1.1rem;
+}
+
+.xr-tv-facade__duration {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(12, 10, 8, 0.86);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.xr-tv-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.xr-tv-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.15rem 1.2rem 1.25rem;
+}
+
+.xr-tv-card--compact .xr-tv-card__body {
+  padding: 0.95rem 1.05rem 1.05rem;
+  gap: 0.45rem;
+}
+
+.xr-tv-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: #d7c7b2;
+}
+
+.xr-tv-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f5efe6;
+  font-weight: 600;
+}
+
+.xr-tv-badge--primary {
+  background: rgba(212, 175, 55, 0.24);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  color: #f4d98d;
+}
+
+.xr-tv-card__title {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.xr-tv-card--compact .xr-tv-card__title {
+  font-size: 1rem;
+}
+
+.xr-tv-card__summary {
+  margin: 0;
+  color: #ddd2c3;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.xr-tv-card--compact .xr-tv-card__summary {
+  font-size: 0.88rem;
+}
+
+.xr-tv-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.2rem;
+}
+
+.xr-tv-card__link {
+  color: #f1d382;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.xr-tv-card__link:hover,
+.xr-tv-card__link:focus-visible {
+  color: #ffffff;
+}
+
+.xr-tv-latest__footer {
+  margin-top: 1.75rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.xr-tv-channel-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.25rem;
+  border-radius: 999px;
+  background: #d4af37;
+  color: #161310;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.xr-tv-channel-cta:hover,
+.xr-tv-channel-cta:focus-visible {
+  background: #e6c65c;
+  color: #161310;
+}
+
+@media (max-width: 920px) {
+  .xr-tv-latest__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .xr-tv-latest {
+    padding: 1.5rem 1rem;
+    border-radius: 14px;
+  }
+  .xr-tv-strip {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}

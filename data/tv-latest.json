@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "channel_url": "https://video.xolosramirez.com/",
+  "updated_at": "2026-12-16",
+  "items": [
+    {
+      "slot": "featured",
+      "short_uuid": "bmNqXNMST3iLXz1KxP2Uey",
+      "program": {
+        "es": "Café con Xolos Ramírez",
+        "en": "Café con Xolos Ramírez"
+      },
+      "published_at": "2026-12-15",
+      "date_label": {
+        "es": "15 dic 2026",
+        "en": "Dec 15, 2026"
+      },
+      "duration": "10:08",
+      "aspect_ratio": "16:9",
+      "poster": {
+        "src": "/img/tv/tv-iztak-cafe-2026-12-15.webp",
+        "width": 960,
+        "height": 540
+      },
+      "related_profile_id": "iztac",
+      "es": {
+        "title": "Iztak Ramírez — Personalidad Xolo y mitología de Xólotl",
+        "summary": "Conoce la serenidad, curiosidad y respuesta al tacto de Iztak Ramírez en una sesión completa desde nuestro criadero.",
+        "poster_alt": "Miniatura del episodio Café con Xolos Ramírez con Iztak Ramírez"
+      },
+      "en": {
+        "title": "Iztak Ramírez — Xolo Personality & Xólotl Mythology",
+        "summary": "Explore Iztak Ramírez's calm temperament, curiosity, and gentle touch session filmed at our kennel.",
+        "poster_alt": "Thumbnail of Café con Xolos Ramírez featuring Iztak Ramírez"
+      }
+    },
+    {
+      "slot": "recent_2",
+      "short_uuid": "uKWL9YFFJnsbd3nT8PLcod",
+      "program": {
+        "es": "Tacto Ancestral",
+        "en": "Tacto Ancestral"
+      },
+      "published_at": "2026-12-15",
+      "date_label": {
+        "es": "15 dic 2026",
+        "en": "Dec 15, 2026"
+      },
+      "duration": "12:10",
+      "aspect_ratio": "16:9",
+      "poster": {
+        "src": "/img/tv/tv-atlixco-tacto-2026-12-15.webp",
+        "width": 960,
+        "height": 540
+      },
+      "related_profile_id": "atlixco",
+      "es": {
+        "title": "Atlixco Ramírez — sesión de observación y contacto",
+        "summary": "Observación respetuosa del lenguaje corporal y respuesta al contacto con Atlixco Ramírez.",
+        "poster_alt": "Miniatura del episodio Tacto Ancestral con Atlixco Ramírez"
+      },
+      "en": {
+        "title": "Atlixco Ramírez — Observation & Gentle Contact Session",
+        "summary": "Respectful observation of Atlixco Ramírez's body language and response to gentle handling.",
+        "poster_alt": "Thumbnail of Tacto Ancestral featuring Atlixco Ramírez"
+      }
+    },
+    {
+      "slot": "recent_3",
+      "short_uuid": "4J63vNgRaHtm6KGBNNrJtK",
+      "program": {
+        "es": "Origen de Xolos Ramírez",
+        "en": "Origins of Xolos Ramírez"
+      },
+      "published_at": "2026-12-12",
+      "date_label": {
+        "es": "12 dic 2026",
+        "en": "Dec 12, 2026"
+      },
+      "duration": "08:07",
+      "aspect_ratio": "16:9",
+      "poster": {
+        "src": "/img/tv/tv-origen-criadero-2026-12-12.webp",
+        "width": 960,
+        "height": 540
+      },
+      "related_profile_id": null,
+      "es": {
+        "title": "Así comenzó nuestro criadero Xoloitzcuintle",
+        "summary": "La historia familiar, filosofía de preservación y criterios éticos detrás del linaje Xolos Ramírez.",
+        "poster_alt": "Miniatura del episodio Así comenzó nuestro criadero Xoloitzcuintle"
+      },
+      "en": {
+        "title": "How Our Xoloitzcuintle Kennel Began",
+        "summary": "The family story, preservation philosophy, and ethical standards behind the Xolos Ramírez lineage.",
+        "poster_alt": "Thumbnail of How Our Xoloitzcuintle Kennel Began"
+      }
+    }
+  ]
+}
