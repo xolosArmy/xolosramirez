@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "channel_url": "https://video.xolosramirez.com/",
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-18",
   "items": [
     {
       "slot": "featured",
@@ -67,33 +67,33 @@
     },
     {
       "slot": "recent_3",
-      "short_uuid": "4J63vNgRaHtm6KGBNNrJtK",
+      "short_uuid": "admHzziDiQAGDQMjxPJZ9x",
       "program": {
-        "es": "Origen de Xolos Ramírez",
-        "en": "Origins of Xolos Ramírez"
+        "es": "Registro Sanitario",
+        "en": "Health Record"
       },
-      "published_at": "2026-12-12",
+      "published_at": "2026-12-18",
       "date_label": {
-        "es": "12 dic 2026",
-        "en": "Dec 12, 2026"
+        "es": "18 dic 2026",
+        "en": "Dec 18, 2026"
       },
-      "duration": "08:07",
+      "duration": "06:07",
       "aspect_ratio": "16:9",
       "poster": {
-        "src": "/img/tv/tv-origen-criadero-2026-12-12.webp",
+        "src": "/img/tv/tv-xihuitl-vacunacion-2026-12-18.webp",
         "width": 960,
         "height": 540
       },
       "related_profile_id": null,
       "es": {
-        "title": "Así comenzó nuestro criadero Xoloitzcuintle",
-        "summary": "La historia familiar, filosofía de preservación y criterios éticos detrás del linaje Xolos Ramírez.",
-        "poster_alt": "Miniatura del episodio Así comenzó nuestro criadero Xoloitzcuintle"
+        "title": "Xihuitl Ramírez — Vacunación Puppy DP y desparasitación",
+        "summary": "Registro sanitario de Xihuitl Ramírez a sus 45 días: primera vacuna Puppy DP, desparasitación interna y registro en cartilla.",
+        "poster_alt": "Miniatura del episodio de vacunación Puppy DP y desparasitación de Xihuitl Ramírez"
       },
       "en": {
-        "title": "How Our Xoloitzcuintle Kennel Began",
-        "summary": "The family story, preservation philosophy, and ethical standards behind the Xolos Ramírez lineage.",
-        "poster_alt": "Thumbnail of How Our Xoloitzcuintle Kennel Began"
+        "title": "Xihuitl Ramírez — Puppy DP Vaccination & Deworming",
+        "summary": "Health record of Xihuitl Ramírez at 45 days old: first Puppy DP vaccination, internal deworming, and vaccination card entry.",
+        "poster_alt": "Thumbnail of Xihuitl Ramírez Puppy DP vaccination and deworming episode"
       }
     }
   ]
