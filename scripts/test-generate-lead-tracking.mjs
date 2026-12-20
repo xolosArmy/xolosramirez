@@ -485,6 +485,7 @@ for (const path of ['contacto.html', 'en/contact.html']) {
 }
 
 const profileExpectations = [
+  ['ometochtli', 'available', 'Ometochtli Ramírez'],
   ['tlatoani', 'reserved', 'Tlatoani Ramirez'],
   ['xolotlquetzalli', 'available', 'XolotlQuetzalli Ramirez'],
   ['tlaxcalli', 'reserved', 'Tlaxcalli Ramirez'],
