@@ -132,7 +132,7 @@ es_html = f"""<!DOCTYPE html>
 {FONTS_ASYNC}
     <link rel="icon" type="image/x-icon" href="/assets/xolosramirez.ico" />
     <script src="/js/journey.js?v=20260906" defer></script>
-    <script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Inicio","item":"https://xolosramirez.com/"}},{{"@type":"ListItem","position":2,"name":"Qué dicen nuestros adoptantes","item":"https://xolosramirez.com/testimonios.html"}}]}}</script>
+    <script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Inicio","item":"https://xolosramirez.com/"}},{{"@type":"ListItem","position":2,"name":"Familias Xolos Ramírez","item":"https://xolosramirez.com/testimonios.html"}}]}}</script>
   </head>
   <body class="journey-page journey-editorial">
 {GTM_BODY}
@@ -149,14 +149,14 @@ es_html = f"""<!DOCTYPE html>
     </div></header>
 
     <main id="contenido-principal">
-      <nav class="journey-breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true"> / </span><span aria-current="page">Qué dicen nuestros adoptantes</span></nav>
+      <nav class="journey-breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true"> / </span><span aria-current="page">Familias Xolos Ramírez</span></nav>
       <section class="familias-hero journey-intro">
         <div class="familias-hero__media">
           <img src="/img/familias/hero-familias-mobile.webp" srcset="/img/familias/hero-familias-mobile.webp 768w, /img/familias/hero-familias.webp 1200w" sizes="100vw" alt="Familias Xolos Ramírez con sus xoloitzcuintles" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async" />
         </div>
         <div class="container familias-hero__content">
           <p class="familias-hero__eyebrow">Videoteca de Familias · Xolos Ramírez TV</p>
-          <h1>Qué dicen nuestros adoptantes</h1>
+          <h1>Familias Xolos Ramírez</h1>
           <p>Conoce las experiencias reales de las familias que comparten su vida con un xoloitzcuintle Xolos Ramírez. Los videos se reproducen únicamente cuando tú los activas.</p>
         </div>
       </section>
