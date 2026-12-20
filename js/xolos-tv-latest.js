@@ -5,6 +5,8 @@
   var PEERTUBE_EMBED_RE = /^https:\/\/video\.xolosramirez\.com\/videos\/embed\/(?:[A-Za-z0-9]{22}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:\?[^#]*)?$/;
   var SESSION_ENGAGED_KEY = "xr_tv_engaged";
   var SESSION_LAST_VIDEO_KEY = "xr_tv_last_video";
+  var VIDEO_ID_RE = /^(?:[A-Za-z0-9]{22}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
+  var INTENT_DEDUP_MS = 1500;
 
   function isValidPeerTubeEmbedUrl(url) {
     return typeof url === "string" && PEERTUBE_EMBED_RE.test(url);
@@ -17,28 +19,77 @@
 
   function pushDataLayer(win, payload) {
     if (!win) return;
-    win.dataLayer = win.dataLayer || [];
-    win.dataLayer.push(payload);
+    try {
+      // El reenvío a GA4 corresponde a GTM. No duplicarlo con gtag aunque esté disponible.
+      // Limpiar los campos opcionales en el mismo mensaje evita heredar el video anterior en GTM.
+      win.dataLayer = win.dataLayer || [];
+      win.dataLayer.push(Object.assign({
+        video_id: undefined, tv_slot: undefined, tv_program: undefined,
+        aspect_ratio: undefined, origin: undefined, last_video_id: undefined,
+        target_channel: undefined, tv_cta_location: undefined
+      }, payload));
+    } catch (_) {
+      // Un bloqueo de analítica no debe interrumpir el reproductor ni el enlace.
+    }
+  }
+
+  function readVideoId(element) {
+    var id = element.getAttribute("data-video-id");
+    return VIDEO_ID_RE.test(id) ? id : "";
   }
 
   function markTvEngaged(win, videoId) {
-    if (!win || !win.sessionStorage || !videoId) return;
     try {
-      win.sessionStorage.setItem(SESSION_ENGAGED_KEY, "1");
-      win.sessionStorage.setItem(SESSION_LAST_VIDEO_KEY, String(videoId));
+      var storage = win.sessionStorage;
+      if (videoId) {
+        storage.setItem(SESSION_LAST_VIDEO_KEY, videoId);
+        storage.setItem(SESSION_ENGAGED_KEY, "1");
+        return true;
+      }
     } catch (_) {
-      /* sessionStorage puede estar bloqueado en modos privados estrictos */
+      /* El navegador puede bloquear el acceso o la escritura en sessionStorage. */
     }
+
+    // Si falla el nuevo episodio, evitar atribuir el siguiente contacto al anterior.
+    try {
+      win.sessionStorage.removeItem(SESSION_ENGAGED_KEY);
+      win.sessionStorage.removeItem(SESSION_LAST_VIDEO_KEY);
+    } catch (_) {
+      /* Sin acceso al almacenamiento, suspender la atribución en este documento. */
+    }
+    return false;
   }
 
   function getTvEngagement(win) {
-    if (!win || !win.sessionStorage) return null;
     try {
-      if (win.sessionStorage.getItem(SESSION_ENGAGED_KEY) !== "1") return null;
-      return win.sessionStorage.getItem(SESSION_LAST_VIDEO_KEY) || "";
+      var storage = win.sessionStorage;
+      if (storage.getItem(SESSION_ENGAGED_KEY) !== "1") return null;
+      var videoId = storage.getItem(SESSION_LAST_VIDEO_KEY);
+      return VIDEO_ID_RE.test(videoId) ? videoId : null;
     } catch (_) {
       return null;
     }
+  }
+
+  function contactChannel(link, baseURI) {
+    var url;
+    try {
+      url = new URL(link.getAttribute("href"), baseURI);
+    } catch (_) {
+      return null;
+    }
+    if (url.protocol === "mailto:") return "email";
+    if (url.protocol === "whatsapp:" && url.hostname === "send") return "whatsapp";
+    if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+    if (["wa.me", "api.whatsapp.com", "web.whatsapp.com"].includes(url.hostname)) return "whatsapp";
+    if (["calendar.app.google", "meet.google.com"].includes(url.hostname)) return "video_call";
+    return link.getAttribute("data-funnel-step") === "contact" ? "contact_form" : null;
+  }
+
+  function contactLocation(link) {
+    var location = link.getAttribute("data-cta-location");
+    if (["floating", "profile_card", "inline", "footer"].includes(location)) return location;
+    return link.closest("[data-profile-card]") ? "profile_card" : "inline";
   }
 
   function buildIframe(btn, doc) {
@@ -83,8 +134,9 @@
     stage.replaceChild(iframe, btn);
     if (state) state.activeStage = stage;
 
-    var videoId = btn.getAttribute("data-video-id") || "";
-    markTvEngaged(win, videoId);
+    var videoId = readVideoId(btn);
+    var recorded = markTvEngaged(win, videoId);
+    if (state) state.canAttribute = recorded;
     pushDataLayer(win, {
       event: "xr_tv_facade_play",
       page_lang: getLang(doc),
@@ -146,7 +198,10 @@
   function initXolosTvLatest(doc, win) {
     var d = doc || document;
     var w = win || window;
-    var state = { activeStage: null };
+    if (d._xrTvLatestInitialized) return;
+    d._xrTvLatestInitialized = true;
+    var state = { activeStage: null, canAttribute: true };
+    var recentIntents = new WeakMap();
     var lang = getLang(d);
 
     var triggers = d.querySelectorAll(".xr-tv-facade");
@@ -162,7 +217,7 @@
         pushDataLayer(w, {
           event: "xr_tv_banner_click",
           page_lang: lang,
-          video_id: banner.getAttribute("data-video-id") || "",
+          video_id: readVideoId(banner),
           origin: banner.getAttribute("data-gtm-origin") || "available-top-strip"
         });
       });
@@ -172,8 +227,8 @@
     for (var j = 0; j < watchLinks.length; j++) {
       watchLinks[j].addEventListener("click", function (ev) {
         var el = ev.currentTarget;
-        var vid = el.getAttribute("data-video-id") || "";
-        markTvEngaged(w, vid);
+        var vid = readVideoId(el);
+        state.canAttribute = markTvEngaged(w, vid);
         pushDataLayer(w, {
           event: "xr_tv_watch_external",
           page_lang: lang,
@@ -214,18 +269,25 @@
         }
       }
 
-      /* Atribución asistida hacia el flujo activo de conversión (#consulta / videollamada), sin PII */
-      var cta = ev.target && ev.target.closest ? ev.target.closest('a[data-funnel-step="contact"], a[href*="calendar.app.google"], a[href*="meet.google.com"]') : null;
-      if (!cta) return;
+      // Un solo enlace, incluso al pulsar el icono o texto del botón flotante.
+      var cta = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (!cta || !state.canAttribute) return;
+      var channel = contactChannel(cta, d.baseURI);
+      if (!channel) return;
       var lastVideo = getTvEngagement(w);
       if (!lastVideo) return;
-      var ctaHref = cta.getAttribute("href") || "";
-      var channel = /calendar\.app\.google|meet\.google\.com/i.test(ctaHref) ? "video_call" : "contact_form";
+      // Independiente de main.js. No compartir estado ni enviar URL, destinatario o mensaje.
+      var now = Date.now();
+      var previous = recentIntents.get(cta);
+      if (previous && previous.video === lastVideo && previous.channel === channel &&
+          now - previous.at < INTENT_DEDUP_MS) return;
+      recentIntents.set(cta, { video: lastVideo, channel: channel, at: now });
       pushDataLayer(w, {
         event: "xr_tv_assisted_intent",
         page_lang: lang,
         last_video_id: lastVideo,
-        target_channel: channel
+        target_channel: channel,
+        tv_cta_location: contactLocation(cta)
       });
     });
 
