@@ -204,10 +204,22 @@ test('timeout aborts the request, keeps input and never confirms delivery', asyn
 test('journey analytics use a fixed step vocabulary and omit URL/profile details', async () => {
   const f = fixture();
   const link = new Element({ funnelStep: 'contact', profile: 'private@example.test' });
-  link.closest = () => link;
+  link.closest = (selector) => selector === 'a[data-funnel-step]' ? link : null;
   await f.document.emit('click', { target: link });
   assert.deepEqual(JSON.parse(JSON.stringify(f.window.dataLayer)), [{ event: 'xolos_journey_step', step: 'contact', page_type: 'available-xolos', lang: 'es' }]);
   link.dataset.funnelStep = 'private@example.test';
   await f.document.emit('click', { target: link });
   assert.equal(f.window.dataLayer.length, 1);
+});
+
+test('a personality link emits only the story click', async () => {
+  const f = fixture({ lang: 'en' });
+  const link = new Element({ personalityStory: '', profile: 'tlilxochitl' });
+  link.closest = (selector) => selector === 'a[data-personality-story]' ? link : null;
+  await f.document.emit('click', { target: link });
+  assert.equal(f.window.dataLayer.length, 1);
+  const [click] = f.window.dataLayer;
+  assert.equal(click.event, 'personality_story_click');
+  assert.equal(click.profile, 'tlilxochitl');
+  assert.equal(click.lang, 'en');
 });

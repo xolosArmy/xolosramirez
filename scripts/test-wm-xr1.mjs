@@ -28,6 +28,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
+import { profileAge } from '../js/profile-age.js';
+import { renderProfileAges } from '../js/catalog-ages.js';
 import { PublicXolosDataAdapter, validatePublicAgeIntegrity } from '../js/public-xolos-data-adapter.js';
 import { WEBMCP_TOOLS_DEFINITIONS, registerWebMcpTools } from '../js/webmcp-tools.js';
 
@@ -131,7 +133,7 @@ test('WM-XR1: Deterministic output for get_xolo_profile and catalog accuracy', a
   assert.equal(tlil.xolo.gender, 'female');
   assert.equal(tlil.xolo.status, 'available');
   assert.equal(tlil.xolo.birthDate, '2026-08-03');
-  assert.equal(tlil.xolo.ageDescription, '4 meses · nacida el 3 de agosto de 2026');
+  assert.match(tlil.xolo.ageDescription, /nacida el 3 de agosto de 2026$/);
 
   // 2. Xilonen (delivered, miniature, female; remains retrievable as historical profile)
   const xilonen = await PublicXolosDataAdapter.getXoloProfile({ id: 'xilonen' });
@@ -180,7 +182,7 @@ test('WM-XR1: Deterministic output for get_xolo_profile and catalog accuracy', a
 
   // 5. Newly listed public profiles
   const expectedNewProfiles = [
-    ['tonatiuh', 'miniature', 'male'],
+    ['ometochtli', 'intermediate', 'male'],
     ['tlatoani', 'intermediate', 'male'],
     ['tlaxcalli', 'standard', 'female'],
     ['michina', 'miniature', 'female'],
@@ -200,7 +202,7 @@ test('WM-XR1: Deterministic output for get_xolo_profile and catalog accuracy', a
     assert.equal(profile.xolo.gender, gender);
   }
 
-  for (const id of ['tonanzin', 'tonatzin', 'tonantzin']) {
+  for (const id of ['tonanzin', 'tonatzin', 'tonantzin', 'tonatiuh']) {
     assert.equal((await PublicXolosDataAdapter.getXoloProfile({ id })).found, false);
   }
 
@@ -330,6 +332,7 @@ test('WM-XR1: Ausencia de precios numéricos privados en get_price_process_infor
 test('WM-XR1: Ausencia total de PII en todos los outputs', async () => {
   const allOutputs = [
     await PublicXolosDataAdapter.listAvailableXolos(),
+    await PublicXolosDataAdapter.getXoloProfile({ id: 'ometochtli' }),
     await PublicXolosDataAdapter.getXoloProfile({ id: 'tlilxochitl' }),
     await PublicXolosDataAdapter.getXoloProfile({ id: 'xilonen' }),
     await PublicXolosDataAdapter.getXoloProfile({ id: 'oce' }),
@@ -440,7 +443,7 @@ test('WM-XR1: Public approximate age vs synthetic exact birthDate invariant', as
   // Profiles with approximate public ages (e.g. "1 mes", "Recién nacida") must NEVER synthesize exact dates.
   const tlil = await PublicXolosDataAdapter.getXoloProfile({ id: 'tlilxochitl' });
   assert.equal(tlil.xolo.birthDate, '2026-08-03', 'Tlilxóchitl birthDate is explicitly published in public card');
-  assert.equal(tlil.xolo.ageDescription, '4 meses · nacida el 3 de agosto de 2026');
+  assert.match(tlil.xolo.ageDescription, /nacida el 3 de agosto de 2026$/);
   assert.equal(validatePublicAgeIntegrity(tlil.xolo).valid, true);
 
   // Iztli now has a canonical exact birth date from the master sheet and public ES/EN cards.
@@ -448,25 +451,17 @@ test('WM-XR1: Public approximate age vs synthetic exact birthDate invariant', as
   assert.equal(iztli.xolo.birthDate, '2026-07-14');
   assert.equal(validatePublicAgeIntegrity(iztli.xolo).valid, true);
 
-  // Remaining profiles only state approximate age on public cards; birthDate must be undefined
   // Tonalli's existing date is published in her delivery article; keep it unchanged.
   const tonalli = await PublicXolosDataAdapter.getXoloProfile({ id: 'tonalli' });
   assert.equal(tonalli.xolo.birthDate, '2026-07-06');
   assert.equal(validatePublicAgeIntegrity(tonalli.xolo).valid, true);
-  const approximateDogs = ['yohualli', 'xochitl'];
-  for (const dogId of approximateDogs) {
-    const profile = await PublicXolosDataAdapter.getXoloProfile({ id: dogId });
-    assert.equal(
-      profile.xolo.birthDate,
-      undefined,
-      `Profile "${dogId}" must not synthesize an exact birthDate when only approximate age is published`
-    );
-    assert.ok(
-      profile.xolo.ageDescription,
-      `Profile "${dogId}" must expose public approximate ageDescription`
-    );
-    assert.equal(validatePublicAgeIntegrity(profile.xolo).valid, true);
-  }
+  // Xóchitl's delivery article publishes her exact date. Yohualli's remains unverified.
+  const article = readFileSync(new URL('../blog/13-11-2026-entrega-xoloitzcuintle-xochitl-ramirez.html', import.meta.url), 'utf8');
+  assert.ok(article.includes('<time datetime="2026-07-04">4 de julio de 2026</time>'));
+  const yohualli = await PublicXolosDataAdapter.getXoloProfile({ id: 'yohualli' });
+  assert.equal(yohualli.xolo.birthDate, undefined);
+  assert.ok(yohualli.xolo.ageDescription);
+  assert.equal(validatePublicAgeIntegrity(yohualli.xolo).valid, true);
 
   // Negative test: verify that injecting a synthetic exact birthDate without a canonical public source fails
   const syntheticDog = {
@@ -480,23 +475,59 @@ test('WM-XR1: Public approximate age vs synthetic exact birthDate invariant', as
 });
 
 
-test('WM-XR1: every ES/EN public card is discoverable with the same status', async () => {
-  for (const file of ['xolos-disponibles.html', 'en/available-xolos.html']) {
-    const html = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
-    const cards = [...html.matchAll(/<article\b[^>]*data-profile-card="([^"]+)"[^>]*data-profile-status="([^"]+)"[^>]*>/g)];
-    assert.ok(cards.length > 0, file + ' must expose public profile cards');
-    for (const [, id, status] of cards) {
-      const result = await PublicXolosDataAdapter.getXoloProfile({ id });
-      assert.equal(result.found, true, file + ': missing adapter profile ' + id);
-      assert.equal(result.xolo.status, status, file + ': status mismatch for ' + id);
-    }
+test('ES/EN catalogue ages use completed calendar months in Mexico City', () => {
+  const on = (iso, lang = 'es') => profileAge('2026-12-02', lang, new Date(iso));
+  assert.equal(on('2026-12-02T05:59:59Z'), '');
+  assert.equal(on('2026-12-02T06:00:00Z'), 'Menos de un día');
+  assert.equal(on('2026-12-03T06:00:00Z', 'en'), '1 day');
+  assert.equal(on('2027-01-02T05:59:59Z'), '30 días');
+  assert.equal(on('2027-01-02T06:00:00Z', 'en-US'), '1 month');
+  assert.equal(on('2027-03-02T06:00:00Z'), '3 meses');
+  assert.equal(profileAge('2028-01-31', 'es', new Date('2028-02-29T12:00:00Z')), '1 mes');
+  for (const bad of [undefined, '', '2026-02-30', '02/12/2026']) {
+    assert.equal(profileAge(bad, 'en', new Date('2027-01-02T07:00:00Z')), '');
   }
 });
 
-test('WM-XR1: WebMCP size and status parity with every ES/EN public profile card', async () => {
+test('age labels refresh in both languages without WebMCP', () => {
+  for (const [lang, first, later] of [['es', 'Edad: 18 días', 'Edad: 2 meses'], ['en', 'Age: 18 days', 'Age: 2 months']]) {
+    const output = { previousElementSibling: { dateTime: '2026-12-02' } };
+    const root = { documentElement: { lang }, querySelectorAll: () => [output] };
+    renderProfileAges(root, new Date('2026-12-20T12:00:00Z'));
+    assert.equal(output.textContent, first);
+    renderProfileAges(root, new Date('2027-02-02T06:00:00Z'));
+    assert.equal(output.textContent, later);
+  }
+});
+
+test('WM-XR1: current catalogue and age descriptions update without reimporting the adapter', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-20T12:00:00Z') });
+  const available = await PublicXolosDataAdapter.listAvailableXolos({ status: 'available' });
+  const reserved = await PublicXolosDataAdapter.listAvailableXolos({ status: 'reserved' });
+  assert.deepEqual(available.xolos.map(x => x.id).sort(), ['atlixco', 'iztac', 'ometochtli', 'tlilxochitl', 'xolotlquetzalli']);
+  assert.equal(reserved.total, 7);
+  const { xolo } = await PublicXolosDataAdapter.getXoloProfile({ id: 'ometochtli' });
+  assert.equal(xolo.birthDate, '2026-12-02');
+  assert.equal(xolo.publicUrl, 'https://xolosramirez.com/xolos-disponibles.html#ometochtli');
+  assert.equal(xolo.variety, 'hairless');
+  assert.equal(xolo.color, 'black');
+  assert.equal(xolo.ageDescription, '18 días · nacido el 2 de diciembre de 2026');
+  const filtered = await PublicXolosDataAdapter.listAvailableXolos({ status: 'available', size: 'intermediate' });
+  assert.equal(filtered.xolos.find(x => x.id === xolo.id).ageDescription, xolo.ageDescription);
+  t.mock.timers.setTime(Date.parse('2027-01-19T06:00:00Z'));
+  const january = await PublicXolosDataAdapter.listAvailableXolos();
+  assert.equal(january.xolos.find(x => x.id === 'ometochtli').ageDescription, '1 mes · nacido el 2 de diciembre de 2026');
+  assert.equal(january.xolos.find(x => x.id === 'xolotlquetzalli').ageDescription, '3 meses · nacida el 19 de octubre de 2026');
+});
+
+test('WM-XR1: exact ES/EN parity for IDs, status, size and birth dates', async () => {
+  const listed = await PublicXolosDataAdapter.listAvailableXolos();
+  assert.equal(listed.total, 12);
   const sizeLabels = {
     'Estándar': 'standard',
     'Intermedia': 'intermediate',
+    'Intermedia (36–45 cm)': 'intermediate',
+    'Intermediate (36–45 cm)': 'intermediate',
     'Miniatura': 'miniature',
     'Standard': 'standard',
     'Intermediate': 'intermediate',
@@ -509,9 +540,13 @@ test('WM-XR1: WebMCP size and status parity with every ES/EN public profile card
     ['xolos-disponibles.html', 'Talla'],
     ['en/available-xolos.html', 'Size']
   ]) {
-    const html = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+    const html = readFileSync(new URL('../' + file, import.meta.url), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+    assert.ok(html.includes('<script type="module" src="/js/catalog-ages.js"></script>'));
     const cards = [...html.matchAll(/<article\b[^>]*data-profile-card="([^"]+)"[^>]*data-profile-status="([^"]+)"[^>]*>/g)];
-    assert.equal(cards.length, 11, file + ': unexpected public card count'); // Tonatiuh is an existing adapter-only record.
+    assert.equal(cards.length, 12, file + ': unexpected public card count');
+    assert.equal(new Set(cards.map(card => card[1])).size, 12);
+    assert.deepEqual(cards.map(([, id, status]) => [id, status]).sort(),
+      listed.xolos.map(x => [x.id, x.status]).sort(), file + ': adapter and public cards differ');
     const snapshot = new Map();
 
     for (const match of cards) {
@@ -528,6 +563,16 @@ test('WM-XR1: WebMCP size and status parity with every ES/EN public profile card
       assert.equal(profile.found, true, file + ': missing WebMCP profile ' + id);
       assert.equal(profile.xolo.status, status, file + ': status mismatch for ' + id);
       assert.equal(profile.xolo.size, canonicalSize, file + ': size mismatch for ' + id);
+      const births = [...cardHtml.matchAll(/<time datetime="([^"]+)">[^<]+<\/time>\s*<span data-profile-age><\/span>/g)];
+      assert.deepEqual(births.map(match => match[1]), [profile.xolo.birthDate], file + ': birth date for ' + id);
+      assert.equal(validatePublicAgeIntegrity(profile.xolo).valid, true);
+      assert.doesNotMatch(profile.xolo.ageDescription + profile.xolo.personalitySummary, /recién nacid[oa]|newborn/i);
+      assert.doesNotMatch(cardHtml, /<details class="profile-videos" open>\s*<summary>[^<]*<\/summary>\s*<\/details>/);
+      if (id === 'xolotlquetzalli') {
+        assert.equal((cardHtml.match(/<details class="profile-videos"/g) || []).length, 1);
+        assert.match(cardHtml, /<iframe [^>]*w9UyEhcfb8yXuKmcXwSZBA/);
+      }
+      if (id === 'ometochtli') assert.ok(cardHtml.includes('<time datetime="2027-03-02">'));
       snapshot.set(id, { size: canonicalSize, status });
     }
     seenByLocale.push(snapshot);

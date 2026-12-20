@@ -10,10 +10,13 @@
  * - Zero PII (no customer names, private phone numbers, physical kennel addresses, or buyer notes).
  * - Zero private pricing disclosure (getPriceProcessInformation explains ethical breeding philosophy
  *   and protocol without exposing numerical price tags).
- * - Deterministic outputs.
+ * - Deterministic outputs for the same Mexico City calendar date.
  */
 
+import { profileAge } from './profile-age.js';
+
 export const CANONICAL_PUBLIC_BIRTH_DATES = {
+  ometochtli: '2026-12-02',
   michina: '2026-10-20',
   xochitl: '2026-07-04',
   tonalli: '2026-07-06',
@@ -52,6 +55,8 @@ export function validatePublicAgeIntegrity(profile) {
 
 const LEGACY_PUBLIC_PROFILE_ALIASES = Object.freeze({ oce: 'iztli', kin: 'atlixco' });
 
+const birthDateFormat = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'UTC' });
+
 export const CANONICAL_PUBLIC_XOLOS = [
   {
     id: 'michina',
@@ -61,26 +66,25 @@ export const CANONICAL_PUBLIC_XOLOS = [
     size: 'miniature',
     gender: 'female',
     color: 'black',
-    birthDate: '2026-10-20',
-    ageDescription: 'Recién nacida · 20 de octubre de 2026',
-    personalitySummary: 'Recién nacida en sus primeros días de vida. Su personalidad se irá conociendo conforme crezca.',
+    birthDate: CANONICAL_PUBLIC_BIRTH_DATES.michina,
+    personalitySummary: 'Su personalidad se irá conociendo conforme crezca.',
     careConsiderations: [],
     lineageReference: 'Xolos Ramírez',
     publicUrl: 'https://xolosramirez.com/xolos-disponibles.html#michina'
   },
   {
-    id: 'tonatiuh',
-    name: 'Tonatiuh Ramirez',
+    id: 'ometochtli',
+    name: 'Ometochtli Ramírez',
     status: 'available',
-    variety: 'pending_confirmation',
-    size: 'miniature',
+    variety: 'hairless',
+    size: 'intermediate',
     gender: 'male',
     color: 'black',
-    ageDescription: '8 meses',
-    personalitySummary: 'Perfil público vigente de Tonatiuh Ramirez.',
+    birthDate: CANONICAL_PUBLIC_BIRTH_DATES.ometochtli,
+    personalitySummary: 'En desarrollo. Comienza a descubrir el mundo bajo nuestro cuidado.',
     careConsiderations: [],
     lineageReference: 'Xolos Ramírez',
-    publicUrl: 'https://xolosramirez.com/xolos-disponibles.html'
+    publicUrl: 'https://xolosramirez.com/xolos-disponibles.html#ometochtli'
   },
   {
     id: 'xihuitl',
@@ -90,9 +94,8 @@ export const CANONICAL_PUBLIC_XOLOS = [
     size: 'miniature',
     gender: 'male',
     color: 'black',
-    birthDate: '2026-11-03',
-    ageDescription: 'Recién nacido · 3 de noviembre de 2026',
-    personalitySummary: 'Recién nacido en sus primeros días de vida. Su personalidad se irá conociendo conforme crezca.',
+    birthDate: CANONICAL_PUBLIC_BIRTH_DATES.xihuitl,
+    personalitySummary: 'Su personalidad se irá conociendo conforme crezca.',
     careConsiderations: [],
     lineageReference: 'Xolos Ramírez',
     publicUrl: 'https://xolosramirez.com/xolos-disponibles.html#xihuitl'
@@ -105,9 +108,8 @@ export const CANONICAL_PUBLIC_XOLOS = [
     size: 'intermediate',
     gender: 'male',
     color: 'black',
-    birthDate: '2026-10-13',
-    ageDescription: 'Recién nacido · 13 de octubre de 2026',
-    personalitySummary: 'Recién nacido con gran porte y vitalidad desde sus primeros instantes.',
+    birthDate: CANONICAL_PUBLIC_BIRTH_DATES.tlatoani,
+    personalitySummary: 'Gran porte y vitalidad desde sus primeros instantes.',
     careConsiderations: [],
     lineageReference: 'Xolos Ramírez',
     publicUrl: 'https://xolosramirez.com/xolos-disponibles.html#tlatoani'
@@ -120,9 +122,8 @@ export const CANONICAL_PUBLIC_XOLOS = [
     size: 'standard',
     gender: 'female',
     color: 'black',
-    birthDate: '2026-10-13',
-    ageDescription: 'Recién nacida · 13 de octubre de 2026',
-    personalitySummary: 'Recién nacida, curiosa y buscando cobijo, hija de Tabasqueña.',
+    birthDate: CANONICAL_PUBLIC_BIRTH_DATES.tlaxcalli,
+    personalitySummary: 'Curiosa y buscando cobijo, hija de Tabasqueña.',
     careConsiderations: [],
     lineageReference: 'Xolos Ramírez',
     publicUrl: 'https://xolosramirez.com/xolos-disponibles.html#tlaxcalli'
@@ -135,8 +136,7 @@ export const CANONICAL_PUBLIC_XOLOS = [
     size: 'standard',
     gender: 'male',
     color: 'black',
-    birthDate: '2026-10-16',
-    ageDescription: 'Recién nacido · 16 de octubre de 2026',
+    birthDate: CANONICAL_PUBLIC_BIRTH_DATES.atlixco,
     personalitySummary: 'Atlixco es amigable, noble y calmado.',
     careConsiderations: [],
     lineageReference: 'Xolos Ramírez',
@@ -150,8 +150,7 @@ export const CANONICAL_PUBLIC_XOLOS = [
     size: 'standard',
     gender: 'male',
     color: 'black',
-    birthDate: '2026-10-16',
-    ageDescription: 'Recién nacido · 16 de octubre de 2026',
+    birthDate: CANONICAL_PUBLIC_BIRTH_DATES.yolotl,
     personalitySummary: 'Su personalidad se irá conociendo conforme crezca.',
     careConsiderations: [],
     lineageReference: 'Xolos Ramírez',
@@ -165,8 +164,7 @@ export const CANONICAL_PUBLIC_XOLOS = [
     size: 'standard',
     gender: 'male',
     color: 'black',
-    birthDate: '2026-10-16',
-    ageDescription: 'Recién nacido · 16 de octubre de 2026',
+    birthDate: CANONICAL_PUBLIC_BIRTH_DATES.iztac,
     personalitySummary: 'Iztak es noble, sabio y calmado.',
     careConsiderations: [],
     lineageReference: 'Xolos Ramírez',
@@ -180,9 +178,8 @@ export const CANONICAL_PUBLIC_XOLOS = [
     size: 'standard',
     gender: 'male',
     color: 'bermejo',
-    birthDate: '2026-10-12',
-    ageDescription: 'Recién nacido · 12 de octubre de 2026',
-    personalitySummary: 'Recién nacido, dócil y de tonalidad rojiza buscando calor.',
+    birthDate: CANONICAL_PUBLIC_BIRTH_DATES.nochtli,
+    personalitySummary: 'Dócil y de tonalidad rojiza buscando calor.',
     careConsiderations: [],
     lineageReference: 'Xolos Ramírez',
     publicUrl: 'https://xolosramirez.com/xolos-disponibles.html#nochtli'
@@ -195,9 +192,8 @@ export const CANONICAL_PUBLIC_XOLOS = [
     size: 'standard',
     gender: 'male',
     color: 'black',
-    birthDate: '2026-10-12',
-    ageDescription: 'Recién nacido · 12 de octubre de 2026',
-    personalitySummary: 'Recién nacido de piel muy tersa, dócil y buscando cobijo constantemente.',
+    birthDate: CANONICAL_PUBLIC_BIRTH_DATES.chok,
+    personalitySummary: 'De piel muy tersa, dócil y buscando cobijo constantemente.',
     careConsiderations: [],
     lineageReference: 'Xolos Ramírez',
     publicUrl: 'https://xolosramirez.com/xolos-disponibles.html#chok'
@@ -210,8 +206,7 @@ export const CANONICAL_PUBLIC_XOLOS = [
     size: 'standard',
     gender: 'female',
     color: 'black',
-    birthDate: '2026-10-19',
-    ageDescription: 'Recién nacida · 19 de octubre de 2026',
+    birthDate: CANONICAL_PUBLIC_BIRTH_DATES.xolotlquetzalli,
     personalitySummary: 'XolotlQuetzalli es alegre, amigable y tierna.',
     careConsiderations: [],
     lineageReference: 'Xolos Ramírez',
@@ -225,8 +220,7 @@ export const CANONICAL_PUBLIC_XOLOS = [
     size: 'intermediate',
     gender: 'female',
     color: 'black',
-    birthDate: '2026-08-03',
-    ageDescription: '4 meses · nacida el 3 de agosto de 2026',
+    birthDate: CANONICAL_PUBLIC_BIRTH_DATES.tlilxochitl,
     personalitySummary: 'Tranquila, cariñosa y observadora. Tlilxóchitl es una bebé curiosa y confiada, disfruta el contacto humano y explora su entorno con una energía dulce y serena.',
     careConsiderations: [
       'Protección solar e hidratación cutánea periódica',
@@ -325,7 +319,19 @@ export const CANONICAL_PUBLIC_XOLOS = [
     lineageReference: 'Linaje Tonalli Xolos Ramírez',
     publicUrl: 'https://xolosramirez.com/blog/2026-10-11-entrega-xoloitzcuintle-tonalli-ramirez.html'
   }
-];
+].map((profile) => {
+  // Keep historical and approximate descriptions intact. Read ages at query time.
+  if (profile.status === 'delivered' || !profile.birthDate) return profile;
+  const born = profile.gender === 'female' ? 'nacida el ' : 'nacido el ';
+  const date = birthDateFormat.format(new Date(profile.birthDate + 'T00:00:00Z'));
+  return {
+    ...profile,
+    get ageDescription() {
+      const age = profileAge(profile.birthDate);
+      return age ? age + ' · ' + born + date : born + date;
+    }
+  };
+});
 
 const OFFICIAL_CONTACT_CHANNELS = {
   kennelName: 'Xolos Ramírez',
