@@ -1,72 +1,41 @@
 {
   "schema_version": "1.0",
   "channel_url": "https://video.xolosramirez.com/",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-21",
   "items": [
     {
       "slot": "featured",
-      "short_uuid": "bmNqXNMST3iLXz1KxP2Uey",
+      "short_uuid": "pWZkjs1n5GDuJ7gqYPc1qN",
       "program": {
-        "es": "Café con Xolos Ramírez",
-        "en": "Café con Xolos Ramírez"
+        "es": "The Xolos Ramírez Show",
+        "en": "The Xolos Ramírez Show"
       },
-      "published_at": "2026-12-15",
+      "published_at": "2026-12-21",
       "date_label": {
-        "es": "15 dic 2026",
-        "en": "Dec 15, 2026"
+        "es": "21 dic 2026",
+        "en": "Dec 21, 2026"
       },
-      "duration": "10:08",
+      "duration": "22:54",
       "aspect_ratio": "16:9",
       "poster": {
-        "src": "/img/tv/tv-iztak-cafe-2026-12-15.webp",
+        "src": "/img/tv/tv-xilonen-nidia-show-2026-12-21.webp",
         "width": 960,
         "height": 540
       },
-      "related_profile_id": "iztac",
+      "related_profile_id": null,
       "es": {
-        "title": "Iztak Ramírez — Personalidad Xolo y mitología de Xólotl",
-        "summary": "Conoce la serenidad, curiosidad y respuesta al tacto de Iztak Ramírez en una sesión completa desde nuestro criadero.",
-        "poster_alt": "Miniatura del episodio Café con Xolos Ramírez con Iztak Ramírez"
+        "title": "Nidia y Xilonen Ramírez: primer mes en familia",
+        "summary": "Conversamos con Nidia sobre el primer mes de Xilonen Ramírez en México: convivencia con perros mayores, piel, dentición y crianza libre.",
+        "poster_alt": "Miniatura de The Xolos Ramírez Show con Nidia y Xilonen Ramírez"
       },
       "en": {
-        "title": "Iztak Ramírez — Xolo Personality & Xólotl Mythology",
-        "summary": "Explore Iztak Ramírez's calm temperament, curiosity, and gentle touch session filmed at our kennel.",
-        "poster_alt": "Thumbnail of Café con Xolos Ramírez featuring Iztak Ramírez"
+        "title": "Nidia & Xilonen Ramírez: First Month With Family",
+        "summary": "Nidia shares Xilonen Ramírez's first month in Mexico: bonding with senior dogs, skin care, teething, and gentle raising.",
+        "poster_alt": "Thumbnail of The Xolos Ramírez Show featuring Nidia and Xilonen Ramírez"
       }
     },
     {
       "slot": "recent_2",
-      "short_uuid": "uKWL9YFFJnsbd3nT8PLcod",
-      "program": {
-        "es": "Tacto Ancestral",
-        "en": "Tacto Ancestral"
-      },
-      "published_at": "2026-12-15",
-      "date_label": {
-        "es": "15 dic 2026",
-        "en": "Dec 15, 2026"
-      },
-      "duration": "12:10",
-      "aspect_ratio": "16:9",
-      "poster": {
-        "src": "/img/tv/tv-atlixco-tacto-2026-12-15.webp",
-        "width": 960,
-        "height": 540
-      },
-      "related_profile_id": "atlixco",
-      "es": {
-        "title": "Atlixco Ramírez — sesión de observación y contacto",
-        "summary": "Observación respetuosa del lenguaje corporal y respuesta al contacto con Atlixco Ramírez.",
-        "poster_alt": "Miniatura del episodio Tacto Ancestral con Atlixco Ramírez"
-      },
-      "en": {
-        "title": "Atlixco Ramírez — Observation & Gentle Contact Session",
-        "summary": "Respectful observation of Atlixco Ramírez's body language and response to gentle handling.",
-        "poster_alt": "Thumbnail of Tacto Ancestral featuring Atlixco Ramírez"
-      }
-    },
-    {
-      "slot": "recent_3",
       "short_uuid": "admHzziDiQAGDQMjxPJZ9x",
       "program": {
         "es": "Registro Sanitario",
@@ -94,6 +63,37 @@
         "title": "Xihuitl Ramírez — Puppy DP Vaccination & Deworming",
         "summary": "Health record of Xihuitl Ramírez at 45 days old: first Puppy DP vaccination, internal deworming, and vaccination card entry.",
         "poster_alt": "Thumbnail of Xihuitl Ramírez Puppy DP vaccination and deworming episode"
+      }
+    },
+    {
+      "slot": "recent_3",
+      "short_uuid": "bmNqXNMST3iLXz1KxP2Uey",
+      "program": {
+        "es": "Café con Xolos Ramírez",
+        "en": "Café con Xolos Ramírez"
+      },
+      "published_at": "2026-12-15",
+      "date_label": {
+        "es": "15 dic 2026",
+        "en": "Dec 15, 2026"
+      },
+      "duration": "10:08",
+      "aspect_ratio": "16:9",
+      "poster": {
+        "src": "/img/tv/tv-iztak-cafe-2026-12-15.webp",
+        "width": 960,
+        "height": 540
+      },
+      "related_profile_id": "iztac",
+      "es": {
+        "title": "Iztak Ramírez — Personalidad Xolo y mitología de Xólotl",
+        "summary": "Conoce la serenidad, curiosidad y respuesta al tacto de Iztak Ramírez en una sesión completa desde nuestro criadero.",
+        "poster_alt": "Miniatura del episodio Café con Xolos Ramírez con Iztak Ramírez"
+      },
+      "en": {
+        "title": "Iztak Ramírez — Xolo Personality & Xólotl Mythology",
+        "summary": "Explore Iztak Ramírez's calm temperament, curiosity, and gentle touch session filmed at our kennel.",
+        "poster_alt": "Thumbnail of Café con Xolos Ramírez featuring Iztak Ramírez"
       }
     }
   ]
