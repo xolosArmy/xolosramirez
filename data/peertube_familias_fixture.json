@@ -1,8 +1,19 @@
 {
   "schema": "xolosarmy.tv.familias_public_fixture.v1",
   "peertube_instance": "https://video.xolosramirez.com",
-  "total": 33,
+  "total": 34,
   "records": [
+    {
+      "editorial_id": "fam-xilonen-ramirez",
+      "uuid": "c1efaf7e-37ef-41ac-9bcc-1123a01e9bc6",
+      "short_uuid": "pWZkjs1n5GDuJ7gqYPc1qN",
+      "channel_id": 2,
+      "watch_url": "https://video.xolosramirez.com/w/pWZkjs1n5GDuJ7gqYPc1qN",
+      "embed_url": "https://video.xolosramirez.com/videos/embed/pWZkjs1n5GDuJ7gqYPc1qN",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es"
+    },
     {
       "editorial_id": "fam-mixa-ramirez",
       "uuid": "db27d072-1192-4a8a-9690-ec31c5dd3d9c",

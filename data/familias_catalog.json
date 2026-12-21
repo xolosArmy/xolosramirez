@@ -4,15 +4,78 @@
   "option": "O2_33_PEERTUBE_SOVEREIGN",
   "peertube_instance": "https://video.xolosramirez.com",
   "counts": {
-    "total": 33,
-    "peertube": 33,
+    "total": 34,
+    "peertube": 34,
     "youtube": 0,
-    "es": 24,
+    "es": 25,
     "en": 9
   },
   "items": [
     {
       "order": 1,
+      "editorial_id": "fam-xilonen-ramirez",
+      "anchor_id": "xilonen-ramirez",
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "language": "es",
+      "dog_name": "Xilonen Ramírez",
+      "family": "Nidia De La Torre",
+      "location": {
+        "es": "México",
+        "en": "Mexico"
+      },
+      "title": {
+        "es": "Xilonen Ramírez — The Xolos Ramírez Show",
+        "en": "Xilonen Ramírez — The Xolos Ramírez Show"
+      },
+      "quotes": {
+        "es": [
+          "Nidia comparte cómo ha sido el primer mes de Xilonen Ramírez en familia en México: su adaptación junto a dos perros mayores, el vínculo cotidiano y la calidez de convivir con un xoloitzcuintle.",
+          "Una conversación sobre crianza libre, paseos con correa, baños de sol, cuidado de la piel con aceite de coco, alimentación natural y la caída de su primer diente de leche."
+        ],
+        "en": [
+          "Nidia shares Xilonen Ramírez’s first month with her family in Mexico: settling in alongside two senior dogs, their daily bond, and the warmth of living with a Xoloitzcuintli.",
+          "A conversation about gentle raising, leash walks, sunbathing, coconut-oil skin care, natural nutrition, and losing her first baby tooth."
+        ]
+      },
+      "citation": {
+        "es": "— Nidia De La Torre sobre Xilonen Ramírez",
+        "en": "— Nidia De La Torre on Xilonen Ramírez"
+      },
+      "related_blog": {
+        "url": "/blog/2026-12-21-the-xolos-ramirez-show-nidia-xilonen-ramirez.html",
+        "label_es": "Leer la crónica del episodio de Xilonen Ramírez",
+        "label_en": "Read Xilonen Ramírez’s episode chronicle (ES)"
+      },
+      "poster": {
+        "src": "/img/familias/posters/fam-xilonen-ramirez.webp",
+        "width": 640,
+        "height": 360,
+        "provenance": "repo:img/tv/tv-xilonen-nidia-show-2026-12-21.webp"
+      },
+      "provider": {
+        "active": "peertube",
+        "peertube": {
+          "uuid": "c1efaf7e-37ef-41ac-9bcc-1123a01e9bc6",
+          "short_uuid": "pWZkjs1n5GDuJ7gqYPc1qN",
+          "channel_id": 2,
+          "watch_url": "https://video.xolosramirez.com/w/pWZkjs1n5GDuJ7gqYPc1qN",
+          "embed_url": "https://video.xolosramirez.com/videos/embed/pWZkjs1n5GDuJ7gqYPc1qN",
+          "evidence_chain": "video.xolosramirez.com (playlist id=3, element=34) + TM1 2c37eb27cfbac374252b748f25f6c11685765d701c19e66332c6727d0b473020",
+          "show_episode_number": 34
+        },
+        "youtube": null,
+        "legacy_youtube_id": null
+      },
+      "privacy_governance": {
+        "consent_scope": "public_testimonial_published",
+        "contains_minor_reference": false,
+        "takedown_ready": true
+      },
+      "text_type": "summary"
+    },
+    {
+      "order": 2,
       "editorial_id": "fam-mixa-ramirez",
       "anchor_id": "mixa-ramirez",
       "orientation": "horizontal",
@@ -75,7 +138,7 @@
       "text_type": "summary"
     },
     {
-      "order": 2,
+      "order": 3,
       "editorial_id": "fam-teyolia-ramirez",
       "anchor_id": "teyolia-ramirez",
       "orientation": "horizontal",
@@ -136,7 +199,7 @@
       "text_type": "summary"
     },
     {
-      "order": 3,
+      "order": 4,
       "editorial_id": "fam-luna-romina-ramirez",
       "anchor_id": "luna-romina-ramirez",
       "orientation": "horizontal",
@@ -199,7 +262,7 @@
       "text_type": "summary"
     },
     {
-      "order": 4,
+      "order": 5,
       "editorial_id": "fam-onix-ramirez",
       "anchor_id": "onix-ramirez",
       "orientation": "horizontal",
@@ -262,7 +325,7 @@
       "text_type": "summary"
     },
     {
-      "order": 5,
+      "order": 6,
       "editorial_id": "fam-humo-ramirez",
       "anchor_id": "humo-ramirez",
       "orientation": "horizontal",
@@ -333,7 +396,7 @@
       "text_type": "quote"
     },
     {
-      "order": 6,
+      "order": 7,
       "editorial_id": "fam-tonalli-fonzi",
       "anchor_id": "tonalli-fonzi",
       "orientation": "horizontal",
@@ -396,7 +459,7 @@
       "text_type": "summary"
     },
     {
-      "order": 7,
+      "order": 8,
       "editorial_id": "fam-kaay-ramirez",
       "anchor_id": "kaay-ramirez",
       "orientation": "horizontal",
@@ -463,7 +526,7 @@
       "text_type": "quote"
     },
     {
-      "order": 8,
+      "order": 9,
       "editorial_id": "fam-pepe-ramirez",
       "anchor_id": "pepe-ramirez-venezuela",
       "orientation": "vertical",
@@ -528,7 +591,7 @@
       "text_type": "quote"
     },
     {
-      "order": 9,
+      "order": 10,
       "editorial_id": "fam-tecuani-ramirez",
       "anchor_id": "tecuani-ramirez",
       "orientation": "horizontal",
@@ -589,7 +652,7 @@
       "text_type": "quote"
     },
     {
-      "order": 10,
+      "order": 11,
       "editorial_id": "fam-mezcal-eliana",
       "anchor_id": "mezcal-eliana",
       "orientation": "horizontal",
@@ -650,7 +713,7 @@
       "text_type": "quote"
     },
     {
-      "order": 11,
+      "order": 12,
       "editorial_id": "fam-edzna-ramirez",
       "anchor_id": "edzna-ramirez",
       "orientation": "horizontal",
@@ -709,7 +772,7 @@
       "text_type": "quote"
     },
     {
-      "order": 12,
+      "order": 13,
       "editorial_id": "fam-shiny-ramirez",
       "anchor_id": "shiny-ramirez",
       "orientation": "horizontal",
@@ -770,7 +833,7 @@
       "text_type": "quote"
     },
     {
-      "order": 13,
+      "order": 14,
       "editorial_id": "fam-maiz-ramirez",
       "anchor_id": "maiz-ramirez",
       "orientation": "horizontal",
@@ -829,7 +892,7 @@
       "text_type": "quote"
     },
     {
-      "order": 14,
+      "order": 15,
       "editorial_id": "fam-pinole-ramirez",
       "anchor_id": "pinole-ramirez",
       "orientation": "horizontal",
@@ -888,7 +951,7 @@
       "text_type": "quote"
     },
     {
-      "order": 15,
+      "order": 16,
       "editorial_id": "fam-ameyalli-sesasi-carmen",
       "anchor_id": "carmen-ameyalli-sesasi",
       "orientation": "horizontal",
@@ -953,7 +1016,7 @@
       "text_type": "quote"
     },
     {
-      "order": 16,
+      "order": 17,
       "editorial_id": "fam-chamoy-ramirez",
       "anchor_id": "chamoy-ramirez",
       "orientation": "horizontal",
@@ -1012,7 +1075,7 @@
       "text_type": "quote"
     },
     {
-      "order": 17,
+      "order": 18,
       "editorial_id": "fam-xaly-ramirez",
       "anchor_id": "xaly-ramirez",
       "orientation": "horizontal",
@@ -1071,7 +1134,7 @@
       "text_type": "quote"
     },
     {
-      "order": 18,
+      "order": 19,
       "editorial_id": "fam-sesasi-lupita",
       "anchor_id": "sesasi-lupita",
       "orientation": "horizontal",
@@ -1132,7 +1195,7 @@
       "text_type": "quote"
     },
     {
-      "order": 19,
+      "order": 20,
       "editorial_id": "fam-khaali-ramirez",
       "anchor_id": "khaali-ramirez",
       "orientation": "horizontal",
@@ -1193,7 +1256,7 @@
       "text_type": "quote"
     },
     {
-      "order": 20,
+      "order": 21,
       "editorial_id": "fam-itzae-ramirez",
       "anchor_id": "itzae-ramirez",
       "orientation": "horizontal",
@@ -1250,7 +1313,7 @@
       "text_type": "quote"
     },
     {
-      "order": 21,
+      "order": 22,
       "editorial_id": "fam-mezcal-dayanara",
       "anchor_id": "mezcal-dayanara",
       "orientation": "horizontal",
@@ -1309,7 +1372,7 @@
       "text_type": "quote"
     },
     {
-      "order": 22,
+      "order": 23,
       "editorial_id": "fam-nusca-cuzama",
       "anchor_id": "nusca-cuzama",
       "orientation": "horizontal",
@@ -1370,7 +1433,7 @@
       "text_type": "quote"
     },
     {
-      "order": 23,
+      "order": 24,
       "editorial_id": "fam-yanga-tejocote",
       "anchor_id": "yanga-tejocote-playa-del-carmen",
       "orientation": "horizontal",
@@ -1426,7 +1489,7 @@
       "text_type": "summary"
     },
     {
-      "order": 24,
+      "order": 25,
       "editorial_id": "fam-ehecatl-ramirez",
       "anchor_id": "ehecatl-ramirez-xolo-rojo",
       "orientation": "horizontal",
@@ -1482,7 +1545,7 @@
       "text_type": "summary"
     },
     {
-      "order": 25,
+      "order": 26,
       "editorial_id": "fam-tzinzi-jordan",
       "anchor_id": "tzinzi-jordan",
       "orientation": "horizontal",
@@ -1538,7 +1601,7 @@
       "text_type": "summary"
     },
     {
-      "order": 26,
+      "order": 27,
       "editorial_id": "fam-ohtli-story",
       "anchor_id": "ohtli-story",
       "orientation": "horizontal",
@@ -1594,7 +1657,7 @@
       "text_type": "summary"
     },
     {
-      "order": 27,
+      "order": 28,
       "editorial_id": "fam-tempranillo-django",
       "anchor_id": "tempranillo-django-nyc",
       "orientation": "horizontal",
@@ -1650,7 +1713,7 @@
       "text_type": "summary"
     },
     {
-      "order": 28,
+      "order": 29,
       "editorial_id": "fam-chichen-houston",
       "anchor_id": "chichen-houston",
       "orientation": "horizontal",
@@ -1706,7 +1769,7 @@
       "text_type": "summary"
     },
     {
-      "order": 29,
+      "order": 30,
       "editorial_id": "fam-itza-shelby",
       "anchor_id": "itza-shelby",
       "orientation": "horizontal",
@@ -1762,7 +1825,7 @@
       "text_type": "summary"
     },
     {
-      "order": 30,
+      "order": 31,
       "editorial_id": "fam-mezcal-tonalli-tinta",
       "anchor_id": "mezcal-tonalli-tinta",
       "orientation": "horizontal",
@@ -1818,7 +1881,7 @@
       "text_type": "summary"
     },
     {
-      "order": 31,
+      "order": 32,
       "editorial_id": "fam-kim-ramirez",
       "anchor_id": "kim-ramirez-luis",
       "orientation": "horizontal",
@@ -1874,7 +1937,7 @@
       "text_type": "summary"
     },
     {
-      "order": 32,
+      "order": 33,
       "editorial_id": "fam-juan-aragon",
       "anchor_id": "juan-aragon-xoloitzcuintle",
       "orientation": "horizontal",
@@ -1930,7 +1993,7 @@
       "text_type": "summary"
     },
     {
-      "order": 33,
+      "order": 34,
       "editorial_id": "fam-yelena-yermolenko",
       "anchor_id": "yelena-yermolenko",
       "orientation": "horizontal",
