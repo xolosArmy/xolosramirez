@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xolos Ramírez TV: How We Built an Independent Video Platform to Preserve Xoloitzcuintli Memory | Xolos Ramírez</title>
+  <meta name="description" content="Documentary report on Xolos Ramírez TV (video.xolosramirez.com): preserving 33 historical episodes of The Xolos Ramírez Show, five PeerTube channels, and a sovereign family video library.">
+  <link rel="canonical" href="https://xolosramirez.com/en/blog/2026-12-24-xolos-ramirez-tv-documentary.html">
+  <link rel="alternate" hreflang="en" href="https://xolosramirez.com/en/blog/2026-12-24-xolos-ramirez-tv-documentary.html">
+  <link rel="alternate" hreflang="es-MX" href="https://xolosramirez.com/blog/2026-12-24-reportaje-xolos-ramirez-tv.html">
+  <link rel="alternate" hreflang="x-default" href="https://xolosramirez.com/blog/2026-12-24-reportaje-xolos-ramirez-tv.html">
+  <link rel="icon" href="/assets/xolosramirez.ico" type="image/x-icon">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Xolos Ramírez">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Xolos Ramírez TV: How We Built an Independent Video Platform to Preserve Xoloitzcuintli Memory">
+  <meta property="og:description" content="From SHA-256 preservation of 33 historical episodes to our independent PeerTube platform and 34 sovereign family testimonials.">
+  <meta property="og:url" content="https://xolosramirez.com/en/blog/2026-12-24-xolos-ramirez-tv-documentary.html">
+  <meta property="og:image" content="https://xolosramirez.com/img/tv/tv-origen-criadero-2026-12-12.webp">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Documentary still from the Xolos Ramírez kennel filmed for Xolos Ramírez TV">
+  <meta property="article:published_time" content="2026-12-24">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Xolos Ramírez TV: Our Independent Video Platform for Xoloitzcuintli Memory">
+  <meta name="twitter:description" content="Documentary report on the creation, 14-hour 58-minute historical archive, and live web integration of Xolos Ramírez TV.">
+  <meta name="twitter:image" content="https://xolosramirez.com/img/tv/tv-origen-criadero-2026-12-12.webp">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Xolos Ramírez TV: How We Built an Independent Video Platform to Preserve Xoloitzcuintli Memory",
+  "description": "Documentary report on Xolos Ramírez TV (video.xolosramirez.com): preserving 33 historical episodes of The Xolos Ramírez Show, five PeerTube channels, and a sovereign family video library.",
+  "mainEntityOfPage": "https://xolosramirez.com/en/blog/2026-12-24-xolos-ramirez-tv-documentary.html",
+  "inLanguage": "en",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "articleSection": "Documentary Report · Xolos Ramírez TV",
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://xolosramirez.com/img/tv/tv-origen-criadero-2026-12-12.webp",
+    "width": 960,
+    "height": 540
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Xolos Ramírez",
+    "url": "https://xolosramirez.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Xolos Ramírez",
+    "url": "https://xolosramirez.com/"
+  }
+}
+  </script>
+  <style>
+    :root {
+      --paper: #faf7f0;
+      --ink: #241d18;
+      --accent: #805116;
+      --muted: #625c55;
+      --line: #e7ddcd;
+      --card: #fffdf9;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.7 Georgia, serif; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #b47524; outline-offset: 3px; }
+    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: .6rem 1rem; font: 600 .95rem/1.4 system-ui, sans-serif; }
+    .skip-link:focus { left: 1rem; top: 1rem; z-index: 20; }
+    .site-bar { background: var(--ink); color: #fff; }
+    .site-nav { max-width: 58rem; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding: 1rem 1.25rem; font: 600 .93rem/1.5 system-ui, sans-serif; }
+    .site-nav a { color: #fff; }
+    .story { max-width: 58rem; margin: auto; padding: clamp(1.75rem, 5vw, 3.5rem) 1.25rem 2.5rem; }
+    .story-header, .prose { max-width: 42rem; margin-inline: auto; }
+    .story-meta { margin: 0; color: var(--accent); font: 600 .875rem/1.5 system-ui, sans-serif; }
+    h1 { margin: .6rem 0 1rem; font: 700 clamp(2rem, 5.5vw, 3.25rem)/1.12 Georgia, serif; text-wrap: balance; }
+    h2 { margin: 2.25rem 0 .75rem; font: 700 clamp(1.45rem, 3.5vw, 1.85rem)/1.2 Georgia, serif; text-wrap: balance; }
+    p { margin: 0 0 1rem; }
+    figure { margin: 0; }
+    figure img { width: 100%; height: auto; display: block; border-radius: .65rem; }
+    figcaption { margin-top: .55rem; color: var(--muted); font: .9rem/1.5 system-ui, sans-serif; }
+    .story-cover { max-width: 42rem; margin: 1.75rem auto; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .85rem; margin: 1.5rem 0 1.75rem; }
+    .metric-card { background: var(--card); border: 1px solid var(--line); border-radius: .65rem; padding: 1rem; text-align: center; }
+    .metric-value { display: block; font: 700 1.65rem/1.15 Georgia, serif; color: var(--accent); }
+    .metric-label { display: block; margin-top: .35rem; font: 600 .85rem/1.35 system-ui, sans-serif; color: var(--muted); }
+    .timeline { list-style: none; padding: 0 0 0 1.35rem; margin: 1.35rem 0 1.75rem; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 1.25rem .75rem; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -1.78rem; top: .45rem; width: .75rem; height: .75rem; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); }
+    .timeline-step { display: block; font: 700 .85rem/1.4 system-ui, sans-serif; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+    .timeline h3 { margin: .15rem 0 .35rem; font: 700 1.15rem/1.3 Georgia, serif; }
+    .channels-list { padding-left: 1.25em; margin: .85rem 0 1.25rem; }
+    .channels-list li + li { margin-top: .5rem; }
+    .video-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); border-radius: .65rem; overflow: hidden; margin: 1.15rem 0 .55rem; }
+    .video-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-facade { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: var(--ink); cursor: pointer; text-align: left; }
+    .video-facade img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .88; transition: opacity .2s ease; }
+    .video-facade:hover img { opacity: 1; }
+    .video-facade__badge { position: absolute; top: .85rem; left: .85rem; background: rgba(36, 29, 24, .88); color: #fff; padding: .3rem .7rem; border-radius: 999px; font: 600 .8rem/1.3 system-ui, sans-serif; }
+    .video-facade__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 4rem; height: 4rem; border-radius: 50%; background: rgba(128, 81, 22, .94); color: #fff; display: grid; place-items: center; font-size: 1.4rem; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); }
+    .video-caption { color: var(--muted); font: .9rem/1.5 system-ui, sans-serif; margin-bottom: 1.35rem; }
+    .lineage { padding: clamp(1rem, 4vw, 1.5rem); border: 1px solid var(--line); border-radius: .65rem; background: var(--card); margin: 1.25rem 0; }
+    .references { padding-left: 1.2em; margin: .75rem 0 0; }
+    .references li + li { margin-top: .6rem; }
+    .cta-box { margin: 1.75rem 0; padding: 1.25rem; border-radius: .65rem; background: var(--ink); color: #fff; }
+    .cta-box p { margin: 0 0 .85rem; color: #f1e9dc; }
+    .cta-btn { display: inline-block; background: #b47524; color: #fff; text-decoration: none; padding: .65rem 1.15rem; border-radius: .45rem; font: 600 .95rem/1.4 system-ui, sans-serif; }
+    .cta-btn:hover { background: #9a621c; }
+    .notice { color: var(--muted); font: .95rem/1.55 system-ui, sans-serif; margin-top: 1.25rem; }
+    .story-footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; font: 600 .95rem/1.5 system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-bar">
+    <nav class="site-nav" aria-label="Article navigation">
+      <a href="/en/index.html">Xolos Ramírez</a>
+      <a href="/en/blog/index.html">Blog &amp; guides</a>
+      <a href="/en/families.html">Families</a>
+      <a href="/blog/2026-12-24-reportaje-xolos-ramirez-tv.html" lang="es-MX" hreflang="es-MX">Leer en español</a>
+    </nav>
+  </header>
+  <main id="main-content" class="story">
+    <article>
+      <header class="story-header">
+        <p class="story-meta"><time datetime="2026-12-24">December 24, 2026</time> · Documentary Report · Xolos Ramírez TV</p>
+        <h1>Xolos Ramírez TV: How We Built an Independent Video Platform to Preserve Xoloitzcuintli Memory</h1>
+        <p>For years, our conversations with adopting families, puppy health milestones, and oral history of the Xoloitzcuintli lived scattered across third-party platforms. In December 2026 we consolidated <strong>Xolos Ramírez TV</strong> (<a href="https://video.xolosramirez.com/" target="_blank" rel="noopener noreferrer">video.xolosramirez.com</a>), our own independent audiovisual platform powered by PeerTube.</p>
+      </header>
+
+      <figure class="story-cover">
+        <img src="/img/tv/tv-origen-criadero-2026-12-12.webp" alt="Documentary still from the Xolos Ramírez kennel filmed for Xolos Ramírez TV" width="960" height="540" loading="eager" fetchpriority="high" decoding="async">
+        <figcaption>Documentary frame from Xolos Ramírez TV: filmed directly at our kennel in Mexico City for our independent platform.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <div class="metrics-grid" aria-label="Verified figures for Xolos Ramírez TV">
+          <div class="metric-card">
+            <span class="metric-value">33</span>
+            <span class="metric-label">Historical episodes preserved</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">14h 58m</span>
+            <span class="metric-label">The Xolos Ramírez Show archive</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">5</span>
+            <span class="metric-label">Editorial PeerTube channels</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">34</span>
+            <span class="metric-label">Sovereign family testimonials</span>
+          </div>
+        </div>
+
+        <h2>Why build our own television platform</h2>
+        <p>Documenting ethical Xoloitzcuintli stewardship means capturing long arcs of time: from a litter’s earliest weeks and vaccination records to the bonds families build years later across Mexico and abroad. Relying solely on commercial video networks left that archive vulnerable to algorithmic shifts, third-party ads, broken links, and unilateral takedowns.</p>
+        <p>Within <strong>xolosArmy Network</strong>, we chose a long-term path: running an independent <strong>PeerTube</strong> instance with adaptive HLS streaming, where every video keeps its editorial context, verifiable file integrity, and direct connection to the chronicles published on <a href="/en/blog/index.html">xolosramirez.com</a>.</p>
+
+        <h2>Preserving the historical archive: 33 episodes and 14 hours, 58 minutes</h2>
+        <p>Our first major documentary milestone was rescuing and auditing the historical archive of <em>The Xolos Ramírez Show</em>. Before publishing a single file to the new platform, we created a complete <strong>SHA-256</strong> cryptographic inventory and physical local backup of all <strong>33 historical episodes</strong>—24 in Spanish and 9 in English, totaling <strong>14 hours and 58 minutes</strong> (~5.27 GiB)—preserving original titles and native video quality without altering the master files.</p>
+        <p>The entire historical run can now be watched in sequence through the <a href="https://video.xolosramirez.com/w/p/26qASebXNQahbh4Aug2o49" target="_blank" rel="noopener noreferrer">official The Xolos Ramírez Show playlist on Xolos Ramírez TV ↗</a>.</p>
+
+        <h2>Five editorial channels under one independent roof</h2>
+        <p>To organize our kennel’s living memory without mixing formats, Xolos Ramírez TV groups its programming into five editorial channels:</p>
+        <ul class="channels-list">
+          <li><strong>Xolos Ramírez:</strong> institutional chronicles, health records, and key kennel milestones.</li>
+          <li><strong>Café con Xolos Ramírez:</strong> unhurried conversations on Xoloitzcuintli temperament, history, and culture.</li>
+          <li><strong>Tacto Ancestral:</strong> sensory sessions focused on physical connection, skin care, and each dog’s calm presence.</li>
+          <li><strong>The Xolos Ramírez Show:</strong> long-form interviews with families sharing everyday life with their Xoloitzcuintli.</li>
+          <li><strong>Memoria del Xoloitzcuintle:</strong> documentary archive dedicated to the breed’s historical and cultural preservation.</li>
+        </ul>
+
+        <h2>Documentary rollout timeline</h2>
+        <ol class="timeline">
+          <li>
+            <span class="timeline-step">Phase 1 · Archive &amp; preservation</span>
+            <h3>SHA-256 inventory of 33 historical episodes</h3>
+            <p>Cryptographic verification, offline backup, and ordered HLS publication of all 33 historical episodes of <em>The Xolos Ramírez Show</em>.</p>
+          </li>
+          <li>
+            <span class="timeline-step">Phase 2 · Sovereign testimonial pilot</span>
+            <h3>Pepe Ramírez in Caracas, Venezuela</h3>
+            <p>Dayanne’s vertical testimonial about <a href="https://video.xolosramirez.com/w/mpkPJvSn5NXXQfYtpBW399" target="_blank" rel="noopener noreferrer">Pepe Ramírez ↗</a> inaugurated our audited individual ingest workflow for family videos.</p>
+          </li>
+          <li>
+            <span class="timeline-step">Phase 3 · Family video library without YouTube</span>
+            <h3>34 real stories integrated on xolosramirez.com</h3>
+            <p>Our <a href="/en/families.html">Families</a> library (25 videos in Spanish and 9 in English) transitioned to 100% sovereign PeerTube playback with lightweight click-to-play facades and local posters.</p>
+          </li>
+          <li>
+            <span class="timeline-step">Phase 4 · Live releases across catalog and blog</span>
+            <h3>Nidia &amp; Xilonen Ramírez, Xihuitl, and Iztak</h3>
+            <p>Recent releases connect directly to <a href="/en/available-xolos.html">Available Xolos</a> and our blog—from Episode 34 with Nidia and Xilonen Ramírez to Xihuitl’s vaccination record and Café con Xolos Ramírez sessions.</p>
+          </li>
+        </ol>
+
+        <h2>A landmark release: Nidia &amp; Xilonen Ramírez</h2>
+        <p>On December 21, 2026 we premiered a 22-minute, 54-second conversation with Nidia and Xilonen Ramírez—a concrete example of how Xolos Ramírez TV, our <a href="/en/blog/2026-12-21-the-xolos-ramirez-show-nidia-xilonen-ramirez.html">bilingual editorial chronicle</a>, the Families library, and on-chain traceability work together. The player loads only when you choose to watch:</p>
+
+        <div class="video-stage">
+          <button type="button" class="video-facade" data-embed-url="https://video.xolosramirez.com/videos/embed/pWZkjs1n5GDuJ7gqYPc1qN" data-video-title="The Xolos Ramírez Show | Nidia &amp; Xilonen Ramírez: First Month With Family | Xolos Ramírez TV" aria-label="Play Nidia and Xilonen Ramírez episode on Xolos Ramírez TV">
+            <img src="/img/tv/tv-xilonen-nidia-show-2026-12-21.webp" alt="Thumbnail of The Xolos Ramírez Show featuring Nidia and Xilonen Ramírez" width="960" height="540" loading="lazy" decoding="async">
+            <span class="video-facade__badge">Xolos Ramírez TV · 22:54</span>
+            <span class="video-facade__play" aria-hidden="true">&#9654;</span>
+          </button>
+        </div>
+        <p class="video-caption"><a href="https://video.xolosramirez.com/w/pWZkjs1n5GDuJ7gqYPc1qN" target="_blank" rel="noopener noreferrer">Watch the full episode on Xolos Ramírez TV ↗</a> · <a href="https://video.xolosramirez.com/w/p/26qASebXNQahbh4Aug2o49" target="_blank" rel="noopener noreferrer">Open historical playlist (33 episodes) ↗</a></p>
+
+        <h2>Verifiable memory and what comes next</h2>
+        <div class="lineage">
+          <p>Major audiovisual milestones can be anchored to public records on eCash through <strong>Tonalli Memo</strong> (TM1 protocol), as documented in the Nidia &amp; Xilonen Ramírez episode and our December vaccination chronicles. Beyond independent hosting, each release gains a public, verifiable timestamp for the community.</p>
+          <p>On the technical roadmap for xolosArmy Network, future milestones remain in development to deepen verifiable links between our audiovisual archive and on-chain references while expanding continuous in-house documentary production.</p>
+          <ul class="references">
+            <li><a href="https://video.xolosramirez.com/" target="_blank" rel="noopener noreferrer">Xolos Ramírez TV official homepage ↗</a></li>
+            <li><a href="https://video.xolosramirez.com/w/p/26qASebXNQahbh4Aug2o49" target="_blank" rel="noopener noreferrer">Official The Xolos Ramírez Show playlist (33 historical episodes) ↗</a></li>
+            <li><a href="https://video.xolosramirez.com/w/mpkPJvSn5NXXQfYtpBW399" target="_blank" rel="noopener noreferrer">Families pilot milestone: Pepe Ramírez in Caracas, Venezuela ↗</a></li>
+            <li><a href="https://video.xolosramirez.com/w/pWZkjs1n5GDuJ7gqYPc1qN" target="_blank" rel="noopener noreferrer">Featured release: Nidia &amp; Xilonen Ramírez (December 21, 2026) ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="cta-box">
+          <p><strong>Explore the full Xolos Ramírez TV catalog.</strong> Family interviews, puppy chronicles, and living Xoloitzcuintli memory with no ads or algorithms.</p>
+          <a class="cta-btn" href="https://video.xolosramirez.com/" target="_blank" rel="noopener noreferrer">Visit Xolos Ramírez TV ↗</a>
+        </div>
+
+        <p class="notice">Documentary note: all figures, links, and episodes cited in this report reflect verified assets published on Xolos Ramírez TV and xolosramirez.com as of December 24, 2026.</p>
+
+        <footer class="story-footer">
+          <a href="/en/blog/index.html">Back to blog</a>
+          <a href="/en/families.html">Family video library</a>
+          <a href="/en/available-xolos.html">Available Xolos</a>
+          <a href="https://video.xolosramirez.com/" target="_blank" rel="noopener noreferrer">Xolos Ramírez TV ↗</a>
+        </footer>
+      </div>
+    </article>
+  </main>
+  <script>
+    (function () {
+      var RE = /^https:\/\/video\.xolosramirez\.com\/videos\/embed\/[A-Za-z0-9]{22}$/;
+      var btns = document.querySelectorAll(".video-facade");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function (ev) {
+          var btn = ev.currentTarget;
+          var stage = btn.parentNode;
+          var url = btn.getAttribute("data-embed-url") || "";
+          if (!stage || stage.getAttribute("data-loaded") === "true" || !RE.test(url)) return;
+          var iframe = document.createElement("iframe");
+          iframe.src = url + "?autoplay=1&title=0&warningTitle=0";
+          iframe.title = btn.getAttribute("data-video-title") || "Xolos Ramírez TV";
+          iframe.setAttribute("allowfullscreen", "");
+          iframe.setAttribute("allow", "fullscreen");
+          iframe.setAttribute("sandbox", "allow-same-origin allow-scripts allow-popups allow-forms");
+          iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+          stage.setAttribute("data-loaded", "true");
+          stage.replaceChild(iframe, btn);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
