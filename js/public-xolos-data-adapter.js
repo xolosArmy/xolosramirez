@@ -25,7 +25,6 @@ export const CANONICAL_PUBLIC_BIRTH_DATES = {
   iztli: '2026-07-14',
   tlatoani: '2026-10-13',
   tlaxcalli: '2026-10-13',
-  atlixco: '2026-10-16',
   yolotl: '2026-10-16',
   iztac: '2026-10-16',
   nochtli: '2026-10-12',
@@ -53,7 +52,7 @@ export function validatePublicAgeIntegrity(profile) {
   return { valid: true };
 }
 
-const LEGACY_PUBLIC_PROFILE_ALIASES = Object.freeze({ oce: 'iztli', kin: 'atlixco' });
+const LEGACY_PUBLIC_PROFILE_ALIASES = Object.freeze({ oce: 'iztli' });
 
 const birthDateFormat = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'UTC' });
 
@@ -127,20 +126,6 @@ export const CANONICAL_PUBLIC_XOLOS = [
     careConsiderations: [],
     lineageReference: 'Xolos Ramírez',
     publicUrl: 'https://xolosramirez.com/xolos-disponibles.html#tlaxcalli'
-  },
-  {
-    id: 'atlixco',
-    name: 'Atlixco Ramirez',
-    status: 'available',
-    variety: 'hairless',
-    size: 'standard',
-    gender: 'male',
-    color: 'black',
-    birthDate: CANONICAL_PUBLIC_BIRTH_DATES.atlixco,
-    personalitySummary: 'Atlixco es amigable, noble y calmado.',
-    careConsiderations: [],
-    lineageReference: 'Xolos Ramírez',
-    publicUrl: 'https://xolosramirez.com/xolos-disponibles.html#atlixco'
   },
   {
     id: 'yolotl',

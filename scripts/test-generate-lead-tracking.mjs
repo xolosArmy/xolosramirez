@@ -493,7 +493,6 @@ const profileExpectations = [
   ['xihuitl', 'reserved', 'Xihuitl Ramirez'],
   ['yolotl', 'reserved', 'Yolotl Ramirez'],
   ['iztac', 'available', 'Iztak Ramirez'],
-  ['atlixco', 'available', 'Atlixco Ramirez'],
   ['nochtli', 'reserved', 'Nochtli Ramirez'],
   ['chok', 'reserved', 'Chok Ramirez'],
   ['tlilxochitl', 'available', 'Tlilxóchitl Ramirez'],
@@ -504,7 +503,7 @@ for (const config of [
   { path: 'en/available-xolos.html', lang: 'en', emailPrefix: 'Ask about ', whatsappLabel: 'Ask on WhatsApp' },
 ]) {
   const html = read(config.path);
-  notMatches(html, /data-profile-card="iztli"|id="iztli"|#iztli|data-profile-card="yohualli"|id="yohualli"|#yohualli/);
+  notMatches(html, /data-profile-card="iztli"|id="iztli"|#iztli|data-profile-card="yohualli"|id="yohualli"|#yohualli|data-profile-card="atlixco"|id="atlixco"|#atlixco/);
   for (const [profile, status, name] of profileExpectations) {
     const ctas = html.match(new RegExp(`<a(?=[^>]*data-profile="${profile}")(?=[^>]*data-cta-location="profile_card")[^>]*>[\\s\\S]*?<\\/a>`, 'g')) || [];
     assert.equal(ctas.length, 2, config.path + ' must expose email and WhatsApp CTAs for ' + profile);

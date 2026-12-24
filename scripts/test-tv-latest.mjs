@@ -68,12 +68,12 @@ test("ES/EN colocan Disponibles -> Xolos Ramírez TV -> Reservados, sin bloque d
     const tvPos = clean.indexOf(`id="${secId}"`);
     const cardRe = /<article\b[^>]*data-profile-card="([^"]+)"[^>]*data-profile-status="([^"]+)"[^>]*>/g;
     const cards = [...clean.matchAll(cardRe)];
-    assert.equal(cards.length, 12, `${label}: deben permanecer visibles los 12 perfiles`);
+    assert.equal(cards.length, 11, `${label}: deben permanecer visibles los 11 perfiles`);
     assert.equal(clean.includes("Tonatiuh Ramírez"), false, `${label}: Tonatiuh debe permanecer comentado`);
 
     const avail = cards.filter((m) => m[2] !== "reserved");
     const res = cards.filter((m) => m[2] === "reserved");
-    assert.equal(avail.length, 5, `${label}: deben existir 5 perfiles disponibles`);
+    assert.equal(avail.length, 4, `${label}: deben existir 4 perfiles disponibles`);
     assert.equal(res.length, 7, `${label}: deben existir 7 perfiles reservados`);
 
     for (const m of avail) {
