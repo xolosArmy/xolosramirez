@@ -76,7 +76,7 @@ test('WM-XR1: Valid JSON Schema structures on all tools', () => {
 
 test('WM-XR1: Deterministic output for list_available_xolos', async () => {
   const result = await PublicXolosDataAdapter.listAvailableXolos();
-  assert.equal(result.total, 11, 'Should list 11 active adapter profiles, excluding delivered Xilonen and Xóchitl');
+  assert.equal(result.total, 14, 'Should list 14 active adapter profiles, excluding delivered Xilonen and Xóchitl');
   assert.ok(Array.isArray(result.xolos), 'xolos must be an array');
 
   for (const x of result.xolos) {
@@ -93,7 +93,7 @@ test('WM-XR1: Deterministic output for list_available_xolos', async () => {
 
   // Filter test: available
   const availableFiltered = await PublicXolosDataAdapter.listAvailableXolos({ status: 'available' });
-  assert.equal(availableFiltered.total, 4);
+  assert.equal(availableFiltered.total, 7);
   assert.ok(!availableFiltered.xolos.some((x) => x.id === 'tlatoani'), 'Reserved Tlatoani must not be offered as available');
   assert.ok(!availableFiltered.xolos.some((x) => x.id === 'tlaxcalli'), 'Reserved Tlaxcalli must not be offered as available');
   assert.ok(!availableFiltered.xolos.some((x) => x.id === 'michina'), 'Reserved Michina must not be offered as available');
@@ -182,6 +182,9 @@ test('WM-XR1: Deterministic output for get_xolo_profile and catalog accuracy', a
 
   // 5. Newly listed public profiles
   const expectedNewProfiles = [
+    ['miyahuatl', 'standard', 'female'],
+    ['tlilli', 'standard', 'female'],
+    ['ayauhtli', 'standard', 'female'],
     ['ometochtli', 'intermediate', 'male'],
     ['tlatoani', 'intermediate', 'male'],
     ['tlaxcalli', 'standard', 'female'],
@@ -494,7 +497,7 @@ test('WM-XR1: current catalogue and age descriptions update without reimporting 
   t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-20T12:00:00Z') });
   const available = await PublicXolosDataAdapter.listAvailableXolos({ status: 'available' });
   const reserved = await PublicXolosDataAdapter.listAvailableXolos({ status: 'reserved' });
-  assert.deepEqual(available.xolos.map(x => x.id).sort(), ['iztac', 'ometochtli', 'tlilxochitl', 'xolotlquetzalli']);
+  assert.deepEqual(available.xolos.map(x => x.id).sort(), ['ayauhtli', 'iztac', 'miyahuatl', 'ometochtli', 'tlilli', 'tlilxochitl', 'xolotlquetzalli']);
   assert.equal(reserved.total, 7);
   const { xolo } = await PublicXolosDataAdapter.getXoloProfile({ id: 'ometochtli' });
   assert.equal(xolo.birthDate, '2026-12-02');
@@ -512,7 +515,7 @@ test('WM-XR1: current catalogue and age descriptions update without reimporting 
 
 test('WM-XR1: exact ES/EN parity for IDs, status, size and birth dates', async () => {
   const listed = await PublicXolosDataAdapter.listAvailableXolos();
-  assert.equal(listed.total, 11);
+  assert.equal(listed.total, 14);
   const sizeLabels = {
     'Estándar': 'standard',
     'Intermedia': 'intermediate',
@@ -533,10 +536,20 @@ test('WM-XR1: exact ES/EN parity for IDs, status, size and birth dates', async (
     const html = readFileSync(new URL('../' + file, import.meta.url), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
     assert.ok(html.includes('<script type="module" src="/js/catalog-ages.js"></script>'));
     const cards = [...html.matchAll(/<article\b[^>]*data-profile-card="([^"]+)"[^>]*data-profile-status="([^"]+)"[^>]*>/g)];
-    assert.equal(cards.length, 11, file + ': unexpected public card count');
-    assert.equal(new Set(cards.map(card => card[1])).size, 11);
+    assert.equal(cards.length, 14, file + ': unexpected public card count');
+    assert.equal(new Set(cards.map(card => card[1])).size, 14);
     assert.deepEqual(cards.map(([, id, status]) => [id, status]).sort(),
       listed.xolos.map(x => [x.id, x.status]).sort(), file + ': adapter and public cards differ');
+    const itemList = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(match => JSON.parse(match[1])).find(item => item['@type'] === 'ItemList');
+    assert.equal(itemList.numberOfItems, cards.length);
+    assert.deepEqual(itemList.itemListElement.map(item => [item.position, item.url]),
+      cards.map(([, id], index) => [index + 1, 'https://xolosramirez.com/' + file + '#' + id]));
+    const decemberVideos = {
+      miyahuatl: ['bhmd4ckCsuTvRrwqbucUMz', 'pe3hxGNLmLC4WmsTW2bxWm'],
+      tlilli: ['nTKxsPfqkDyDVb6a5utg42'],
+      ayauhtli: ['uddVUeMz1w6cCVdAgmKL3x']
+    };
     const snapshot = new Map();
 
     for (const match of cards) {
@@ -558,6 +571,18 @@ test('WM-XR1: exact ES/EN parity for IDs, status, size and birth dates', async (
       assert.equal(validatePublicAgeIntegrity(profile.xolo).valid, true);
       assert.doesNotMatch(profile.xolo.ageDescription + profile.xolo.personalitySummary, /recién nacid[oa]|newborn/i);
       assert.doesNotMatch(cardHtml, /<details class="profile-videos" open>\s*<summary>[^<]*<\/summary>\s*<\/details>/);
+      if (decemberVideos[id]) {
+        assert.equal(profile.xolo.birthDate, '2026-12-17');
+        assert.equal(profile.xolo.variety, 'hairless');
+        assert.equal(profile.xolo.color, 'Por confirmar');
+        assert.doesNotMatch(cardHtml, /<strong>Color<\/strong>|youtube/i);
+        const videos = decemberVideos[id];
+        assert.deepEqual([...cardHtml.matchAll(/<iframe [^>]*src="([^"]+)"/g)].map(m => m[1]),
+          videos.map(video => 'https://video.xolosramirez.com/videos/embed/' + video));
+        assert.deepEqual([...cardHtml.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m => m[1]),
+          videos.map((_, i) => '/img/xolos/' + id + '-ramirez-0' + (i + 1) + '.webp'));
+        for (const video of videos) assert.ok(cardHtml.includes('href="https://video.xolosramirez.com/w/' + video + '"'));
+      }
       if (id === 'xolotlquetzalli') {
         assert.equal((cardHtml.match(/<details class="profile-videos"/g) || []).length, 1);
         assert.match(cardHtml, /<iframe [^>]*w9UyEhcfb8yXuKmcXwSZBA/);
