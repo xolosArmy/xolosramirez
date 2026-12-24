@@ -76,7 +76,7 @@ test('WM-XR1: Valid JSON Schema structures on all tools', () => {
 
 test('WM-XR1: Deterministic output for list_available_xolos', async () => {
   const result = await PublicXolosDataAdapter.listAvailableXolos();
-  assert.equal(result.total, 12, 'Should list 12 active adapter profiles, excluding delivered Xilonen and Xóchitl');
+  assert.equal(result.total, 11, 'Should list 11 active adapter profiles, excluding delivered Xilonen and Xóchitl');
   assert.ok(Array.isArray(result.xolos), 'xolos must be an array');
 
   for (const x of result.xolos) {
@@ -93,7 +93,7 @@ test('WM-XR1: Deterministic output for list_available_xolos', async () => {
 
   // Filter test: available
   const availableFiltered = await PublicXolosDataAdapter.listAvailableXolos({ status: 'available' });
-  assert.equal(availableFiltered.total, 5);
+  assert.equal(availableFiltered.total, 4);
   assert.ok(!availableFiltered.xolos.some((x) => x.id === 'tlatoani'), 'Reserved Tlatoani must not be offered as available');
   assert.ok(!availableFiltered.xolos.some((x) => x.id === 'tlaxcalli'), 'Reserved Tlaxcalli must not be offered as available');
   assert.ok(!availableFiltered.xolos.some((x) => x.id === 'michina'), 'Reserved Michina must not be offered as available');
@@ -187,7 +187,6 @@ test('WM-XR1: Deterministic output for get_xolo_profile and catalog accuracy', a
     ['tlaxcalli', 'standard', 'female'],
     ['michina', 'miniature', 'female'],
     ['xihuitl', 'miniature', 'male'],
-    ['atlixco', 'standard', 'male'],
     ['yolotl', 'standard', 'male'],
     ['iztac', 'standard', 'male'],
     ['nochtli', 'standard', 'male'],
@@ -202,7 +201,7 @@ test('WM-XR1: Deterministic output for get_xolo_profile and catalog accuracy', a
     assert.equal(profile.xolo.gender, gender);
   }
 
-  for (const id of ['tonanzin', 'tonatzin', 'tonantzin', 'tonatiuh']) {
+  for (const id of ['tonanzin', 'tonatzin', 'tonantzin', 'tonatiuh', 'atlixco', 'kin']) {
     assert.equal((await PublicXolosDataAdapter.getXoloProfile({ id })).found, false);
   }
 
@@ -212,18 +211,9 @@ test('WM-XR1: Deterministic output for get_xolo_profile and catalog accuracy', a
   assert.equal(newborn.xolo.color, 'black');
   assert.equal(validatePublicAgeIntegrity(newborn.xolo).valid, true);
 
-  // Atlixco uses the current public identity; Kin remains a backwards-compatible lookup alias.
-  const atlixco = await PublicXolosDataAdapter.getXoloProfile({ id: 'atlixco' });
-  assert.equal(atlixco.found, true);
-  assert.equal(atlixco.xolo.name, 'Atlixco Ramirez');
-  assert.equal(atlixco.xolo.size, 'standard');
-  assert.equal(atlixco.xolo.variety, 'hairless');
-  assert.equal(atlixco.xolo.birthDate, '2026-10-16');
-  assert.equal(atlixco.xolo.publicUrl, 'https://xolosramirez.com/xolos-disponibles.html#atlixco');
-  assert.deepEqual(await PublicXolosDataAdapter.getXoloProfile({ id: 'kin' }), atlixco);
+  // Atlixco (and legacy alias Kin) were removed from the active public catalogue.
   const currentCatalogue = await PublicXolosDataAdapter.listAvailableXolos();
-  assert.ok(currentCatalogue.xolos.some((x) => x.id === 'atlixco' && x.name === 'Atlixco Ramirez'));
-  assert.ok(!currentCatalogue.xolos.some((x) => x.id === 'kin' || x.id === 'pilli'));
+  assert.ok(!currentCatalogue.xolos.some((x) => x.id === 'atlixco' || x.id === 'kin' || x.id === 'pilli'));
 
   const iztak = await PublicXolosDataAdapter.getXoloProfile({ id: 'iztac' });
   assert.equal(iztak.found, true);
@@ -504,7 +494,7 @@ test('WM-XR1: current catalogue and age descriptions update without reimporting 
   t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-20T12:00:00Z') });
   const available = await PublicXolosDataAdapter.listAvailableXolos({ status: 'available' });
   const reserved = await PublicXolosDataAdapter.listAvailableXolos({ status: 'reserved' });
-  assert.deepEqual(available.xolos.map(x => x.id).sort(), ['atlixco', 'iztac', 'ometochtli', 'tlilxochitl', 'xolotlquetzalli']);
+  assert.deepEqual(available.xolos.map(x => x.id).sort(), ['iztac', 'ometochtli', 'tlilxochitl', 'xolotlquetzalli']);
   assert.equal(reserved.total, 7);
   const { xolo } = await PublicXolosDataAdapter.getXoloProfile({ id: 'ometochtli' });
   assert.equal(xolo.birthDate, '2026-12-02');
@@ -522,7 +512,7 @@ test('WM-XR1: current catalogue and age descriptions update without reimporting 
 
 test('WM-XR1: exact ES/EN parity for IDs, status, size and birth dates', async () => {
   const listed = await PublicXolosDataAdapter.listAvailableXolos();
-  assert.equal(listed.total, 12);
+  assert.equal(listed.total, 11);
   const sizeLabels = {
     'Estándar': 'standard',
     'Intermedia': 'intermediate',
@@ -543,8 +533,8 @@ test('WM-XR1: exact ES/EN parity for IDs, status, size and birth dates', async (
     const html = readFileSync(new URL('../' + file, import.meta.url), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
     assert.ok(html.includes('<script type="module" src="/js/catalog-ages.js"></script>'));
     const cards = [...html.matchAll(/<article\b[^>]*data-profile-card="([^"]+)"[^>]*data-profile-status="([^"]+)"[^>]*>/g)];
-    assert.equal(cards.length, 12, file + ': unexpected public card count');
-    assert.equal(new Set(cards.map(card => card[1])).size, 12);
+    assert.equal(cards.length, 11, file + ': unexpected public card count');
+    assert.equal(new Set(cards.map(card => card[1])).size, 11);
     assert.deepEqual(cards.map(([, id, status]) => [id, status]).sort(),
       listed.xolos.map(x => [x.id, x.status]).sort(), file + ': adapter and public cards differ');
     const snapshot = new Map();
