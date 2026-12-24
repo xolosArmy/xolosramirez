@@ -16,6 +16,9 @@
 import { profileAge } from './profile-age.js';
 
 export const CANONICAL_PUBLIC_BIRTH_DATES = {
+  miyahuatl: '2026-12-17',
+  tlilli: '2026-12-17',
+  ayauhtli: '2026-12-17',
   ometochtli: '2026-12-02',
   michina: '2026-10-20',
   xochitl: '2026-07-04',
@@ -70,6 +73,42 @@ export const CANONICAL_PUBLIC_XOLOS = [
     careConsiderations: [],
     lineageReference: 'Xolos Ramírez',
     publicUrl: 'https://xolosramirez.com/xolos-disponibles.html#michina'
+  },
+  {
+    id: 'miyahuatl',
+    name: 'Miyahuatl Ramírez',
+    status: 'available',
+    variety: 'hairless',
+    size: 'standard',
+    gender: 'female',
+    color: 'Por confirmar',
+    birthDate: CANONICAL_PUBLIC_BIRTH_DATES.miyahuatl,
+    careConsiderations: [],
+    publicUrl: 'https://xolosramirez.com/xolos-disponibles.html#miyahuatl'
+  },
+  {
+    id: 'tlilli',
+    name: 'Tlilli Ramírez',
+    status: 'available',
+    variety: 'hairless',
+    size: 'standard',
+    gender: 'female',
+    color: 'Por confirmar',
+    birthDate: CANONICAL_PUBLIC_BIRTH_DATES.tlilli,
+    careConsiderations: [],
+    publicUrl: 'https://xolosramirez.com/xolos-disponibles.html#tlilli'
+  },
+  {
+    id: 'ayauhtli',
+    name: 'Ayauhtli Ramírez',
+    status: 'available',
+    variety: 'hairless',
+    size: 'standard',
+    gender: 'female',
+    color: 'Por confirmar',
+    birthDate: CANONICAL_PUBLIC_BIRTH_DATES.ayauhtli,
+    careConsiderations: [],
+    publicUrl: 'https://xolosramirez.com/xolos-disponibles.html#ayauhtli'
   },
   {
     id: 'ometochtli',

@@ -128,8 +128,8 @@ for (const lang of Object.keys(languages)) {
       if (withTv) f.click(f.watch[0]);
       const expected = [];
       for (const [cta, place, count] of [
-        ["whatsapp", "profile_card", 11], ["whatsapp", "floating", 1],
-        ["email", "profile_card", 11], ["email", "inline", 1], ["email", "footer", 1],
+        ["whatsapp", "profile_card", 14], ["whatsapp", "floating", 1],
+        ["email", "profile_card", 14], ["email", "inline", 1], ["email", "footer", 1],
         ["video_call", "inline", 1]
       ]) {
         const links = f.byCta(cta, place);
@@ -149,8 +149,8 @@ for (const lang of Object.keys(languages)) {
       return f.win.dataLayer.filter(e => !e.event?.startsWith("xr_tv_")).map(e => ({ ...e }));
     }
     const original = exercise(false);
-    assert.equal(original.filter(e => e.event === "xolos_generate_lead").length, 26);
-    assert.equal(original.filter(e => e.event === "qualified_contact_intent").length, 25);
+    assert.equal(original.filter(e => e.event === "xolos_generate_lead").length, 32);
+    assert.equal(original.filter(e => e.event === "qualified_contact_intent").length, 31);
     assert.deepEqual(exercise(true), original);
   });
 }
