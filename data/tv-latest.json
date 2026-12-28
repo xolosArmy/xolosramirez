@@ -1,10 +1,41 @@
 {
   "schema_version": "1.0",
   "channel_url": "https://video.xolosramirez.com/",
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-28",
   "items": [
     {
       "slot": "featured",
+      "short_uuid": "kQVEBLnaMhBMTXyKam82mu",
+      "program": {
+        "es": "Café con Xolos Ramírez",
+        "en": "Café con Xolos Ramírez"
+      },
+      "published_at": "2026-12-28",
+      "date_label": {
+        "es": "28 dic 2026",
+        "en": "Dec 28, 2026"
+      },
+      "duration": "06:36",
+      "aspect_ratio": "16:9",
+      "poster": {
+        "src": "/img/tv/tv-ometochtli-cafe-2026-12-28.webp",
+        "width": 960,
+        "height": 540
+      },
+      "related_profile_id": "ometochtli",
+      "es": {
+        "title": "Ometochtli Ramírez a sus 26 días",
+        "summary": "¿Qué podemos observar del temperamento de Ometochtli a sus 26 días? Conversamos sobre la mitología detrás de su nombre y nuestros proyectos para 2027.",
+        "poster_alt": "Ometochtli Ramírez en brazos durante la grabación de Café con Xolos Ramírez"
+      },
+      "en": {
+        "title": "Ometochtli Ramírez at 26 days old",
+        "summary": "What can we learn about Ometochtli’s temperament at 26 days old? We explore the mythology behind his name and share our plans for 2027.",
+        "poster_alt": "Ometochtli Ramírez being held during the recording of Café con Xolos Ramírez"
+      }
+    },
+    {
+      "slot": "recent_2",
       "short_uuid": "pWZkjs1n5GDuJ7gqYPc1qN",
       "program": {
         "es": "The Xolos Ramírez Show",
@@ -35,7 +66,7 @@
       }
     },
     {
-      "slot": "recent_2",
+      "slot": "recent_3",
       "short_uuid": "admHzziDiQAGDQMjxPJZ9x",
       "program": {
         "es": "Registro Sanitario",
@@ -63,37 +94,6 @@
         "title": "Xihuitl Ramírez — Puppy DP Vaccination & Deworming",
         "summary": "Health record of Xihuitl Ramírez at 45 days old: first Puppy DP vaccination, internal deworming, and vaccination card entry.",
         "poster_alt": "Thumbnail of Xihuitl Ramírez Puppy DP vaccination and deworming episode"
-      }
-    },
-    {
-      "slot": "recent_3",
-      "short_uuid": "bmNqXNMST3iLXz1KxP2Uey",
-      "program": {
-        "es": "Café con Xolos Ramírez",
-        "en": "Café con Xolos Ramírez"
-      },
-      "published_at": "2026-12-15",
-      "date_label": {
-        "es": "15 dic 2026",
-        "en": "Dec 15, 2026"
-      },
-      "duration": "10:08",
-      "aspect_ratio": "16:9",
-      "poster": {
-        "src": "/img/tv/tv-iztak-cafe-2026-12-15.webp",
-        "width": 960,
-        "height": 540
-      },
-      "related_profile_id": "iztac",
-      "es": {
-        "title": "Iztak Ramírez — Personalidad Xolo y mitología de Xólotl",
-        "summary": "Conoce la serenidad, curiosidad y respuesta al tacto de Iztak Ramírez en una sesión completa desde nuestro criadero.",
-        "poster_alt": "Miniatura del episodio Café con Xolos Ramírez con Iztak Ramírez"
-      },
-      "en": {
-        "title": "Iztak Ramírez — Xolo Personality & Xólotl Mythology",
-        "summary": "Explore Iztak Ramírez's calm temperament, curiosity, and gentle touch session filmed at our kennel.",
-        "poster_alt": "Thumbnail of Café con Xolos Ramírez featuring Iztak Ramírez"
       }
     }
   ]
