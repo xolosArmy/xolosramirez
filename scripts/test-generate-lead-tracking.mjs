@@ -462,7 +462,7 @@ for (const [path, expected] of Object.entries(priceContexts)) {
       notMatches(tag, /mailto:/i);
     } else {
       includes(tag, 'data-cta="email"');
-      assert.match(tag, /href="mailto:contacto@xolosarmy\.xyz\?subject=/i);
+      assert.match(tag, /href="mailto:fernando@xolosramirez\.com\?subject=/i);
       const refPlacement = placement === 'article-footer' ? 'footer' : placement;
       const ref = `price-${lang}-${expected.surface}-${refPlacement}`;
       includes(tag, `%5BRef%3A%20${ref}%5D`, `${path}: email CTA must preserve origin Ref`);
@@ -520,7 +520,7 @@ for (const config of [
     includes(emailCta, 'data-status="' + status + '"');
     includes(emailCta, 'data-page-type="available-xolos"');
     includes(emailCta, `%5BRef%3A%20${profile}-`, config.path + ': existing profile origin reference must remain');
-    assert.match(emailCta, /href="mailto:contacto@xolosarmy\.xyz/i);
+    assert.match(emailCta, /href="mailto:fernando@xolosramirez\.com/i);
     notMatches(emailCta, /wa\.me|whatsapp:\/\//i);
     const emailLabel = emailCta.match(/>([^<]+)<\/a>$/)[1];
     assert.ok(emailLabel.endsWith(name), config.path + ': email label must identify the selected profile');
