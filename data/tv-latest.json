@@ -1,10 +1,41 @@
 {
   "schema_version": "1.0",
   "channel_url": "https://video.xolosramirez.com/",
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-30",
   "items": [
     {
       "slot": "featured",
+      "short_uuid": "titcBdsJRZy6C1Ze6m7gvB",
+      "program": {
+        "es": "Personalidad Xolo",
+        "en": "Personalidad Xolo"
+      },
+      "published_at": "2026-12-30",
+      "date_label": {
+        "es": "30 dic 2026",
+        "en": "Dec 30, 2026"
+      },
+      "duration": "03:07",
+      "aspect_ratio": "9:16",
+      "poster": {
+        "src": "/img/tv/tv-xolotlquetzalli-2026-12-30.webp",
+        "width": 960,
+        "height": 540
+      },
+      "related_profile_id": "xolotlquetzalli",
+      "es": {
+        "title": "XolotlQuetzalli Ramírez a sus dos meses",
+        "summary": "Con XolotlQuetzalli en brazos, Alexandra cuenta cómo juega la cachorra con otros xolos y comparte la leyenda del viaje al Mictlán.",
+        "poster_alt": "Retrato de XolotlQuetzalli Ramírez con las orejas abiertas y la mirada al frente"
+      },
+      "en": {
+        "title": "XolotlQuetzalli Ramírez at two months old",
+        "summary": "Holding XolotlQuetzalli in her arms, Alexandra describes how the puppy plays with other Xolos and tells the legend of the journey to Mictlán.",
+        "poster_alt": "XolotlQuetzalli Ramírez looking into the camera with her ears out to the sides"
+      }
+    },
+    {
+      "slot": "recent_2",
       "short_uuid": "kQVEBLnaMhBMTXyKam82mu",
       "program": {
         "es": "Café con Xolos Ramírez",
@@ -35,7 +66,7 @@
       }
     },
     {
-      "slot": "recent_2",
+      "slot": "recent_3",
       "short_uuid": "pWZkjs1n5GDuJ7gqYPc1qN",
       "program": {
         "es": "The Xolos Ramírez Show",
@@ -63,37 +94,6 @@
         "title": "Nidia & Xilonen Ramírez: First Month With Family",
         "summary": "Nidia shares Xilonen Ramírez's first month in Mexico: bonding with senior dogs, skin care, teething, and gentle raising.",
         "poster_alt": "Thumbnail of The Xolos Ramírez Show featuring Nidia and Xilonen Ramírez"
-      }
-    },
-    {
-      "slot": "recent_3",
-      "short_uuid": "admHzziDiQAGDQMjxPJZ9x",
-      "program": {
-        "es": "Registro Sanitario",
-        "en": "Health Record"
-      },
-      "published_at": "2026-12-18",
-      "date_label": {
-        "es": "18 dic 2026",
-        "en": "Dec 18, 2026"
-      },
-      "duration": "06:07",
-      "aspect_ratio": "16:9",
-      "poster": {
-        "src": "/img/tv/tv-xihuitl-vacunacion-2026-12-18.webp",
-        "width": 960,
-        "height": 540
-      },
-      "related_profile_id": null,
-      "es": {
-        "title": "Xihuitl Ramírez — Vacunación Puppy DP y desparasitación",
-        "summary": "Registro sanitario de Xihuitl Ramírez a sus 45 días: primera vacuna Puppy DP, desparasitación interna y registro en cartilla.",
-        "poster_alt": "Miniatura del episodio de vacunación Puppy DP y desparasitación de Xihuitl Ramírez"
-      },
-      "en": {
-        "title": "Xihuitl Ramírez — Puppy DP Vaccination & Deworming",
-        "summary": "Health record of Xihuitl Ramírez at 45 days old: first Puppy DP vaccination, internal deworming, and vaccination card entry.",
-        "poster_alt": "Thumbnail of Xihuitl Ramírez Puppy DP vaccination and deworming episode"
       }
     }
   ]
