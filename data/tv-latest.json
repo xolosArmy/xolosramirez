@@ -5,6 +5,37 @@
   "items": [
     {
       "slot": "featured",
+      "short_uuid": "vcYqrPSQTAwHSi7gyVcQoQ",
+      "program": {
+        "es": "Personalidad Xolo",
+        "en": "Personalidad Xolo"
+      },
+      "published_at": "2026-12-30",
+      "date_label": {
+        "es": "30 dic 2026",
+        "en": "Dec 30, 2026"
+      },
+      "duration": "00:26",
+      "aspect_ratio": "16:9",
+      "poster": {
+        "src": "/img/tv/tv-iztak-2026-12-30.webp",
+        "width": 960,
+        "height": 540
+      },
+      "related_profile_id": "iztac",
+      "es": {
+        "title": "Iztak Ramírez cuando oye su nombre",
+        "summary": "Alguien dice «Iztak» y el cachorro gira la cabeza hacia la cámara. En otra toma levanta una pata mientras lo sostienen en brazos.",
+        "poster_alt": "Iztak Ramírez mira de frente con una pata apoyada en la mano que lo sostiene"
+      },
+      "en": {
+        "title": "When Iztak Ramírez hears his name",
+        "summary": "Someone calls out “Iztak” and the puppy turns toward the camera. In a second shot, he lifts a paw as he rests in someone’s arms.",
+        "poster_alt": "Iztak Ramírez facing the camera with one paw resting on the hand holding him"
+      }
+    },
+    {
+      "slot": "recent_2",
       "short_uuid": "titcBdsJRZy6C1Ze6m7gvB",
       "program": {
         "es": "Personalidad Xolo",
@@ -35,7 +66,7 @@
       }
     },
     {
-      "slot": "recent_2",
+      "slot": "recent_3",
       "short_uuid": "kQVEBLnaMhBMTXyKam82mu",
       "program": {
         "es": "Café con Xolos Ramírez",
@@ -63,37 +94,6 @@
         "title": "Ometochtli Ramírez at 26 days old",
         "summary": "What can we learn about Ometochtli’s temperament at 26 days old? We explore the mythology behind his name and share our plans for 2027.",
         "poster_alt": "Ometochtli Ramírez being held during the recording of Café con Xolos Ramírez"
-      }
-    },
-    {
-      "slot": "recent_3",
-      "short_uuid": "pWZkjs1n5GDuJ7gqYPc1qN",
-      "program": {
-        "es": "The Xolos Ramírez Show",
-        "en": "The Xolos Ramírez Show"
-      },
-      "published_at": "2026-12-21",
-      "date_label": {
-        "es": "21 dic 2026",
-        "en": "Dec 21, 2026"
-      },
-      "duration": "22:54",
-      "aspect_ratio": "16:9",
-      "poster": {
-        "src": "/img/tv/tv-xilonen-nidia-show-2026-12-21.webp",
-        "width": 960,
-        "height": 540
-      },
-      "related_profile_id": null,
-      "es": {
-        "title": "Nidia y Xilonen Ramírez: primer mes en familia",
-        "summary": "Conversamos con Nidia sobre el primer mes de Xilonen Ramírez en México: convivencia con perros mayores, piel, dentición y crianza libre.",
-        "poster_alt": "Miniatura de The Xolos Ramírez Show con Nidia y Xilonen Ramírez"
-      },
-      "en": {
-        "title": "Nidia & Xilonen Ramírez: First Month With Family",
-        "summary": "Nidia shares Xilonen Ramírez's first month in Mexico: bonding with senior dogs, skin care, teething, and gentle raising.",
-        "poster_alt": "Thumbnail of The Xolos Ramírez Show featuring Nidia and Xilonen Ramírez"
       }
     }
   ]
